@@ -1,0 +1,17 @@
+{
+  "stage": 4,
+  "checks": {
+    "pytest": "PASS (4 passed)",
+    "offline_execution_phase4_phase5": "PASS (0 error outputs, all code cells executed)",
+    "phase4_phase5_deterministic_rerun_differing_cells": 0,
+    "phase5_narrative_fixes": {
+      "removed_stale_no_black_litterman_limitation": true,
+      "replaced_stale_add_frontier_exercise": true,
+      "clarified_fractional_kelly_is_mean_variance_utility": true
+    },
+    "phase4_narrative_fixes": {
+      "bank_template_limitation_reflects_jpm_reduced_template": true
+    },
+    "stale_claim_scan": "PASS (no remaining stale narrative phrases in phase notebook markdown)"
+  }
+}
