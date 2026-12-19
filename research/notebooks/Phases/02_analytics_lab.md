@@ -4,7 +4,7 @@
 - **Phase / module:** Phase 2, Portfolio Analytics
 - **Core question:** *What am I actually exposed to?*
 - **Production target:** `backend/app/analytics.py`
-- **Research data:** yfinance prices plus current `Ticker.info` metadata, cached by `phase_utils.py`
+- **Research data:** frozen yfinance snapshot `research/data/snapshots/2026-12-19/` (prices and metadata), loaded by `phase_utils.py` with no network calls
 
 ---
 
@@ -28,9 +28,9 @@ The notebook uses a fixed 8-stock research book and documents where a production
 ## 2. Inputs and assumptions
 
 - Universe: `AAPL, MSFT, NVDA, JPM, XOM, JNJ, PG, HD`
-- Weights: AAPL 18%, MSFT 18%, NVDA 12%, JPM 12%, XOM 10%, JNJ 10%, PG 10%, HD 10%
-- Price window: 2019-01-03 to 2026-12-17 (2,001 daily returns)
-- Metadata: yfinance `info` snapshots for sector, industry, country, market cap, trailing P/E, price-to-book, ROE, operating margin, revenue growth, earnings growth
+- Weights: latest drifted `buy_and_hold` export as-of 2026-12-18 (NVDA 54.96%, AAPL 17.87%, MSFT 9.73%, JPM 5.31%, XOM 3.87%, JNJ 2.88%, PG 2.69%, HD 2.69%); renormalised over the eight tickers
+- Price window: 2019-01-03 to 2026-12-18 (2,002 daily returns)
+- Metadata: frozen snapshot `info` for sector, industry, country, market cap, trailing P/E, price-to-book, ROE, operating margin, revenue growth, earnings growth
 - Benchmark / ETF-overlap illustration: `SPY`, `QQQ`
 - ETF overlap uses a **curated top-10 holdings fixture**, not live holdings.
 
@@ -115,9 +115,11 @@ The notebook computes company and sector concentration, then runs the toy accept
 | Dimension | Result |
 |---|---|
 | Asset class | Equity 100% |
-| Technology | **48%** |
-| Financial Services | 12% |
-| Consumer Defensive / Cyclical / Energy / Healthcare | 10% each |
+| Technology | **82.56%** |
+| Financial Services | 5.31% |
+| Energy | 3.87% |
+| Healthcare | 2.88% |
+| Consumer Cyclical / Consumer Defensive | 2.69% each |
 | Country | United States 100% |
 | Market-cap bucket | Mega (>= $200B) 100% |
 
@@ -125,18 +127,18 @@ The notebook computes company and sector concentration, then runs the toy accept
 
 | Factor proxy | Exposure |
 |---|---:|
-| Value | **-0.072** |
-| Quality | **+0.109** |
-| Growth | **+0.011** |
-| Momentum | **-0.005** |
-| Size | **-0.224** |
+| Value | **-0.032** |
+| Quality | **+0.939** |
+| Growth | **+0.981** |
+| Momentum | **-0.757** |
+| Size | **-0.873** |
 
-The negative size exposure means a mega-cap tilt. Value, growth, and momentum are close to neutral; quality is modestly positive.
+The negative size exposure means a mega-cap tilt; momentum is negative after the recent growth/tech concentration, while quality and growth are strongly positive. Value is modestly negative.
 
 ### Correlation shrinkage
 
 - Ledoit-Wolf shrinkage intensity: **0.0156**
-- Max sample-vs-shrunk correlation difference: **0.0204**
+- Max sample-vs-shrunk correlation difference: **0.0203**
 - Condition number: **23.0 → 21.2**
 
 With only eight names the shrinkage is small, as expected. It matters much more for large universes.
@@ -147,39 +149,39 @@ With only eight names the shrinkage is small, as expected. It matters much more 
 - SPY top-10 sleeve: **35.10%**
 - Common names: AAPL, AMZN, AVGO, GOOGL, META, MSFT, NVDA
 - Minimum shared top-10 overlap: **30.50%** of NAV
-- Sample portfolio in QQQ top-10 names: **48.00%**
+- Sample portfolio in QQQ top-10 names: **82.56%**
 - Minimum overlap with QQQ top-10: **26.00%**
 
 ### Concentration
 
 | Metric | Company | Sector |
 |---|---:|---:|
-| HHI | **0.13** | **0.28** |
-| Effective N | **7.49** | **3.51** |
-| Top 1 | 18% | **48%** |
-| Top 3 | 48% | 70% |
-| Top 5 | **70%** | 90% |
+| HHI | **0.35** | **0.69** |
+| Effective N | **2.86** | **1.45** |
+| Top 1 | 54.96% | **82.56%** |
+| Top 3 | 82.56% | 91.74% |
+| Top 5 | **91.74%** | **97.31%** |
 | Top 10 | 100% | 100% |
 
 ---
 
 ## 5. How to read the output
 
-- The book looks diversified by ticker count (8 names, effective N ≈ 7.5 at company level) but is much less diversified by sector (effective N ≈ 3.5, with Technology at 48%).
+- The book is now highly concentrated after price drift: NVDA alone is 54.96%, Technology is 82.56%, and effective N is only 2.86 at company level and 1.45 by sector.
 - All eight holdings are US-domiciled mega-caps. That is a strong common factor, regardless of industry labels.
-- The QQQ overlap is the hidden-concentration warning: 48% of the book sits in names that are already in QQQ's top-10 sleeve, and 26% is the minimum shared weight. A simple sector chart understates this because several "different sectors" can still be in the same ETF.
-- The low size proxy (-0.224) and positive quality proxy (+0.109) are intuitive for this set of mega-cap compounders, but they are only cross-sectional ranks within this tiny universe.
+- The QQQ overlap is the hidden-concentration warning: 82.56% of the book sits in names that are already in QQQ's top-10 sleeve, and 26.00% is the minimum shared weight. A simple sector chart understates this because several "different sectors" can still be in the same ETF.
+- The strongly negative size proxy (-0.873) and positive quality (+0.939) and growth (+0.981) proxies reflect both the mega-cap universe and price drift into NVDA/AAPL/MSFT; they are cross-sectional ranks within this tiny universe, not stable factor betas.
 - Shrinkage barely changes the correlation matrix here. That is not evidence that shrinkage is unnecessary; it is evidence that eight large-cap names over a long window are a relatively easy estimation problem.
 
 ---
 
 ## 6. Limitations and production notes
 
-- yfinance metadata is current, not point-in-time; historical exposure analysis needs vintage-aware `instrument_meta`.
+- yfinance metadata is current-vintage, not point-in-time; historical exposure analysis needs vintage-aware `instrument_meta`.
 - `country` is domicile, not revenue geography.
 - ETF overlap uses a curated top-10 fixture; production needs complete holdings from IBKR, DATABANK, or a vendor.
 - Factor proxies are not factor-model loadings; Phase 6 estimates regression betas against ETF factor proxies.
-- Sample weights are fixed and do not drift; the latest allocation in Phase 1 shows how much a real book drifts.
+- The weights are the latest drifted buy-and-hold export, not the initial target weights; this makes the concentration diagnostics reflect the actual book but means exposures are not a fixed policy allocation.
 - Eight names give unstable correlation estimates; Ledoit-Wolf helps but cannot manufacture information.
 - Sector classification for conglomerates is inherently lossy.
 

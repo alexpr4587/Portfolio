@@ -4,7 +4,7 @@
 - **Phase / module:** Phase 3, Risk Management
 - **Core question:** *How much can I lose, and where does risk come from?*
 - **Production target:** `backend/app/risk.py`
-- **Research data:** yfinance adjusted close prices from 2005 onward, plus `^IRX`/`^TNX` yield curve for the dynamic risk-free series
+- **Research data:** frozen yfinance snapshot `research/data/snapshots/2026-12-19/` for adjusted closes and `^IRX`/`^TNX` yields; no network access during execution
 
 ---
 
@@ -28,14 +28,14 @@ The central lesson is that tail risk is **method-dependent**. Reporting one VaR 
 
 ## 2. Inputs and assumptions
 
-- Sample weights from Phase 1: AAPL 18%, MSFT 18%, NVDA 12%, JPM 12%, XOM 10%, JNJ 10%, PG 10%, HD 10%
+- Target sample weights: AAPL 18%, MSFT 18%, NVDA 12%, JPM 12%, XOM 10%, JNJ 10%, PG 10%, HD 10%
 - Benchmark: `SPY`
-- Risk window: 2005-01-04 to 2026-12-17 (5,524 daily returns)
+- Risk window: 2005-01-04 to 2026-12-18 (5,525 daily returns)
+- Return/vol/drawdown summary uses the canonical `rebalanced_daily` book export from `research/data/book_nav.parquet`; holdings risk contributions and stress shocks use the target sample weights
 - Daily simple returns from adjusted close
-- Portfolio is held at fixed weights; this is a risk decomposition, not a rebalanced backtest
 - VaR/CVaR confidence levels: 95%, 99%
 - Horizons: 1 day and 21 days
-- 21-day historical VaR uses overlapping 21-day cumulative returns; parametric and Cornish-Fisher 21-day numbers scale by `sqrt(21)` under an i.i.d. assumption
+- 21-day historical VaR uses overlapping 21-day cumulative returns; parametric and Cornish-Fisher 21-day numbers scale the conditional moments by `sqrt(21)` for skew and `21` for excess kurtosis rather than assuming i.i.d. daily skew/kurtosis
 
 ---
 
@@ -126,30 +126,29 @@ Hypothetical shocks:
 
 - **Equity −20%:** each stock moves by its SPY beta times −20%.
 - **Rates +200bp:** regress each stock's daily return on daily changes in the 10-year yield (`^TNX`, percentage points — part of the `^IRX`/`^TNX` yield curve), then multiply the slope by +2.0.
-- **Combined:** add the two linear responses.
 
-The rate shock is intentionally crude. Its sign is not guaranteed to be economically sensible; see the interpretation below.
+The rate shock is intentionally crude. Its sign is not guaranteed to be economically sensible; see the interpretation below. A combined additive rate+equity scenario is intentionally not reported because adding the two linear responses implies an arbitrary interaction.
 
 ---
 
 ## 4. Output of this run
 
-### Return and distribution summary (2005–2026)
+### Return and distribution summary (2005–2026, rebalanced_daily book)
 
 | Metric | Research book | SPY |
 |---|---:|---:|
-| Annualised return | **20.7%** | 10.5% |
-| Annualised volatility | **20.7%** | 18.9% |
-| Skew | 0.083 | -0.003 |
-| Excess kurtosis | 11.53 | 15.18 |
+| Annualised return | **20.8%** | 10.5% |
+| Annualised volatility | **20.73%** | 18.93% |
+| Skew | 0.083 | -0.002 |
+| Excess kurtosis | 11.52 | 15.17 |
 
 ### Volatility
 
 | Metric | Research book | SPY |
 |---|---:|---:|
 | Sample vol | 20.73% | 18.93% |
-| EWMA vol (lambda 0.94) | 24.24% | 25.61% |
-| Latest 21-day realised vol | 26.95% | 29.29% |
+| EWMA vol (lambda 0.94) | 25.02% | 26.08% |
+| Latest 21-day realised vol | 28.18% | 30.22% |
 
 ### Drawdown
 
@@ -172,18 +171,21 @@ The rate shock is intentionally crude. Its sign is not guaranteed to be economic
 | Historical | 1D | 99% | 3.59% | 5.13% |
 | Parametric normal | 1D | 99% | 2.95% | 3.40% |
 | Cornish-Fisher | 1D | 99% | 6.39% | — |
+| Historical | 21D | 95% | 7.32% | 10.80% |
+| Parametric normal | 21D | 95% | 8.09% | 10.59% |
+| Cornish-Fisher | 21D | 95% | 7.99% | — |
 | Historical | 21D | 99% | 12.12% | **16.99%** |
-| Parametric normal | 21D | 99% | 12.17% | 14.20% |
-| Cornish-Fisher | 21D | 99% | **27.92%** | — |
+| Parametric normal | 21D | 99% | 12.16% | 14.19% |
+| Cornish-Fisher | 21D | 99% | **12.85%** | — |
 
 ### Other risk metrics
 
-- Downside deviation (MAR = 0): **14.20%**
+- Downside deviation (MAR = 0): **14.19%**
 - Beta vs SPY: **1.012**
 - R²: **0.854**
-- Annualised alpha: **9.10%**
+- Annualised alpha: **9.11%**
 
-Risk contributions:
+Risk contributions (target weights):
 
 | Ticker | Capital weight | Risk contribution |
 |---|---:|---:|
@@ -192,15 +194,15 @@ Risk contributions:
 | MSFT | 18% | 18.61% |
 | JPM | 12% | 14.45% |
 | HD | 10% | 8.72% |
-| XOM | 10% | 7.53% |
+| XOM | 10% | 7.54% |
 | PG | 10% | 4.84% |
 | JNJ | 10% | 4.49% |
 
 ### Rolling correlations (latest)
 
-- 60-day average pairwise: **0.247**
-- 120-day average pairwise: **0.156**
-- 60-day AAPL-MSFT: **0.559**
+- 60-day average pairwise: **0.263**
+- 120-day average pairwise: **0.167**
+- 60-day AAPL-MSFT: **0.579**
 
 ### Stress tests
 
@@ -209,21 +211,25 @@ Risk contributions:
 | Global financial crisis | **-22.21%** | -37.37% | -36.95% |
 | COVID crash | **-31.28%** | -32.16% | -33.40% |
 | 2022 full year | **-13.36%** | -24.10% | -18.18% |
+| Taper tantrum | -4.88% | -5.62% | -5.55% |
+| EM/China devaluation | -5.25% | -11.82% | -6.49% |
 
 Hypothetical linear shocks:
 
 | Shock | Portfolio return |
 |---|---:|
 | Equity −20% | **-20.24%** |
-| Rates +200bp | **+11.74%** |
-| Combined | **-8.50%** |
+| Rates +200bp | **+11.75%** |
+| Technology −30% | **-14.40%** |
+| Equity −10% via beta | **-10.12%** |
+| 300 bps liquidity freeze | **-3.00%** |
 
 ---
 
 ## 5. How to read the output
 
 - The book has higher return and slightly higher volatility than SPY over this sample, with beta near 1. It recovered from the 2008 drawdown much faster than SPY in this survivorship-biased universe, but its maximum drawdown was still nearly -50%.
-- VaR disagreement is the story: at 21-day 99%, historical CVaR (16.99%) exceeds parametric CVaR (14.20%), while Cornish-Fisher VaR (27.92%) is far above both. Cornish-Fisher is very sensitive to the estimated skew/kurtosis and can explode; it is a warning, not a precise limit.
+- VaR still disagrees across methods at 21-day 99%: historical CVaR is 16.99%, parametric CVaR is 14.19%, and the horizon-scaled Cornish-Fisher VaR is 12.85% (down from an inflated 27.92% when daily skew/kurtosis were incorrectly carried to a 21-day horizon). Cornish-Fisher remains sensitive to estimated higher moments; it is a model comparison, not a precise limit.
 - Risk contribution differs from capital weight. NVDA is 12% of capital but 20.37% of risk; JNJ is 10% of capital but only 4.49% of risk. Position sizing by capital alone hides this.
 - The rate-shock result is a useful caution, not a forecast. The full-sample linear rate beta is positive for most stocks, so a +200bp shock mechanically produces a positive predicted return. That sign is unstable across regimes (2022 had rising yields and falling equities). A production rate model needs conditional betas, curve factors, or a valuation/duration framework. The notebook states this limitation explicitly.
 - Historical replays are real joint scenarios but the current portfolio did not exist in 2008 and the universe is survivorship-biased.
@@ -232,7 +238,7 @@ Hypothetical linear shocks:
 
 ## 6. Limitations and production notes
 
-- Fixed weights over 21 years are a risk decomposition, not an investable portfolio.
+- The summary return/vol/drawdown uses the canonical `rebalanced_daily` book; holdings-level risk decompositions and stress shocks use fixed target weights and are diagnostics, not investable portfolios.
 - Historical replay uses today's constituents and ignores trading, hedging, and liquidity.
 - Parametric and Cornish-Fisher scaling assumes i.i.d. returns; volatility clustering violates this.
 - Overlapping 21-day windows overstate the effective sample size.
@@ -256,10 +262,10 @@ Hypothetical linear shocks:
 
 The Phase 3 notebook now adds explicit risk decomposition, EVT/POT tails, bootstrap tail intervals, tail co-exceedance, and additional stress/liquidity scenarios.
 
-- **MCTR and component volatility:** AAPL contributes 4.35% volatility (20.99% share) and NVDA 4.22% (20.37%) despite very different capital weights: NVDA is 12% of capital but 20.37% of risk. Portfolio beta from asset betas matches direct regression beta at 1.012.
-- **Factor risk attribution:** the ETF-proxy factor model gives annualised factor volatility of 17.53%, specific volatility of 6.92%, and total model volatility of 18.85%. Market contributes 86.6% of total variance; HML adds 0.6%, while SMB, RMW, and CMA are slightly negative contributors.
-- **EVT/POT:** at the 90% threshold there are 553 exceedances with GPD shape xi = 0.127. At 99%, POT VaR is 3.71% vs historical 3.59%, and POT CVaR is 5.13%, close to historical CVaR.
-- **Bootstrap 99% tail intervals:** historical VaR 3.27%–4.23% (median 3.56%) and CVaR 4.29%–5.96% (median 5.05%) using a 20-day moving-block bootstrap with 500 draws.
+- **MCTR and component volatility:** AAPL contributes 4.35% volatility (20.99% share) and NVDA 4.22% (20.37%) despite very different capital weights: NVDA is 12% of capital but 20.37% of risk. Portfolio beta from target asset betas matches direct regression beta at 1.012.
+- **Factor risk attribution:** the ETF-proxy factor model gives annualised factor volatility of 17.54%, specific volatility of 6.92%, and total model volatility of 18.86%. Market contributes 86.6% of total variance; HML adds 0.6%, while SMB, RMW, and CMA are slightly negative contributors.
+- **EVT/POT:** at the 90% threshold there are 553 exceedances with GPD shape xi = 0.126. At 99%, POT VaR is 3.71% vs historical 3.59%, and POT CVaR is 5.13%, close to historical CVaR.
+- **Bootstrap 99% tail intervals:** historical VaR 3.25%–4.22% (median 3.56%) and CVaR 4.29%–6.00% (median 5.07%) using a 20-day moving-block bootstrap with 500 draws.
 - **Tail co-exceedance:** MSFT-NVDA has 43.4% empirical conditional 5% co-exceedance vs a 24.7% Gaussian-copula benchmark (18.8 pp excess); JPM-SPY is 56.1% vs 40.2%.
 - **Additional stress scenarios:** taper tantrum -4.88% (SPY -5.55%), EM/China devaluation -5.25% with -11.82% max drawdown (SPY -6.49%), Technology -30% -14.40%, equity -10% via beta -10.12%, and liquidity-freeze 300 bps exit cost -3.00%. The liquidity-adjusted 99% VaR/CVaR table rises from 3.59%/5.13% at 0 bps to 5.59%/7.13% at 200 bps.
 

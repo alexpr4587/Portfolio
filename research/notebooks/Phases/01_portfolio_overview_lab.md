@@ -4,7 +4,7 @@
 - **Phase / module:** Phase 1, Portfolio Overview
 - **Core question:** *What do I own and how is it doing?*
 - **Production target:** `backend/app/performance.py` (the live dashboard already implements this against IBKR snapshots and the SQLite book)
-- **Research data:** yfinance adjusted close prices, cached by `phase_utils.py`
+- **Research data:** frozen yfinance snapshot `research/data/snapshots/2026-12-19/` with adjusted close prices through 2026-12-18; no network access during execution
 
 ---
 
@@ -32,7 +32,7 @@ The notebook also demonstrates a simple rule: a performance number is not trustw
   - `+5,000` deposit on 2023-01-03
   - `-8,000` withdrawal on 2024-06-03
 - Return convention: yfinance `auto_adjust=True`, so adjusted Close is a dividend-reinvested total-return proxy.
-- Risk-free rate: pulled live from the yield curve via `phase_utils` (`^IRX` 13-week T-bill preferred, `^TNX` fallback); latest annual rate on 2026-12-17 was 4.28%, applied as a daily exact-compounded series to excess returns.
+- Risk-free rate: loaded from the frozen snapshot yield curve via `phase_utils` (`^IRX` 13-week T-bill preferred, `^TNX` fallback where missing); latest annual rate on 2026-12-18 was 4.290%, converted to a daily exact-compounded series and applied to excess returns.
 
 This is an illustrative book, not the user's account. The production dashboard uses dated snapshots and explicit cash-flow rows rather than synthetic daily marks.
 
@@ -42,7 +42,7 @@ This is an illustrative book, not the user's account. The production dashboard u
 
 ### 3.1 Download and align prices
 
-`load_prices()` downloads the shared research universe once and caches it in `research/data/phase_universe_prices.parquet`. The notebook slices from 2019 and drops rows with missing prices so every holding has a valid mark on every day.
+`phase_utils.load_prices()` loads the frozen research snapshot (`research/data/snapshots/2026-12-19/`) with no network calls. The notebook slices from 2019 and drops rows with missing prices so every holding has a valid mark on every day. Phase 1 exports all three canonical modes: `buy_and_hold` (the flow-bearing reporting book), `rebalanced_daily`, and `rebalanced_monthly`.
 
 ### 3.2 Build shares and cash
 
@@ -115,37 +115,39 @@ If any of these fail, the later numbers should not be used.
 
 ## 4. Output of this run
 
-| Metric | Research book | SPY |
+| Metric | Buy-and-hold book | SPY |
 |---|---:|---:|
-| Final NAV | **885,626.54** | — |
+| Final NAV | **939,657.95** | — |
 | Net external flows | **7,000.00** | — |
-| TWR | **739.57%** | — |
-| MWR / XIRR | **30.63%** | — |
-| Annualised return | **30.71%** | **15.81%** |
-| Annualised volatility | **29.60%** | **19.35%** |
-| Sharpe (dynamic rf = 4.28%) | **0.96** | **0.72** |
-| Maximum drawdown | **-35.69%** | **-33.72%** |
+| TWR | **790.67%** | — |
+| MWR / XIRR | **31.60%** | — |
+| Annualised return | **31.67%** | **16.07%** |
+| Annualised volatility | **29.78%** | **19.36%** |
+| Sharpe (dynamic rf, daily excess series) | **0.98** | **0.73** |
+| Maximum drawdown | **-35.54%** | **-33.72%** |
 
-Latest allocation (marked at 2026-12-17):
+Latest allocation (marked at 2026-12-18):
 
 | Ticker | Weight |
 |---|---:|
-| NVDA | 55.72% |
-| AAPL | 18.01% |
-| MSFT | 9.62% |
-| JPM | 5.13% |
-| XOM | 3.47% |
-| JNJ | 2.79% |
-| HD | 2.64% |
-| PG | 2.63% |
+| NVDA | 54.96% |
+| AAPL | 17.87% |
+| MSFT | 9.73% |
+| JPM | 5.31% |
+| XOM | 3.87% |
+| JNJ | 2.88% |
+| HD | 2.69% |
+| PG | 2.69% |
+
+Canonical exports (2019+): buy-and-hold reports 31.67% CAGR / 29.78% vol / 0.98 Sharpe / -35.54% MDD; `rebalanced_daily` 26.83% / 20.84% / 1.12 / -32.16%. Full-history (2005+) rebalanced books report daily 20.83% CAGR / 20.73% vol / 0.93 Sharpe / -48.36% MDD and monthly 20.53% / 20.61% / 0.92 / -49.54%.
 
 ---
 
 ## 5. How to read the output
 
 - The ending NAV is much larger than the starting capital because the book held a concentrated, strongly performing growth/tech mix and because 7,000 of net deposits were added. Do not compare ending NAV with starting NAV and call it return.
-- TWR is shown as a cumulative `739.57%` (about `30.71%` annualised), while MWR/XIRR is an annualised `30.63%`. On a like-for-like annual basis they are close because the external flows were small relative to NAV. TWR measures the strategy; MWR measures the investor's actual dollar-and-timing experience.
-- NVDA's weight grew from 12% to 55.72% purely through price appreciation. That is exactly the kind of drift a tracker must expose before someone mistakes the current portfolio for the intended portfolio.
+- TWR is shown as a cumulative `790.67%` (about `31.67%` annualised), while MWR/XIRR is an annualised `31.60%`. On a like-for-like annual basis they are close because the external flows were small relative to NAV. TWR measures the strategy; MWR measures the investor's actual dollar-and-timing experience.
+- NVDA's weight grew from 12% to 54.96% purely through price appreciation. That is exactly the kind of drift a tracker must expose before someone mistakes the current portfolio for the intended portfolio.
 - The book beat SPY on return and Sharpe in this sample, but it also had higher volatility and a slightly deeper drawdown. The comparison is descriptive, not proof of skill.
 
 ---
@@ -154,10 +156,10 @@ Latest allocation (marked at 2026-12-17):
 
 - The book is synthetic and the weights are fixed at purchase; there is no rebalancing, taxes, fees, FX, or intraday execution.
 - Adjusted close is a convenient total-return proxy, but production uses dated snapshots and explicit cash flows.
-- The Sharpe ratio uses the live yield-curve rate (4.28% at the last observation), not a flat proxy.
+- The Sharpe ratio uses the historical daily yield-curve series from the frozen snapshot (`^IRX` preferred, `^TNX` fallback), not a flat proxy; the latest as-of rate is 4.290%.
 - MWR is sensitive to flow timing and assumes the XIRR convention (actual/365.25).
 - The yfinance universe is survivorship-biased: it contains companies that exist today.
-- The live Phase 1 module remains the source of truth for the dashboard; this notebook is a learning and reconciliation aid.
+- The live Phase 1 module remains the source of truth for the dashboard; this notebook is a learning and reconciliation aid based on the frozen snapshot.
 
 ## 7. Exercises
 
@@ -177,15 +179,15 @@ The Phase 1 notebook now includes an arithmetic-versus-geometric attribution tab
 
 | Check | Result |
 |---|---:|
-| Arithmetic contribution sum | 247.54% |
-| Geometric TWR | 739.57% |
-| Reported TWR | 739.57% |
-| NVDA geometric contribution | 220.87% |
-| AAPL geometric contribution | 50.33% |
-| MSFT geometric contribution | 32.01% |
-| Technology geometric contribution | 536.74% |
+| Arithmetic contribution sum | 253.90% |
+| Geometric TWR | 790.67% |
+| Reported TWR | 790.67% |
+| NVDA geometric contribution | 229.67% |
+| AAPL geometric contribution | 51.41% |
+| MSFT geometric contribution | 33.10% |
+| Technology geometric contribution | 564.38% |
 
-The drawdown episode from 2026-10-06 to 2026-12-15 was -35.69%. NVDA drove -38.05% in simple contribution (-40.60% log contribution), or 92.0% of the episode's log loss. The notebook also asserts that daily contributions tie to the flow-adjusted return and geometric TWR, so the attribution is reconciled rather than illustrative.
+The drawdown episode from 2026-10-06 to 2026-12-15 was -35.54%. NVDA drove -37.75% in simple contribution (-40.27% log contribution), or 91.7% of the episode's log loss. The notebook also asserts that daily contributions tie to the flow-adjusted return and geometric TWR, so the attribution is reconciled rather than illustrative.
 
 ---
 

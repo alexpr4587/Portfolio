@@ -4,7 +4,7 @@
 - **Phase / module:** Phase 5, Portfolio Construction
 - **Core question:** *How should I weight the book?*
 - **Production target:** `backend/app/optimizer.py`
-- **Research data:** yfinance adjusted close prices from 2015 onward
+- **Research data:** frozen yfinance snapshot `research/data/snapshots/2026-12-19/` with prices through 2026-12-18; no network access during execution
 
 ---
 
@@ -24,14 +24,14 @@ The notebook also includes the plan's toy acceptance tests and a monthly backtes
 ## 2. Inputs and assumptions
 
 - Universe: `AAPL, MSFT, NVDA, JPM, XOM, JNJ, PG, HD`
-- Price window: 2015-01-05 to 2026-12-17 (3,007 daily returns)
-- Backtest start: 2019-01-01, with a 252-day warm-up
+- Price window: 2015-01-05 to 2026-12-18 (3,008 daily returns)
+- Backtest start: 2019-01-01, with a 252-day trailing estimation window
 - Covariance annualisation: `* 252`
-- Ledoit-Wolf shrinkage used for most optimisers
+- Ledoit-Wolf shrinkage used for most optimizers
 - EWMA `lambda = 0.94`
-- Max single weight: 40% for the capped optimisers; 22% in the constrained cvxpy example
-- Transaction cost: 10 bps per unit of one-way turnover in the backtest
-- Risk-free rate: live yield curve (`^IRX` preferred, `^TNX` fallback), latest 4.28% annualised; applied as a daily exact-compounded excess-rate series.
+- Max single weight: 40% for the capped optimizers; 22% in the constrained cvxpy example
+- Transaction cost: 10 bps per unit of one-way turnover in the backtest, including the initial 100% turnover cost
+- Risk-free rate: frozen-snapshot yield curve (`^IRX` preferred, `^TNX` fallback where missing), latest 4.290% annualised; applied as a daily exact-compounded excess-rate series
 - No shorts, fully invested
 
 ---
@@ -104,17 +104,17 @@ A minimum-variance problem with:
 - fully invested, long-only,
 - max single weight 22%,
 - Technology sector cap 30%,
-- one-way turnover vs the sample book <= 25%,
+- one-way turnover vs the latest drifted buy-and-hold book <= 25%,
 - expected return floor 20%.
 
-The solver status is printed explicitly. If infeasible, the caps or floor must change.
+The solver status is printed explicitly. Because the drifted book is 82.56% Technology, the 25% turnover limit is infeasible against the 30% sector cap (minimum one-way turnover 52.56%). The notebook reports that infeasibility and re-solves with the turnover limit explicitly relaxed to 60%.
 
 ### 3.6 Rebalancing simulation
 
 For each strategy:
 
-- at each rebalance, estimate weights using returns strictly up to the previous day,
-- pay `turnover * 10 bps`,
+- at each rebalance, estimate weights from a trailing 252-day window ending strictly before the rebalance day,
+- charge `turnover * 10 bps`, including the initial 100% one-way turnover to move from cash to the first portfolio,
 - apply the day's asset returns,
 - let weights drift between rebalances.
 
@@ -135,9 +135,9 @@ Metrics: CAGR, volatility, Sharpe, max drawdown, total one-way turnover, number 
 
 | Estimator | Condition number | Shrinkage |
 |---|---:|---:|
-| Sample | 21.62 | — |
-| EWMA | **129.31** | — |
-| Ledoit-Wolf | 20.52 | 0.01 |
+| Sample | 21.63 | — |
+| EWMA | **119.15** | — |
+| Ledoit-Wolf | 20.53 | 0.01 |
 
 EWMA is the most ill-conditioned, reflecting recent volatility differences and less effective averaging.
 
@@ -145,14 +145,14 @@ EWMA is the most ill-conditioned, reflecting recent volatility differences and l
 
 | Ticker | Equal | MinVar | MinVar cap 40% | Risk parity | HRP | Max Sharpe cap 40% |
 |---|---:|---:|---:|---:|---:|---:|
-| AAPL | 12.50% | 1.36% | 1.36% | 10.08% | 7.64% | **17.64%** |
-| MSFT | 12.50% | 7.50% | 7.50% | 10.48% | 8.13% | 0.00% |
-| NVDA | 12.50% | 0.84% | 0.84% | 7.15% | 3.24% | **40.00%** |
-| JPM | 12.50% | 2.39% | 2.39% | 10.99% | 11.31% | **9.82%** |
-| XOM | 12.50% | 13.32% | 13.32% | 13.20% | 10.79% | 0.00% |
-| JNJ | 12.50% | **34.40%** | **34.40%** | **18.31%** | **23.19%** | **32.54%** |
+| AAPL | 12.50% | 1.36% | 1.36% | 10.08% | 7.64% | **17.94%** |
+| MSFT | 12.50% | 7.46% | 7.46% | 10.48% | 8.13% | 0.00% |
+| NVDA | 12.50% | 0.83% | 0.83% | 7.15% | 3.23% | **40.00%** |
+| JPM | 12.50% | 2.41% | 2.41% | 10.99% | 11.31% | **9.69%** |
+| XOM | 12.50% | 13.28% | 13.28% | 13.19% | 10.79% | 0.00% |
+| JNJ | 12.50% | **34.45%** | **34.45%** | **18.32%** | **23.20%** | **32.36%** |
 | PG | 12.50% | **33.23%** | **33.23%** | **17.85%** | **22.77%** | 0.00% |
-| HD | 12.50% | 6.96% | 6.96% | 11.93% | 12.93% | 0.00% |
+| HD | 12.50% | 6.99% | 6.99% | 11.94% | 12.93% | 0.00% |
 
 All weight vectors sum to 1.
 
@@ -170,39 +170,42 @@ HRP weight sum:             1.0
 
 | Scenario | Expected return | Volatility | Sharpe |
 |---|---:|---:|---:|
-| Full sample mean | **34.09%** | **25.48%** | **1.17** |
-| Half sample mean | **17.64%** | **26.58%** | **0.50** |
-| 50/50 shrunk to equal | **22.14%** | **17.41%** | **1.03** |
+| Full sample mean | **34.29%** | **25.52%** | **1.18** |
+| Half sample mean | **17.75%** | **26.63%** | **0.51** |
+| 50/50 shrunk to equal | **22.26%** | **17.38%** | **1.03** |
 
-The weights move substantially: for example AAPL is 17.64% under the full mean, 23.84% under the half mean, and 7.80% under shrinkage; PG is 0%, 0%, and 21.95%. The "optimal" portfolio is largely a return-forecast artifact.
+The weights move substantially across return assumptions; the "optimal" portfolio is largely a return-forecast artifact.
 
 ### Constrained solution
 
-- Solver status: **optimal**
-- One-way turnover vs sample book: **25.00%** (binding)
-- Technology weight: **28.35%** (under the 30% cap)
-- Expected return: **20.00%** (binding floor)
-- Volatility: **16.77%**
+- Current weights source: drifted `buy_and_hold` export as-of 2026-12-18.
+- Solver status at turnover <= 25%: **infeasible**, because Technology is 82.56% vs the 30% cap and required one-way turnover is at least 52.56%.
+- Re-solved with turnover limit relaxed to **60%**: optimal.
+- Turnover vs current drifted book: **54.63%**; vs initial target: **27.13%**.
+- Technology weight: **27.94%** (under the 30% cap).
+- Expected return: **20.00%** (binding floor).
+- Volatility: **16.72%**.
 
-| Ticker | Current | Constrained |
-|---|---:|---:|
-| AAPL | 18.00% | 8.79% |
-| MSFT | 18.00% | 8.22% |
-| NVDA | 12.00% | 11.34% |
-| JPM | 12.00% | 9.13% |
-| XOM | 10.00% | 11.00% |
-| JNJ | 10.00% | 22.00% |
-| PG | 10.00% | 22.00% |
-| HD | 10.00% | 7.52% |
+| Ticker | Current drifted | Initial target | Constrained | Delta vs current |
+|---|---:|---:|---:|---:|
+| AAPL | 17.87% | 18.00% | 8.48% | -9.39% |
+| MSFT | 9.73% | 18.00% | 8.09% | -1.65% |
+| NVDA | 54.96% | 12.00% | 11.37% | -43.59% |
+| JPM | 5.31% | 12.00% | 7.83% | +2.52% |
+| XOM | 3.87% | 10.00% | 13.13% | +9.27% |
+| JNJ | 2.88% | 10.00% | 22.00% | +19.12% |
+| PG | 2.69% | 10.00% | 22.00% | +19.31% |
+| HD | 2.69% | 10.00% | 7.10% | +4.41% |
 
-### Rebalancing backtest (2019 onward)
+### Rebalancing backtest (2019 onward, trailing 252-day window, initial turnover charged)
 
 | Strategy | CAGR | Vol | Sharpe | Max DD | Total one-way turnover | Rebalances |
 |---|---:|---:|---:|---:|---:|---:|
-| Equal weight — monthly | 24.77% | 19.75% | 1.15 | -32.74% | 233.53% | 97 |
-| Equal weight — 5pp band | **25.44%** | 19.83% | **1.18** | -32.59% | **87.91%** | **12** |
-| Min variance — monthly | 13.19% | **16.33%** | 0.69 | **-30.11%** | 169.40% | 97 |
-| Risk parity — monthly | 21.20% | 17.97% | 1.07 | -32.07% | 216.33% | 97 |
+| Equal weight — monthly | 25.06% | 19.76% | 1.09 | -32.74% | 333.53% | 97 |
+| Equal weight — 5pp band | **25.73%** | 19.84% | **1.11** | -32.59% | **187.91%** | **12** |
+| Min variance — monthly | 12.70% | **15.98%** | 0.66 | **-30.84%** | 555.08% | 97 |
+| Risk parity — monthly | 20.52% | 17.71% | 0.99 | -31.78% | 340.37% | 97 |
+| Phase 1 `rebalanced_daily` reference | 26.83% | 20.84% | 1.12 | -32.16% | — | — |
 
 ---
 
@@ -210,10 +213,10 @@ The weights move substantially: for example AAPL is 17.64% under the full mean, 
 
 - Min variance concentrates in the lowest-vol names (JNJ, PG) and away from NVDA. That is mathematically correct but may be economically undesirable if the low-vol names are not cheap.
 - Risk parity and HRP are more diversified than min variance. HRP's cluster-based allocation gives more to JNJ/PG but does not collapse everything into them.
-- Max Sharpe puts 40% in NVDA and 34% in JNJ under the full-sample mean. Under a different `mu` assumption the weights are completely different. This is the clearest evidence that mean-variance is a sensitivity tool, not a truth machine.
-- The equal-weight 5pp band had the best CAGR/Sharpe and a fraction of the turnover (87.91% vs 233.53%) with only 12 rebalances. In this sample, trading less helped after costs. Min variance had the lowest volatility and best drawdown but materially lower return.
-- The constrained cvxpy solution is a feasible, transparent compromise: it respects the sector cap, max weight, turnover budget, and return floor, but the binding constraints mean the result is a policy choice as much as an optimum.
-- Toy tests passed, so the optimiser implementations are at least internally consistent on a known case.
+- Max Sharpe puts 40% in NVDA and 32% in JNJ under the full-sample mean. Under a different `mu` assumption the weights are completely different. This is the clearest evidence that mean-variance is a sensitivity tool, not a truth machine.
+- The equal-weight 5pp band had the best CAGR/Sharpe and less than half the turnover (187.91% vs 333.53%) with only 12 rebalances. In this sample, trading less helped after costs. Min variance had the lowest volatility and best drawdown but materially lower return.
+- The 25% turnover constraint against the drifted book is infeasible: Technology is already 82.56% and NVDA alone is 54.96%. The notebook reports the infeasibility and then solves a relaxed 60% turnover problem; the binding constraints make the result a policy choice as much as an optimum.
+- Toy tests passed, so the optimizer implementations are at least internally consistent on a known case. The backtest now uses trailing 252-day estimation and charges the initial 100% one-way turnover, so its Sharpe/CAGR figures are more conservative than an uncosted warm-up.
 
 ---
 
@@ -225,7 +228,7 @@ The weights move substantially: for example AAPL is 17.64% under the full mean, 
 - Expected returns are sample means; Black-Litterman and resampled alternatives are built in this notebook's extensions section, along with the constrained frontier and CVaR LP.
 - The backtest rebalances on daily closes and applies cost proportional to one-way turnover.
 - Weight functions are re-estimated from trailing data, but the covariance window and rebalance schedule are research choices.
-- The constrained problem's 20% return floor and 25% turnover limit are arbitrary policy inputs, not discovered optima.
+- The constrained problem's 20% return floor and 25% turnover limit are arbitrary policy inputs, not discovered optima; the 60% relaxation is reported only because the original problem is infeasible after drift.
 
 ## 7. Exercises
 
@@ -243,12 +246,12 @@ The weights move substantially: for example AAPL is 17.64% under the full mean, 
 
 The Phase 5 notebook now adds a constrained efficient frontier, OAS comparison, Black-Litterman and alternative portfolios, exact cardinality enumeration, turnover penalties, and cost/slippage sensitivity.
 
-- **Covariance conditioning:** Ledoit-Wolf 20.5, OAS 21.4, sample 21.6, EWMA 129.3. OAS shrinkage is 0.002, so it is very close to sample here.
-- **Constrained frontier:** feasible target returns run from 13.13% to 38.96% with the 40% weight cap, and annualised volatility from 15.09% to 30.99%. Effective N falls from about 4.4 to 2.8 at the top of the frontier.
-- **Black-Litterman:** the posterior shrinks NVDA's sample mean from 59.40% to 20.34% and produces more balanced weights (AAPL/MSFT/NVDA 12.88% each). The summary table gives expected return/volatility of 22.42%/18.54% for BL, 30.37%/22.84% for resampled max-Sharpe, 17.94%/16.73% for HCP, 25.02%/19.71% for min correlation, 19.24%/16.57% for max diversification, 34.90%/26.21% for fractional Kelly, and 12.02%/15.39% for empirical CVaR 99%. Resampled max-Sharpe weights have an average cross-asset standard deviation of 11.30%.
+- **Covariance conditioning:** Ledoit-Wolf 20.5, OAS 21.4, sample 21.6, EWMA 119.2. OAS shrinkage is 0.002, so it is very close to sample here.
+- **Constrained frontier:** feasible target returns run from 13.25% to 39.18% with the 40% weight cap, and annualised volatility from 15.09% to 31.00%. Effective N falls from about 3.9 to 2.8 at the top of the frontier.
+- **Black–Litterman:** the posterior shrinks NVDA's sample mean from 59.63% to 20.36% and produces more balanced weights (AAPL/MSFT/NVDA around 12.9% each) using an equal-weight prior, not a market-cap prior. The summary table gives expected return/volatility of 22.58%/18.55% for BL, 30.74%/23.11% for resampled max-Sharpe, 18.10%/16.74% for HCP, 25.20%/19.71% for min correlation, 19.39%/16.57% for max diversification, 35.14%/26.28% for fractional Kelly, and 12.14%/15.39% for empirical CVaR 99%. Resampled max-Sharpe weights have an average cross-asset standard deviation of 11.97%.
 - **Cardinality:** exact 4-of-8 minimum-variance enumeration picks MSFT, XOM, JNJ, and PG at 15.20% volatility.
-- **Turnover penalty:** moving from zero to 0.5% penalty cuts one-way turnover from 51.0% to 35.8% while volatility rises only from 15.09% to 15.31%; NVDA is driven to 0%.
-- **Cost/slippage sensitivity:** equal-weight monthly rebalancing has 24.77% CAGR at 10 bps all-in cost vs 24.44% at 100 bps; the 5pp band has 25.44% vs 25.32%. Turnover is 233.5% vs 87.9%, with 97 vs 12 rebalances.
+- **Turnover penalty:** moving from zero to 0.5% penalty cuts one-way turnover from 75.8% to 64.1% vs current weights while volatility rises only from 15.09% to 15.24%; NVDA is driven below 1%.
+- **Cost/slippage sensitivity:** equal-weight monthly rebalancing has 25.06% CAGR at 10 bps all-in cost vs 24.59% at 100 bps; the 5pp band has 25.73% vs 25.46%. Turnover is 333.5% vs 187.9%, with 97 vs 12 rebalances.
 
 The frontier and alternative weights are in-sample diagnostics on a small universe; the cost grid is an assumption sensitivity, not an impact model or out-of-sample proof.
 
@@ -264,7 +267,7 @@ I track the full research stack in [`Quant-Research-Stack.ipynb`](../Quant-Resea
 - Equal weight, minimum variance, risk parity, HRP, and max Sharpe with expected-return sensitivity.
 - A constrained cvxpy problem with max weight, Technology sector cap, turnover limit, and no-short constraints.
 - A constrained target-return efficient frontier and plot with a 40% weight cap.
-- Black-Litterman posterior with three explicit views, Michaud-style resampled max-Sharpe (100 bootstrap draws), HCP, minimum-correlation, maximum-diversification, fractional-Kelly, and empirical Rockafellar-Uryasev CVaR 99% portfolios.
+- Black-Litterman posterior with three explicit views and an equal-weight prior, resampled max-Sharpe (100 bootstrap draws), HCP, minimum-correlation, maximum-diversification, fractional-Kelly (mean-variance utility at γ = 4, not log-growth Kelly), and empirical Rockafellar-Uryasev CVaR 99% portfolios.
 - Exact 4-of-8 cardinality-constrained minimum-variance enumeration.
 - Turnover-penalized minimum-variance grid and all-in cost/slippage sensitivity grid for monthly vs 5pp drift-band rebalancing.
 - Toy acceptance tests for the optimizers.

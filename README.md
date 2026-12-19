@@ -2,9 +2,10 @@
 
 A personal **portfolio research & management system** with a professional,
 institutional-style web terminal. Phase 1 (Portfolio Tracker) is live and
-connected to a running **Interactive Brokers Gateway** container. Phases 2–6 are
-intentionally left as placeholders for you to build the quantitative models
-yourself.
+connected to a running **Interactive Brokers Gateway** container. Phases 2–6 in
+the web app remain placeholders for you to build the production quantitative
+models yourself; independent exploratory research labs for those topics live
+under `research/notebooks/Phases/` and are not wired into the app.
 
 > Read-only towards the broker. No order endpoints exist in this app.
 
@@ -24,7 +25,9 @@ yourself.
 - **Institutional terminal UI** — persistent sidebar, Overview, Portfolio,
   Data & Integrations and Settings, with compact tables, charts and diagnostics.
 - **Phase 2–6 placeholders** that explain the planned inputs and build targets
-  without fabricating analytics or risk metrics.
+  without fabricating analytics or risk metrics. The separate Phase 1–6 research
+  notebooks under `research/notebooks/Phases/` are exploratory labs only and are
+  not connected to the UI or backend.
 
 ## The six modules
 

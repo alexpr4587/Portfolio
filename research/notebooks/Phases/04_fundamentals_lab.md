@@ -4,7 +4,7 @@
 - **Phase / module:** Phase 4, Quality Compounder Research
 - **Core question:** *Is this a good business at a sensible price?*
 - **Production target:** `backend/app/fundamentals.py`
-- **Research data:** yfinance financial statements and `info` snapshots
+- **Research data:** frozen yfinance snapshot `research/data/snapshots/2026-12-19/` (financial statements, metadata, and market caps), loaded with no network calls
 
 ---
 
@@ -31,7 +31,7 @@ The notebook is a **research screen**, not a buy list. It computes the metrics f
 ## 2. Inputs and assumptions
 
 - Universe: `AAPL, MSFT, NVDA, JPM, XOM, JNJ, PG, HD`
-- Statement sources: `Ticker.financials`, `Ticker.balance_sheet`, `Ticker.cashflow`, `Ticker.info`
+- Statement sources: frozen snapshot copies of `Ticker.financials`, `Ticker.balance_sheet`, `Ticker.cashflow`, and `Ticker.info`
 - Latest fiscal periods in this run range from 2025-12-31 to 2026-09-30, with 4–5 annual periods per company
 - yfinance statements are a current snapshot and may be restated; they do **not** carry SEC `filed` dates or accession numbers
 - Financials (JPM) need a different template: ROIC, FCF, EV/EBITDA, and interest coverage are not meaningful in the same way as for non-financials
@@ -68,7 +68,7 @@ Debt/EBITDA     = total_debt / EBITDA
 Net debt/EBITDA = (total_debt - cash) / EBITDA
 Interest cover  = EBIT / interest_expense
 Dilution        = shares_t / shares_{t-k} - 1
-P/E             = market cap / net income (or yfinance trailing P/E)
+P/E             = current market cap / latest fiscal-year net income
 EV              = market cap + total debt - cash
 EV/EBITDA       = EV / EBITDA
 EV/FCF          = EV / FCF
@@ -109,7 +109,7 @@ Each metric is converted to a cross-sectional percentile rank. Leverage, dilutio
 | Valuation | FCF yield | 5% |
 | Valuation | EV / EBITDA | 5% |
 
-The score is a rank **within this sample**, not an absolute grade. It is unstable with eight names and should not be compared across sectors without adjustment.
+The score is a rank **within this sample**, not an absolute grade. It is unstable with eight names and should not be compared across sectors without adjustment. JPM is flagged `bank_template=True`; bank-sensitive score metrics (plus non-comparable EV/FCF fields) are masked to missing instead of being scored as industrial values.
 
 ### 3.5 Valuation and capital allocation
 
@@ -142,27 +142,27 @@ They answer "how did the latest CFO get deployed?" Ratios can exceed 100% when t
 
 | Ticker | ROIC | ROE | Op margin | FCF margin | Rev CAGR 3y | EPS proxy CAGR 3y | Net debt/EBITDA | Interest cover | P/E | EV/EBITDA | FCF yield |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| AAPL | **68.3%** | 142.3% | 33.0% | 28.4% | 8% | 13% | 0.26 | 40.2 | 36.6 | 28.1 | 2.85% |
-| MSFT | 28.2% | 34.0% | 46.8% | 20.2% | 16% | 23% | 0.18 | 55.4 | 23.0 | 16.4 | 2.05% |
-| NVDA | **72.6%** | 101.5% | **60.4%** | 44.8% | **100%** | **203%** | 0.00 | **547.1** | 14.8 | 22.8 | 2.93% |
-| JPM | 6.8% | 15.7% | — | **-81.3%** | 12% | 19% | — | 0.74 | 12.6 | — | **-18.52%** |
-| XOM | 9.7% | 11.0% | 10.5% | 7.3% | -7% | -20% | 0.48 | 69.4 | 15.9 | 9.5 | 3.87% |
-| JNJ | 21.3% | 35.0% | 27.2% | 20.5% | 6% | 17% | 0.80 | 34.6 | 38.2 | 18.0 | 3.19% |
-| PG | 19.3% | 29.7% | 22.7% | 17.4% | 2% | 4% | **1.03** | 24.2 | 25.8 | 17.3 | 3.81% |
-| HD | 23.3% | **145.5%** | 12.7% | 7.7% | 2% | -5% | **2.54** | 8.7 | 23.0 | 15.5 | 3.87% |
+| AAPL | **68.3%** | 142.3% | 33.0% | 28.4% | 8% | 13% | 0.26 | 40.2 | 37.1 | 28.9 | 2.77% |
+| MSFT | 28.2% | 34.0% | 46.8% | 20.2% | 16% | 23% | 0.18 | 55.4 | 25.1 | 16.8 | 1.99% |
+| NVDA | **72.6%** | 101.5% | **60.4%** | 44.8% | **100%** | **203%** | 0.00 | **547.1** | 28.2 | 23.4 | 2.85% |
+| JPM | 6.8% | 15.7% | — | **-81.3%** | 12% | 19% | — | 0.74 | 14.5 | — | **-18.29%** |
+| XOM | 9.7% | 11.0% | 10.5% | 7.3% | -7% | -20% | 0.48 | 69.4 | 21.8 | 9.8 | 3.75% |
+| JNJ | 21.3% | 35.0% | 27.2% | 20.5% | 6% | 17% | 0.80 | 34.6 | 22.8 | 18.2 | 3.16% |
+| PG | 19.3% | 29.7% | 22.7% | 17.4% | 2% | 4% | **1.03** | 24.2 | 25.6 | 17.6 | 3.75% |
+| HD | 23.3% | **145.5%** | 12.7% | 7.7% | 2% | -5% | **2.54** | 8.7 | 23.4 | 15.7 | 3.81% |
 
 ### Score
 
 | Rank | Ticker | Score | Missing metrics |
 |---:|---|---:|---:|
-| 1 | NVDA | **83.0** | 0 |
-| 2 | AAPL | 66.6 | 0 |
-| 3 | MSFT | 66.1 | 0 |
-| 4 | JNJ | 52.5 | 0 |
-| 5 | HD | 46.4 | 0 |
-| 6 | PG | 41.0 | 0 |
-| 7 | JPM | 39.4 | **3** |
-| 8 | XOM | 35.0 | 0 |
+| 1 | NVDA | **82.3** | 0 |
+| 2 | AAPL | 65.3 | 0 |
+| 3 | MSFT | 63.8 | 0 |
+| 4 | JPM | 54.4 | **8** |
+| 5 | JNJ | 49.8 | 0 |
+| 6 | HD | 43.9 | 0 |
+| 7 | PG | 38.1 | 0 |
+| 8 | XOM | 32.3 | 0 |
 
 ### Capital allocation (latest, % of CFO)
 
@@ -183,8 +183,8 @@ They answer "how did the latest CFO get deployed?" Ratios can exceed 100% when t
 
 - NVDA ranks first on growth, margins, and effective FCF; AAPL and MSFT follow on quality and FCF conversion. XOM ranks last on the cross-sector score because of weak margins/growth and a higher leverage profile, not because it is a bad business.
 - ROE is distorted by buybacks and small equity bases: AAPL 142% and HD 145% are not directly comparable to MSFT 34%. The same applies to JPM and other banks. Use ROIC and sector-specific metrics for those comparisons.
-- JPM's FCF, FCF yield, and EV/EBITDA are not meaningful in this template; its score is flagged with 3 missing metrics. A bank needs net interest margin, efficiency ratio, CET1, P/TBV, and credit-cost analysis.
-- Valuation is a screen, not a margin of safety: NVDA's high growth and 14.8 P/E can both be true, but the P/E is based on current earnings that may not persist.
+- JPM's FCF, FCF yield, and EV/EBITDA are not meaningful in this template; it is flagged `bank_template=True` with 8 missing metrics. A bank needs net interest margin, efficiency ratio, CET1, P/TBV, and credit-cost analysis.
+- Valuation is a screen, not a margin of safety: NVDA's high growth and 28.2 P/E can both be true, but the P/E uses latest fiscal-year net income that may not persist. P/E is computed as current market cap / latest fiscal-year net income, not the mixed-vintage yfinance trailing P/E.
 - The score is a rank within eight names; a one-notch change in a metric can reorder companies. Use it to structure the thesis, not to replace judgment.
 
 ---
@@ -217,18 +217,20 @@ The Phase 4 notebook now builds a cross-sectional fundamental factor feature tab
 
 | Ticker | Profitability | Quality | Value | Investment | Size | Composite |
 |---|---:|---:|---:|---:|---:|---:|
-| NVDA | 1.52 | 1.88 | 0.16 | 0.72 | 1.12 | 1.08 |
-| AAPL | 0.76 | 0.82 | -0.90 | 0.00 | 1.49 | 0.44 |
-| MSFT | 0.40 | 0.79 | 0.08 | -0.41 | 1.11 | 0.39 |
-| JPM | 0.00 | -0.92 | 0.00 | 0.00 | -0.32 | -0.25 |
-| PG | -0.24 | -0.82 | 0.03 | 0.58 | -1.02 | -0.29 |
-| XOM | -0.71 | -1.20 | 0.96 | 0.00 | -0.57 | -0.30 |
-| JNJ | -0.09 | -0.08 | -0.26 | -0.73 | -0.60 | -0.35 |
-| HD | -0.47 | -0.47 | 0.24 | -0.04 | -1.21 | -0.39 |
+| NVDA | 1.81 | 1.76 | -0.66 | 0.72 | 1.01 | 0.93 |
+| AAPL | 0.74 | 0.71 | -1.50 | 0.00 | 1.36 | 0.26 |
+| MSFT | 0.21 | 0.62 | -0.47 | -0.41 | 1.00 | 0.19 |
+| PG | -0.47 | -0.95 | 0.38 | 0.58 | -1.00 | -0.29 |
+| JNJ | -0.27 | -0.24 | 0.29 | -0.73 | -0.61 | -0.31 |
+| XOM | -1.14 | -1.31 | 1.23 | 0.00 | -0.58 | -0.36 |
+| HD | -0.89 | -0.60 | 0.73 | -0.04 | -1.19 | -0.40 |
+| JPM | NaN | NaN | NaN | NaN | NaN | NaN |
+
+JPM is excluded from the cross-sectional z-score universe because bank fundamentals are not comparable; its feature row remains `NaN` and the exported artifact stays shape `(8, 12)`.
 
 The table is saved to `research/data/fundamental_features_latest.parquet` for later factor work.
 
-The reverse DCF derives its discount rate from the live yield curve: latest `rf = 4.28%` (`^IRX`), WACC = `rf + 5% ERP = 9.28%`, terminal growth = `min(rf, WACC - 1%) = 4.28%`, explicit forecast = 5 years. Implied 5-year FCF growth: MSFT 25.9%, AAPL 17.4%, NVDA 16.7%, JNJ 14.2%, PG 10.0%, XOM 10.0%, HD 9.6%; JPM is NaN because reported FCF is negative (-$147.8B). These are expectations embedded in current prices, not forecasts.
+The reverse DCF derives its discount rate from the frozen-snapshot yield curve: latest as-of `rf = 4.290%` (`^IRX`), WACC = `rf + 5% ERP = 9.29%`, terminal growth = `min(rf, WACC - 1%) = 4.290%`, explicit forecast = 5 years. Implied 5-year FCF growth: MSFT 25.9%, AAPL 17.4%, NVDA 16.7%, JNJ 14.2%, PG 10.0%, XOM 10.0%, HD 9.6%; JPM is NaN because reported FCF is negative (-$147.8B). These are expectations embedded in current prices, not forecasts.
 
 ---
 

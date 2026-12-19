@@ -4,7 +4,7 @@
 - **Phase / module:** Phase 6, Advanced Research
 - **Core question:** *Do statistical factors, regimes, Bayesian estimators, and forecasts survive out of sample?*
 - **Production target:** `backend/app/research.py`
-- **Research data:** yfinance prices from 2015 onward, plus ETF factor proxies
+- **Research data:** frozen yfinance snapshot `research/data/snapshots/2026-12-19/` with prices, yield curve, and ETF factor proxies; no network access during execution
 
 ---
 
@@ -27,9 +27,9 @@ Every experiment gets a train/test split, a baseline, and a written verdict. The
 
 - Universe: `AAPL, MSFT, NVDA, JPM, XOM, JNJ, PG, HD`
 - Factor proxies: `SPY` (market), `IWM` (size), `IWD`/`IWF` (value/growth), `QUAL` (quality), `USMV` (low-vol/conservative)
-- Risk-free rate: live yield curve (`^IRX` 13-week T-bill preferred, `^TNX` 10-year fallback), converted to a daily exact-compounded rate
+- Risk-free rate: frozen-snapshot yield curve (`^IRX` 13-week T-bill preferred, `^TNX` 10-year fallback where `^IRX` is missing), converted to a daily exact-compounded rate
 - Train: 2015-01-05 to 2021-12-31 (1,762 days)
-- Test: 2022-01-03 to 2026-12-17 (1,245 days)
+- Test: 2022-01-03 to 2026-12-18 (1,246 days)
 - Daily returns for PCA/factors/HMM/forecasting; monthly returns for the Bayesian illustration
 - ETF proxies are **not** official Fama-French factors
 - Eight stocks is far too small for stable statistical inference; everything is illustrative
@@ -131,7 +131,7 @@ The models are intentionally not tuned to look good.
 
 ### 3.7 Scorecard
 
-Each experiment is recorded with train/test windows, baseline, result, and a `survived` verdict.
+Each experiment is recorded with train/test windows, baseline, result, a computed verdict, and the explicit decision rule. The verdicts cover six experiments: PCA, factor models, HMM regimes, Bayesian estimators, GARCH volatility, and ARIMA/state-space returns. Descriptive experiments receive descriptive-only verdicts; only forecasting tests use survived/failed against a baseline.
 
 ---
 
@@ -141,11 +141,11 @@ Each experiment is recorded with train/test windows, baseline, result, and a `su
 
 | Component | Train variance explained | Test variance explained |
 |---|---:|---:|
-| PC1 | **52.25%** | **35.69%** |
-| PC2 | 12.64% | 20.34% |
+| PC1 | **52.25%** | **35.74%** |
+| PC2 | 12.64% | 20.30% |
 | PC3 | 10.50% | 11.61% |
 | PC4 | 6.11% | 7.99% |
-| PC5 | 5.66% | 7.22% |
+| PC5 | 5.66% | 7.23% |
 
 PC1 loading correlation train vs test (sign-aligned): **0.503**.
 
@@ -155,9 +155,9 @@ PC1 loadings are all positive and similar in magnitude (about 0.32–0.40), whic
 
 | Model | Average train R² | Average OOS R² | Average absolute alpha (ann.) |
 |---|---:|---:|---:|
-| CAPM | 0.482 | 0.196 | 12.91% |
-| FF3 proxy | 0.591 | 0.299 | 9.93% |
-| FF5 proxy | **0.621** | **0.350** | **9.85%** |
+| CAPM | 0.482 | 0.197 | 12.84% |
+| FF3 proxy | 0.591 | 0.299 | 9.88% |
+| FF5 proxy | **0.621** | **0.350** | **9.79%** |
 
 CAPM market betas range from 0.63 (PG) to 1.54 (NVDA). Adding SMB/HML/RMW/CMA improves explanatory power, but the OOS R² is a contemporaneous fit statistic, not evidence of a profitable forecast.
 
@@ -165,7 +165,7 @@ CAPM market betas range from 0.63 (PG) to 1.54 (NVDA). Adding SMB/HML/RMW/CMA im
 
 | State | Days | Mean daily return | Mean 20d vol |
 |---|---:|---:|---:|
-| high_vol | 524 | 0.0009% | **1.41%** |
+| high_vol | 525 | 0.0043% | **1.41%** |
 | low_vol | 721 | 0.0758% | **0.70%** |
 
 Transition matrix (low/high ordered):
@@ -196,16 +196,16 @@ Covariance: average absolute off-diagonal correlation **0.349 → 0.271**; max c
 
 | Model | Variance MSE | Vol MAE (pct pts) | Avg annualised vol |
 |---|---:|---:|---:|
-| GARCH(1,1)-t | 15.78 | 0.611 | **16.3%** |
-| Naive 21d | 16.18 | 0.603 | 15.9% |
-| EWMA 0.94 | **15.43** | **0.603** | 16.1% |
+| GARCH(1,1)-t | 15.79 | 0.611 | **16.3%** |
+| Naive 21d | 16.19 | 0.603 | 15.9% |
+| EWMA 0.94 | **15.45** | **0.603** | 16.1% |
 
 | Return model | RMSE | MAE |
 |---|---:|---:|
-| ARIMA(1,0,0) | **0.01109** | 0.00778 |
-| Local level | 0.01110 | 0.00778 |
-| Naive train mean | **0.01109** | 0.00778 |
-| Random walk (0) | 0.01110 | 0.00780 |
+| ARIMA(1,0,0) | **0.01110** | 0.00779 |
+| Local level | 0.01111 | 0.00779 |
+| Naive train mean | **0.01110** | 0.00779 |
+| Random walk (0) | 0.01111 | 0.00781 |
 
 GARCH beats the naive 21-day variance baseline but **not** EWMA on MSE. ARIMA and the state-space model are indistinguishable from the naive mean/random walk. There is no evidence of exploitable return predictability here.
 
@@ -250,12 +250,13 @@ GARCH beats the naive 21-day variance baseline but **not** EWMA on MSE. ARIMA an
 The Phase 6 notebook now adds ICA/NMF, a rate factor, regime-conditioned covariance, clustering/GMM, anomaly detection, and additional forecasting models.
 
 - **ICA/NMF:** FastICA IC1 has absolute loading correlation 0.138 with PC1, so it finds a different decomposition rather than a stable substitute for PCA. NMF on non-negative returns puts AAPL/MSFT on NF1, NVDA on NF2, and JPM/XOM on NF3, which is economically interpretable but sensitive to the non-negativity assumption.
-- **Rate factor:** adding daily `^TNX` changes gives average train R² 0.623 and OOS R² 0.345 across the eight names; rate loadings are small for most names and larger negative for NVDA (-0.014) and positive for JPM (0.040). This is one macro proxy, not a full macro model.
+- **Rate factor:** adding daily `^TNX` changes gives average train R² 0.623 and OOS R² 0.345 across the eight names; rate loadings are small for most names and larger negative for NVDA (-0.014) and XOM (-0.028), positive for JPM (0.040). This is one macro proxy, not a full macro model.
 - **Regime covariance:** the low-vol HMM state has 1,201 train days, average annualised volatility 19.71%, average absolute correlation 0.195, and condition number 14.3. The high-vol state has 542 days, 39.21% volatility, 0.587 average absolute correlation, and condition number 39.9. The high-minus-low average volatility gap is 19.50 percentage points.
-- **Clustering:** K-means groups tech plus HD together, JNJ/PG together, and JPM/XOM together on the first three PCA loadings; spectral clustering separates JNJ/PG and JPM/XOM from the rest; DBSCAN isolates JNJ/PG and labels the other six as one group.
-- **GMM regimes:** the two-component GMM test-period labels have 188 high-vol days with mean return -0.2715% and mean 20-day vol 1.83%, and 1,057 low-vol days with mean return 0.1005% and mean 20-day vol 0.85%.
-- **Anomaly detection:** Isolation Forest flags 80 test days and Mahalanobis flags 70 days at a chi-square 99.9% threshold of 5.11. Average daily return on flagged days is 0.0384% for Isolation Forest and 0.3370% for Mahalanobis, so flags are not simply crash days; top reconstruction-error dates include 2026-11-23, 2025-04-09, and 2023-05-25.
-- **Forecasting:** Random Forest RMSE 0.01117, XGBoost 0.01167, and LightGBM 0.01182 all fail to beat naive train mean 0.01109 or random walk 0.01110. VAR(5) static SPY forecast RMSE is 0.01109 (MAE 0.00778), a GRU(16) on 20-day return windows gets RMSE 0.01510 (MAE 0.01205), and the MLP volatility model prints near-zero variance MSE alongside a similar naive baseline. None of these earns an allocation edge on this sample.
+- **Clustering:** K-means groups {AAPL, MSFT, NVDA, HD}, {JNJ, PG}, and {JPM, XOM} on the first three PCA loadings; spectral clustering produces the same three groups with different numeric labels; DBSCAN isolates {JNJ, PG} and labels the other six names as one group.
+- **GMM regimes:** the two-component GMM test-period labels have 189 high-vol days with mean return -0.2605% and mean 20-day vol 1.83%, and 1,057 low-vol days with mean return 0.1005% and mean 20-day vol 0.85%.
+- **Anomaly detection:** Isolation Forest flags 80 test days and Mahalanobis flags 70 days at a chi-square 99.9% threshold of 5.11. Average daily return on flagged days is 0.0414% for Isolation Forest and 0.3405% for Mahalanobis, so flags are not simply crash days; top reconstruction-error dates include 2026-11-23, 2025-04-09, and 2023-05-25.
+- **Forecasting:** Random Forest RMSE 0.01118, XGBoost 0.01170, and LightGBM 0.01185 all fail to beat naive train mean 0.01110 or random walk 0.01111. VAR(5) static SPY forecast RMSE is 0.01110 (MAE 0.00779), a GRU(16) on 20-day return windows gets RMSE 0.01509 (MAE 0.01204), and the MLP volatility model prints near-zero variance MSE alongside a similar naive baseline. None of these earns an allocation edge on this sample.
+- **Scorecard verdicts:** PCA fails the loading-correlation stability threshold (0.503 < 0.70); factor models are a descriptive contemporaneous fit; HMM regimes are a descriptive separation; Bayesian estimators pass an estimator sanity check; GARCH fails to beat EWMA; ARIMA/state-space fails to beat the better naive baseline by more than 1%.
 
 The clustering and regime labels are descriptive diagnostics; the anomaly detectors disagree on borderline dates, and the forecasting models need purged walk-forward validation and a larger universe before any construction use.
 
@@ -275,7 +276,7 @@ I track the full research stack in [`Quant-Research-Stack.ipynb`](../Quant-Resea
 - Isolation Forest, Mahalanobis distance, and autoencoder reconstruction-error anomaly detection.
 - Hierarchical Bayesian means and inverse-Wishart covariance.
 - GARCH(1,1)-t volatility, ARIMA(1,0,0)/local-level returns, VAR(5), Random Forest, XGBoost, LightGBM, an MLP volatility model, and a simple GRU sequence forecast.
-- A unified out-of-sample scorecard with a survived/failed verdict for each experiment.
+- A computed verdict scorecard covering six experiments (PCA, factor models, HMM regimes, Bayesian estimators, GARCH volatility, ARIMA/state-space returns) with explicit decision rules and baseline comparisons.
 
 These cover **statistical factors**, **linear/macro factor models**, **HMM/GMM regimes**, **regime-conditioned covariance**, **clustering**, **anomaly detection**, **Bayesian estimation**, **GARCH volatility**, and **transparent forecasting baselines** in the master stack.
 

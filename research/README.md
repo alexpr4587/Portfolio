@@ -19,7 +19,7 @@ research/
 │   ├── 01_portfolio_data.ipynb     read the book, hand-check TWR (runnable)
 │   ├── ibkr_connect.ipynb          connect to IBKR, inspect the account (runnable)
 │   ├── _template_model.ipynb       copy this for every new model
-│   └── Phases/                     end-to-end yfinance research labs for Phases 1–6
+│   └── Phases/                     end-to-end research labs for Phases 1–6 (frozen yfinance snapshots)
 ├── models/                   calibrated artefacts, model cards
 ├── data/                     intermediate Parquet/CSV (gitignored)
 └── theses/                   one Markdown thesis per company (Phase 6)
@@ -38,6 +38,10 @@ The notebooks read:
 - **Your book:** `data/portfolio.db` (SQLite) — snapshots, positions, transactions,
   cash flows.
 - **The lake:** `../DATABANK/silver/...` and `../DATABANK/gold/...` (Parquet).
+- **The phase labs:** a dated frozen snapshot under `research/data/snapshots/`
+  (prices, metadata, statements, market caps, manifest) plus canonical
+  `research/data/book_*.parquet` exports from Phase 1. Phase notebooks execute
+  offline from these files.
 
 ## Conventions
 
@@ -65,8 +69,8 @@ corresponding placeholder under `frontend/js/views/`.
 
 ## Quant research map
 
-- `notebooks/Quant-Research-Stack.ipynb` — my master map of the quant research stack (return/risk/factor modeling, optimization, stress testing, ML, and data/engineering), with `Built` / `Partial` / `Planned` / `Platform` statuses and prioritized next experiments.
-- `notebooks/Portfolio-Research.ipynb` — my executed end-to-end portfolio construction and risk pipeline (Black-Litterman, constrained optimization, Monte Carlo, VaR/CVaR, walk-forward).
+- `notebooks/Quant-Research-Stack.ipynb` — my master map of the quant research stack (return/risk/factor modeling, optimization, stress testing, ML, and data/engineering), with `Built` / `Partial` / `Planned` / `Platform` statuses, prioritized next experiments, and static execution-audit cells.
+- `notebooks/Portfolio-Research.ipynb` — existing end-to-end portfolio construction and risk pipeline (Black-Litterman, constrained optimization, Monte Carlo, VaR/CVaR, walk-forward); it was not audited in this pass and its Black-Litterman/equilibrium details should be rechecked before relying on them.
 - `notebooks/Phases/README.md` — index of the six phase labs and their written companions. Each phase notebook and companion ends with both an extensions section and a tailored `My quant stack connection` section listing what is built, what is partial, and the next experiments from the master map.
 
 ## Phase roadmap
@@ -80,12 +84,12 @@ corresponding placeholder under `frontend/js/views/`.
 | 5 Construction | `Phases/05_construction_lab.ipynb` | `research/models/` | `optimizer.py` |
 | 6 Advanced | `Phases/06_advanced_lab.ipynb` | `research/models/` | `research.py` |
 
-The `Phases/` notebooks are research-only, runnable end-to-end with a small yfinance universe (`phase_utils.py` handles the shared download/cache). See `Phases/README.md` for details. The UI placeholders name the backend targets.
+The `Phases/` notebooks are research-only and runnable end-to-end offline from dated frozen snapshots (`phase_utils.py` loads snapshot data; `book.py` exports/loads the canonical Phase 1 research books). They are not wired to the dashboard or backend. See `Phases/README.md` for details. The UI placeholders name the production backend targets.
 
 ## Reading order
 
 1. `notebooks/Quant-Research-Stack.ipynb` for the full quant research map, statuses, and backlog.
-2. `notebooks/Portfolio-Research.ipynb` for my executed portfolio construction and risk pipeline.
+2. `notebooks/Portfolio-Research.ipynb` for the existing portfolio construction and risk pipeline (not audited in the Phase 1–6 pass).
 3. `PLAN.md` §6 (DATABANK) and §7 (IBKR) for the data plumbing.
 4. `docs/databank_guide.md` while querying the lake.
 5. `docs/ibkr_guide.md` while importing history.
