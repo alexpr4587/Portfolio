@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "stage": 0,
+    "purpose": "baseline extracted from saved outputs after executing all notebooks as-is",
+    "generated_at_utc": "2026-12-19T19:33:48.668120+00:00",
+    "branch": "audit-fixes",
+    "notebook_execution": {
+      "research/notebooks/Phases/01_portfolio_overview_lab.ipynb": {
+        "cells": 17,
+        "code_cells": 7,
+        "error_outputs": 0,
+        "all_code_executed": true
+      },
+      "research/notebooks/Phases/02_analytics_lab.ipynb": {
+        "cells": 20,
+        "code_cells": 8,
+        "error_outputs": 0,
+        "all_code_executed": true
+      },
+      "research/notebooks/Phases/03_risk_lab.ipynb": {
+        "cells": 24,
+        "code_cells": 10,
+        "error_outputs": 0,
+        "all_code_executed": true
+      },
+      "research/notebooks/Phases/04_fundamentals_lab.ipynb": {
+        "cells": 18,
+        "code_cells": 7,
+        "error_outputs": 0,
+        "all_code_executed": true
+      },
+      "research/notebooks/Phases/05_construction_lab.ipynb": {
+        "cells": 24,
+        "code_cells": 10,
+        "error_outputs": 0,
+        "all_code_executed": true
+      },
+      "research/notebooks/Phases/06_advanced_lab.ipynb": {
+        "cells": 28,
+        "code_cells": 12,
+        "error_outputs": 0,
+        "all_code_executed": true
+      },
+      "research/notebooks/Quant-Research-Stack.ipynb": {
+        "cells": 17,
+        "code_cells": 5,
+        "error_outputs": 0,
+        "all_code_executed": true
+      }
+    },
+    "note": "Values extracted programmatically from the saved notebook outputs after executing the notebooks as-is in Stage 0. Phase 6 scorecard result strings are truncated by pandas display in the saved output."
+  },
+  "phase1_portfolio_overview": {
+    "twr": 7.395703999999999,
+    "xirr": 0.306292,
+    "annualised_return": 0.307118,
+    "annualised_volatility": 0.295983,
+    "sharpe": 0.961086,
+    "max_drawdown": -0.356875,
+    "spy": {
+      "annualised_return": 0.158143,
+      "annualised_volatility": 0.193494,
+      "sharpe": 0.715735,
+      "max_drawdown": -0.337173
+    },
+    "latest_weights": {
+      "NVDA": 0.5572,
+      "AAPL": 0.1801,
+      "MSFT": 0.0962,
+      "JPM": 0.0513,
+      "XOM": 0.0347,
+      "JNJ": 0.0279,
+      "HD": 0.0264,
+      "PG": 0.0263
+    },
+    "max_drawdown_episode": {
+      "peak": "2026-10-06",
+      "trough": "2026-12-15",
+      "return": -0.3569
+    },
+    "summary_table": [
+      {
+        "Unnamed: 0": "Annualised return",
+        "Research book": 0.307118,
+        "SPY": 0.158143
+      },
+      {
+        "Unnamed: 0": "Annualised volatility",
+        "Research book": 0.295983,
+        "SPY": 0.193494
+      },
+      {
+        "Unnamed: 0": "Sharpe (dynamic rf=4.28%)",
+        "Research book": 0.961086,
+        "SPY": 0.715735
+      },
+      {
+        "Unnamed: 0": "Maximum drawdown",
+        "Research book": -0.356875,
+        "SPY": -0.337173
+      }
+    ]
+  },
+  "phase3_risk": {
+    "var_cvar_table": [
+      {
+        "method": "Historical",
+        "horizon": "1D",
+        "confidence": "95%",
+        "var": 0.0194,
+        "cvar": 0.030600000000000002
+      },
+      {
+        "method": "Parametric normal",
+        "horizon": "1D",
+        "confidence": "95%",
+        "var": 0.0206,
+        "cvar": 0.026099999999999998
+      },
+      {
+        "method": "Cornish-Fisher",
+        "horizon": "1D",
+        "confidence": "95%",
+        "var": 0.0173,
+        "cvar": null
+      },
+      {
+        "method": "Historical",
+        "horizon": "1D",
+        "confidence": "99%",
+        "var": 0.0359,
+        "cvar": 0.0513
+      },
+      {
+        "method": "Parametric normal",
+        "horizon": "1D",
+        "confidence": "99%",
+        "var": 0.029500000000000002,
+        "cvar": 0.034
+      },
+      {
+        "method": "Cornish-Fisher",
+        "horizon": "1D",
+        "confidence": "99%",
+        "var": 0.0639,
+        "cvar": null
+      },
+      {
+        "method": "Historical",
+        "horizon": "21D",
+        "confidence": "95%",
+        "var": 0.0732,
+        "cvar": 0.10800000000000001
+      },
+      {
+        "method": "Parametric normal",
+        "horizon": "21D",
+        "confidence": "95%",
+        "var": 0.0809,
+        "cvar": 0.1059
+      },
+      {
+        "method": "Cornish-Fisher",
+        "horizon": "21D",
+        "confidence": "95%",
+        "var": 0.06559999999999999,
+        "cvar": null
+      },
+      {
+        "method": "Historical",
+        "horizon": "21D",
+        "confidence": "99%",
+        "var": 0.12119999999999999,
+        "cvar": 0.1699
+      },
+      {
+        "method": "Parametric normal",
+        "horizon": "21D",
+        "confidence": "99%",
+        "var": 0.1217,
+        "cvar": 0.142
+      },
+      {
+        "method": "Cornish-Fisher",
+        "horizon": "21D",
+        "confidence": "99%",
+        "var": 0.2792,
+        "cvar": null
+      }
+    ]
+  },
+  "phase5_construction": {
+    "backtest_table": [
+      {
+        "strategy": "Equal weight - monthly",
+        "cagr": 0.2477,
+        "vol": 0.1975,
+        "sharpe": 1.04,
+        "max_drawdown": -0.3274,
+        "total_one_way_turnover": 2.3353,
+        "rebalances": 97
+      },
+      {
+        "strategy": "Equal weight - 5pp band",
+        "cagr": 0.2544,
+        "vol": 0.19829999999999998,
+        "sharpe": 1.07,
+        "max_drawdown": -0.3259,
+        "total_one_way_turnover": 0.8791,
+        "rebalances": 12
+      },
+      {
+        "strategy": "Min variance - monthly",
+        "cagr": 0.1319,
+        "vol": 0.16329999999999997,
+        "sharpe": 0.55,
+        "max_drawdown": -0.3011,
+        "total_one_way_turnover": 1.694,
+        "rebalances": 97
+      },
+      {
+        "strategy": "Risk parity - monthly",
+        "cagr": 0.212,
+        "vol": 0.1797,
+        "sharpe": 0.94,
+        "max_drawdown": -0.3207,
+        "total_one_way_turnover": 2.1633,
+        "rebalances": 97
+      }
+    ]
+  },
+  "phase6_advanced": {
+    "scorecard": [
+      {
+        "experiment": "PCA",
+        "train": "2015-2021",
+        "test": "2022-2026",
+        "baseline": "correlation structure / PC1",
+        "result": "PC1 explains 52.2% train vs 35.7% test; loadin...",
+        "survived": "partially (descriptive only)"
+      },
+      {
+        "experiment": "Factor models",
+        "train": "2015-2021",
+        "test": "2022-2026",
+        "baseline": "test-period mean",
+        "result": "average OOS R2 0.28; FF5 vs CAPM similar/diffe...",
+        "survived": "no return forecast; contemporaneous fit only"
+      },
+      {
+        "experiment": "HMM regimes",
+        "train": "2015-2021",
+        "test": "2022-2026",
+        "baseline": "constant-vol model",
+        "result": "test low/high vol states 0.70%/1.41%",
+        "survived": "descriptive; stability check required"
+      },
+      {
+        "experiment": "Bayesian estimates",
+        "train": "2015-2021 monthly",
+        "test": "n/a (estimator)",
+        "baseline": "sample mean/covariance",
+        "result": "off-diag |corr| 0.35 -> 0.27",
+        "survived": "transparent shrinkage; validate in portfolio test"
+      },
+      {
+        "experiment": "GARCH volatility",
+        "train": "2015-2021",
+        "test": "2022-2026",
+        "baseline": "naive 21d / EWMA",
+        "result": "MSE GARCH 15.8 vs naive 16.2",
+        "survived": "modest; check across assets/regimes"
+      },
+      {
+        "experiment": "ARIMA / state-space returns",
+        "train": "2015-2021",
+        "test": "2022-2026",
+        "baseline": "naive mean / random walk",
+        "result": "RMSE ARIMA 0.01109 vs naive 0.01109",
+        "survived": "no"
+      }
+    ]
+  }
+}

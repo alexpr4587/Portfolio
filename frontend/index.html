@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0c0f" />
+    <title>Overview · Portfolio OS</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/views.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-top">
+          <div class="workspace">
+            <span class="workspace-label">Workspace</span>
+            <span class="workspace-name">Portfolio OS</span>
+          </div>
+          <button
+            class="btn btn-ghost btn-icon collapse-btn"
+            id="collapse-btn"
+            type="button"
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+          ></button>
+        </div>
+
+        <nav class="nav" id="nav"></nav>
+
+        <div class="sidebar-foot">
+          <div class="phase-row">
+            <span class="dot dot-ok" aria-hidden="true"></span>
+            <span>Phase 1 · Tracker live</span>
+          </div>
+          <div class="sidebar-note">
+            Read-only IBKR book of record. Analytics, risk and research are
+            designed placeholders.
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="scrim" aria-hidden="true"></div>
+
+      <div class="main">
+        <header class="topbar">
+          <button
+            class="btn btn-ghost btn-icon menu-btn"
+            id="menu-btn"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+          ></button>
+
+          <a class="topbar-brand" href="#/overview" aria-label="Portfolio OS home">
+            <span class="brand-mark" id="brand-mark"></span>
+            <span class="topbar-name">Portfolio OS</span>
+          </a>
+
+          <span class="topbar-sep" aria-hidden="true"></span>
+
+          <div class="account-block">
+            <span class="account-name" id="account-name">No account</span>
+            <span class="account-sub" id="account-sub">Not connected</span>
+          </div>
+
+          <div class="topbar-spacer"></div>
+
+          <a class="topbar-status" id="conn-status" href="#/data">
+            <span class="dot dot-idle" id="conn-dot" aria-hidden="true"></span>
+            <span id="conn-text">Not synced</span>
+          </a>
+
+          <span class="topbar-meta" id="last-sync">Never synced</span>
+          <span class="chip" id="currency-chip">USD</span>
+
+          <button
+            class="btn btn-ghost btn-icon"
+            id="refresh-btn"
+            type="button"
+            title="Refresh data"
+            aria-label="Refresh data"
+          ></button>
+
+          <button class="btn btn-sm btn-primary" id="sync-btn" type="button">
+            Sync
+          </button>
+
+          <button
+            class="btn btn-ghost btn-icon"
+            id="import-btn"
+            type="button"
+            title="Import IBKR statement"
+            aria-label="Import IBKR statement"
+          ></button>
+
+          <a
+            class="btn btn-ghost btn-icon"
+            id="settings-link"
+            href="#/settings"
+            title="Settings"
+            aria-label="Settings"
+          ></a>
+        </header>
+
+        <main class="content" id="content" aria-live="polite"></main>
+
+        <footer class="foot">
+          <span>Portfolio OS · Phase 1 · Read-only</span>
+          <span class="mono" id="foot-meta">Local</span>
+        </footer>
+      </div>
+    </div>
+
+    <noscript>
+      <p style="padding: 24px; color: #e7eaef">
+        Portfolio OS needs JavaScript enabled.
+      </p>
+    </noscript>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

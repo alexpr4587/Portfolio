@@ -1,0 +1,32 @@
+name: portfolio-os
+
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Read-only LIVE gateway (docker-compose.ibkr-live.yml), same network.
+      IB_HOST: ibgateway-live
+      IB_PORT: "4003"
+      IB_CLIENT_ID: "41"
+      REQUIRE_PAPER: "false"
+      PORTFOLIO_DATA_DIR: /data
+      DATABANK_DIR: /databank
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8420"
+      DEFAULT_BENCHMARK: SPY
+    ports:
+      # Loopback only. Add a reverse proxy/firewall to expose remotely.
+      - "127.0.0.1:8420:8420"
+    volumes:
+      - ./data:/data
+      # Real lake path (symlinks from ../DATABANK point here). Adjust if needed.
+      - /DATA/sda1/lake/DATABANK:/databank:ro
+    networks:
+      - default
+      - ibnet
+
+networks:
+  ibnet:
+    external: true
+    name: tapedeck_default

@@ -1,0 +1,35 @@
+=== EXECUTING research/notebooks/Phases/01_portfolio_overview_lab.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Phases/01_portfolio_overview_lab.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 334593 bytes to research/notebooks/Phases/01_portfolio_overview_lab.ipynb
+EXIT_CODE=0
+=== EXECUTING research/notebooks/Phases/02_analytics_lab.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Phases/02_analytics_lab.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 418449 bytes to research/notebooks/Phases/02_analytics_lab.ipynb
+EXIT_CODE=0
+=== EXECUTING research/notebooks/Phases/03_risk_lab.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Phases/03_risk_lab.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 617106 bytes to research/notebooks/Phases/03_risk_lab.ipynb
+EXIT_CODE=0
+=== EXECUTING research/notebooks/Phases/04_fundamentals_lab.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Phases/04_fundamentals_lab.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 231926 bytes to research/notebooks/Phases/04_fundamentals_lab.ipynb
+EXIT_CODE=0
+=== EXECUTING research/notebooks/Phases/05_construction_lab.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Phases/05_construction_lab.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 417323 bytes to research/notebooks/Phases/05_construction_lab.ipynb
+EXIT_CODE=0
+=== EXECUTING research/notebooks/Phases/06_advanced_lab.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Phases/06_advanced_lab.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 408664 bytes to research/notebooks/Phases/06_advanced_lab.ipynb
+EXIT_CODE=0
+=== EXECUTING research/notebooks/Quant-Research-Stack.ipynb ===
+[NbConvertApp] Converting notebook research/notebooks/Quant-Research-Stack.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 180879 bytes to research/notebooks/Quant-Research-Stack.ipynb
+EXIT_CODE=0

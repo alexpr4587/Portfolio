@@ -1,0 +1,14 @@
+[Unit]
+Description=Portfolio OS - Tailscale-only TCP proxy to 127.0.0.1:8420
+After=network-online.target portfolio-os.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__REPO__
+ExecStart=__REPO__/scripts/tailscale_proxy.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

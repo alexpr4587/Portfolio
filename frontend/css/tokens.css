@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Portfolio OS — design tokens
+   Cozy professional. Warm clay & cream depth, big soft radii, diffused glows.
+   Gentle on the eyes for long sessions; quantitative without being clinical.
+   ========================================================================== */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Depth — deep slate instead of warm charcoal */
+  --bg: #0c1016;
+  --bg-elev: #141a21;
+  --surface: #1c242e;
+  --surface-2: #242d39;
+  --surface-3: #2c3644;
+  --surface-hover: #35404f;
+
+  --line: #2c3644;
+  --line-soft: #232b36;
+  --line-strong: #3a4555;
+
+  /* Text — cool slate-blue, quantitative and legible */
+  --text: #c9d2dc;
+  --text-2: #9fb0c1;
+  --muted: #7c8a9a;
+  --faint: #5a6776;
+
+  /* Accent — steel blue, institutional quant accent */
+  --accent: #4a86b8;
+  --accent-strong: #3d72a3;
+  --accent-soft: rgba(74, 134, 184, 0.13);
+  --accent-line: rgba(74, 134, 184, 0.5);
+
+  --pos: #4caf8c;
+  --pos-soft: rgba(76, 175, 140, 0.15);
+  --pos-line: rgba(76, 175, 140, 0.35);
+  --neg: #b35a5a;
+  --neg-soft: rgba(179, 90, 90, 0.15);
+  --neg-line: rgba(179, 90, 90, 0.35);
+  --warn: #c99a4c;
+  --warn-soft: rgba(201, 154, 76, 0.15);
+  --warn-line: rgba(201, 154, 76, 0.35);
+  --info: #8aa0b8;
+
+  --chart-1: #4a86b8;
+  --chart-2: #7c8a9a;
+  --grid: rgba(201, 210, 220, 0.06);
+  --chart-area: rgba(74, 134, 184, 0.09);
+
+  --cat-1: #4a86b8;
+  --cat-2: #4caf8c;
+  --cat-3: #b39ddb;
+  --cat-4: #8aa0b8;
+  --cat-5: #7cb342;
+  --cat-6: #c99a4c;
+  --cat-7: #b35a5a;
+
+  --sidebar-w: 250px;
+  --sidebar-w-collapsed: 66px;
+  --topbar-h: 60px;
+
+  /* Geometry — precise, tighter, more institutional */
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-xs: 5px;
+  --radius-pill: 999px;
+
+  /* Motion — crisp, fast, professional */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 240ms;
+
+  /* Depth — subtle, no heavy glows */
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 24px rgba(74, 134, 184, 0.06);
+
+  --ring: 0 0 0 3px rgba(74, 134, 184, 0.25);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Depth — clean light slate */
+  --bg: #f4f2f0;
+  --bg-elev: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f0ede9;
+  --surface-3: #e8e3dc;
+  --surface-hover: #e0d9d0;
+
+  --line: #ddd6cc;
+  --line-soft: #f3f0ec;
+  --line-strong: #c9c0b7;
+
+  /* Text — dark ink, high legibility */
+  --text: #2a241f;
+  --text-2: #5a524a;
+  --muted: #8a7f74;
+  --faint: #b7ac9f;
+
+  /* Accent — muted steel blue */
+  --accent: #5c7a96;
+  --accent-strong: #4c667d;
+  --accent-soft: rgba(92, 122, 150, 0.11);
+  --accent-line: rgba(92, 122, 150, 0.42);
+
+  --pos: #5d8a5b;
+  --pos-soft: rgba(93, 138, 91, 0.12);
+  --pos-line: rgba(93, 138, 91, 0.3);
+  --neg: #c06c6c;
+  --neg-soft: rgba(192, 108, 108, 0.12);
+  --neg-line: rgba(192, 108, 108, 0.3);
+  --warn: #b98a4a;
+  --warn-soft: rgba(185, 138, 74, 0.12);
+  --warn-line: rgba(185, 138, 74, 0.3);
+  --info: #7a8fa0;
+
+  --chart-1: #5c7a96;
+  --chart-2: #8a7f74;
+  --grid: rgba(42, 36, 31, 0.07);
+  --chart-area: rgba(92, 122, 150, 0.08);
+
+  --cat-1: #5c7a96;
+  --cat-2: #5d8a5b;
+  --cat-3: #b88cc8;
+  --cat-4: #7a8fa0;
+  --cat-5: #8aa0b8;
+  --cat-6: #b98a4a;
+  --cat-7: #c06c6c;
+
+  --sidebar-w: 250px;
+  --sidebar-w-collapsed: 66px;
+  --topbar-h: 60px;
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-xs: 5px;
+  --radius-pill: 999px;
+
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 24px rgba(92, 122, 150, 0.04);
+
+  --ring: 0 0 0 3px rgba(92, 122, 150, 0.2);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}

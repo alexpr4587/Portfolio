@@ -1,0 +1,16 @@
+# Web / API
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9
+python-dotenv>=1.0,<2.0
+
+# Broker
+ib_async>=2.0,<3.0
+
+# Data / analytics (Phase 1 uses these lightly; research notebooks use them a lot)
+duckdb>=1.0
+pandas>=2.2,<3.0
+polars>=1.0
+pyarrow>=17.0
+numpy>=1.26,<3.0
+yfinance>=0.2.40

@@ -1,0 +1,16 @@
+-r requirements.txt
+
+# Notebooks, plotting, and modelling experiments
+jupyterlab>=4.0
+matplotlib>=3.8
+scipy>=1.11
+statsmodels>=0.14
+scikit-learn>=1.4
+cvxpy>=1.4
+hmmlearn>=0.3
+arch>=6.0
+xgboost>=2.0
+lightgbm>=4.0
+torch>=2.2
+# prophet>=1.1        # optional; not installed in this research environment
+# copulas>=0.9        # optional for a future fitted copula tail model
