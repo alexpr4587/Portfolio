@@ -8,8 +8,11 @@ fast and deterministic.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import warnings
+from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -120,166 +123,328 @@ def apply_theme() -> dict[str, str]:
     return PALETTE
 
 
+def snapshots_dir() -> Path:
+    path = cache_dir() / "snapshots"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _json_row_count(path: Path) -> int:
+    payload = json.loads(path.read_text())
+    if isinstance(payload, dict):
+        return len(payload)
+    if isinstance(payload, list):
+        return len(payload)
+    return 1
+
+
+def _metadata_record(ticker: str, info: dict) -> dict:
+    return {
+        "ticker": ticker,
+        "name": info.get("longName") or info.get("shortName") or ticker,
+        "sector": info.get("sector") or SECTOR_MAP.get(ticker, "Unknown"),
+        "industry": info.get("industry") or "Unknown",
+        "country": info.get("country") or "Unknown",
+        "marketCap": info.get("marketCap"),
+        "trailingPE": info.get("trailingPE"),
+        "priceToBook": info.get("priceToBook"),
+        "returnOnEquity": info.get("returnOnEquity"),
+        "operatingMargins": info.get("operatingMargins"),
+        "revenueGrowth": info.get("revenueGrowth"),
+        "earningsGrowth": info.get("earningsGrowth"),
+        "beta": info.get("beta"),
+    }
+
+
+def _download_snapshot_data(
+    snapshot_path: Path,
+    price_tickers: tuple[str, ...],
+    metadata_tickers: tuple[str, ...],
+    start: str,
+) -> None:
+    if snapshot_path.exists():
+        shutil.rmtree(snapshot_path)
+    snapshot_path.mkdir(parents=True, exist_ok=True)
+    (snapshot_path / "info").mkdir()
+    (snapshot_path / "statements").mkdir()
+
+    print(f"Downloading yfinance prices for frozen snapshot {snapshot_path.name}...")
+    data = yf.download(
+        list(price_tickers),
+        start=start,
+        auto_adjust=True,
+        progress=False,
+        threads=True,
+        group_by="column",
+    )
+    if data is None or data.empty:
+        raise RuntimeError("yfinance returned no price data")
+    if isinstance(data.columns, pd.MultiIndex):
+        if "Close" in data.columns.get_level_values(0):
+            prices = data["Close"].copy()
+        elif "Close" in data.columns.get_level_values(-1):
+            prices = data.xs("Close", axis=1, level=-1).copy()
+        else:
+            raise RuntimeError("Could not locate Close prices in yfinance response")
+    else:
+        prices = data[["Close"]].copy()
+        if len(price_tickers) == 1:
+            prices.columns = list(price_tickers)
+    prices = prices.sort_index()
+    missing = [ticker for ticker in price_tickers if ticker not in prices.columns]
+    if missing:
+        warnings.warn(f"Price download did not return columns for: {missing}")
+    prices = prices.reindex(columns=list(price_tickers))
+    prices.to_parquet(snapshot_path / "prices.parquet")
+
+    metadata: dict[str, dict] = {}
+    info_payload: dict[str, dict] = {}
+    market_caps: dict[str, float | None] = {}
+    for ticker in metadata_tickers:
+        try:
+            info = yf.Ticker(ticker).info or {}
+        except Exception as exc:  # network or rate-limit fallback
+            warnings.warn(f"Metadata fetch failed for {ticker}: {exc}")
+            info = {}
+        info_payload[ticker] = info
+        metadata[ticker] = _metadata_record(ticker, info)
+        market_caps[ticker] = info.get("marketCap")
+        (snapshot_path / "info" / f"{ticker}.json").write_text(json.dumps(info, indent=2, default=str))
+
+    (snapshot_path / "metadata.json").write_text(json.dumps(metadata, indent=2, default=str))
+    (snapshot_path / "market_caps.json").write_text(json.dumps(market_caps, indent=2, default=str))
+
+    for ticker in metadata_tickers:
+        print(f"Downloading statements for {ticker}...")
+        try:
+            tk = yf.Ticker(ticker)
+            statements = {
+                "financials": tk.financials,
+                "balance_sheet": tk.balance_sheet,
+                "cashflow": tk.cashflow,
+            }
+        except Exception as exc:
+            warnings.warn(f"Statement fetch failed for {ticker}: {exc}")
+            statements = {name: pd.DataFrame() for name in ("financials", "balance_sheet", "cashflow")}
+        for name, frame in statements.items():
+            frame = frame if frame is not None else pd.DataFrame()
+            frame = frame.copy()
+            if len(frame.columns):
+                frame.columns = [pd.Timestamp(col).strftime("%Y-%m-%d") for col in frame.columns]
+            frame.to_parquet(snapshot_path / "statements" / f"{ticker}_{name}.parquet")
+
+
+def _write_snapshot_manifest(
+    snapshot_path: Path,
+    price_tickers: tuple[str, ...],
+    metadata_tickers: tuple[str, ...],
+) -> dict:
+    files = sorted(
+        path.relative_to(snapshot_path).as_posix()
+        for path in snapshot_path.rglob("*")
+        if path.is_file() and path.name != "manifest.json"
+    )
+    row_counts: dict[str, int] = {}
+    sha256: dict[str, str] = {}
+    for relpath in files:
+        path = snapshot_path / relpath
+        if path.suffix == ".parquet":
+            row_counts[relpath] = int(len(pd.read_parquet(path)))
+        elif path.suffix == ".json":
+            row_counts[relpath] = int(_json_row_count(path))
+        else:
+            row_counts[relpath] = 1
+        sha256[relpath] = _sha256_file(path)
+    manifest = {
+        "snapshot_date": snapshot_path.name,
+        "downloaded_at_utc": datetime.now(timezone.utc).isoformat(),
+        "yfinance_version": getattr(yf, "__version__", "unknown"),
+        "tickers": {
+            "prices": list(price_tickers),
+            "metadata": list(metadata_tickers),
+            "statements": list(metadata_tickers),
+        },
+        "row_counts": row_counts,
+        "sha256": sha256,
+        "files": files,
+    }
+    (snapshot_path / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    return manifest
+
+
+def load_snapshot(
+    date: str | None = None,
+    refresh: bool = False,
+    tickers: tuple[str, ...] = UNIVERSE,
+    metadata_tickers: tuple[str, ...] = SAMPLE_TICKERS,
+    start: str = "2005-01-01",
+) -> dict:
+    """Load the latest frozen research snapshot; never hits the network by default.
+
+    Pass ``refresh=True`` explicitly (with network access) to download a new
+    snapshot.  ``date`` selects a specific ``YYYY-MM-DD`` snapshot directory;
+    otherwise the newest directory is loaded.
+    """
+    root = snapshots_dir()
+    if refresh:
+        snapshot_date = date or datetime.now().date().isoformat()
+        snapshot_path = root / snapshot_date
+        _download_snapshot_data(snapshot_path, tickers, metadata_tickers, start=start)
+        manifest = _write_snapshot_manifest(snapshot_path, tickers, metadata_tickers)
+        print(f"Froze research snapshot at {snapshot_path}")
+    else:
+        if date is None:
+            candidates = sorted(path for path in root.iterdir() if path.is_dir() and path.name != "__pycache__")
+            if not candidates:
+                raise FileNotFoundError(
+                    "No frozen research snapshot found. Run load_snapshot(refresh=True) once with network access."
+                )
+            snapshot_path = candidates[-1]
+        else:
+            snapshot_path = root / date
+            if not snapshot_path.exists():
+                raise FileNotFoundError(f"Snapshot {date} not found under {root}")
+        manifest = json.loads((snapshot_path / "manifest.json").read_text())
+
+    prices = pd.read_parquet(snapshot_path / "prices.parquet")
+    metadata_raw = json.loads((snapshot_path / "metadata.json").read_text())
+    metadata = pd.DataFrame.from_dict(metadata_raw, orient="index").rename_axis("ticker")
+    market_caps = pd.Series(json.loads((snapshot_path / "market_caps.json").read_text()), name="marketCap", dtype="float64")
+    info = {
+        ticker: json.loads((snapshot_path / "info" / f"{ticker}.json").read_text())
+        for ticker in manifest["tickers"]["metadata"]
+    }
+    statements: dict[str, dict[str, pd.DataFrame]] = {}
+    for ticker in manifest["tickers"]["statements"]:
+        statements[ticker] = {}
+        for name in ("financials", "balance_sheet", "cashflow"):
+            path = snapshot_path / "statements" / f"{ticker}_{name}.parquet"
+            frame = pd.read_parquet(path) if path.exists() else pd.DataFrame()
+            if len(frame.columns):
+                parsed = pd.to_datetime(frame.columns, errors="coerce")
+                if not pd.isna(parsed).any():
+                    frame.columns = pd.DatetimeIndex(parsed, name="period")
+            statements[ticker][name] = frame
+    return {
+        "path": snapshot_path,
+        "date": snapshot_path.name,
+        "manifest": manifest,
+        "prices": prices,
+        "metadata": metadata,
+        "market_caps": market_caps,
+        "info": info,
+        "statements": statements,
+    }
+
+
 def load_prices(
     start: str = "2005-01-01",
     end: str | None = None,
     tickers: tuple[str, ...] = UNIVERSE,
     use_cache: bool = True,
+    refresh: bool = False,
 ) -> pd.DataFrame:
-    """Download adjusted close prices for the research universe via yfinance.
+    """Load adjusted close prices from the frozen research snapshot.
 
-    ``auto_adjust=True`` makes the Close column a total-return proxy (dividends
-    reinvested) which is the convention used by the research notebooks.
+    ``auto_adjust=True`` was applied when the snapshot was created, so prices
+    are total-return proxies (dividends reinvested).  The network is touched
+    only when ``refresh=True`` is passed explicitly.
     """
-    cache_path = cache_dir() / "phase_universe_prices.parquet"
-    existing = None
-    if use_cache and cache_path.exists():
-        existing = pd.read_parquet(cache_path)
-        missing = [t for t in tickers if t not in existing.columns]
-        if not missing:
-            prices = existing.reindex(columns=list(tickers))
-            print(f"Loaded cached prices: {prices.index.min().date()} -> {prices.index.max().date()}")
-            if end is not None:
-                prices = prices.loc[:end]
-            return prices
-        # Incrementally fetch only the newly requested symbols and merge with cache.
-        fresh = yf.download(
-            missing,
-            start=start,
-            end=end,
-            auto_adjust=True,
-            progress=False,
-            threads=True,
-            group_by="column",
+    del use_cache
+    snapshot = load_snapshot(refresh=refresh)
+    prices = snapshot["prices"]
+    missing = [ticker for ticker in tickers if ticker not in prices.columns]
+    if missing:
+        raise KeyError(
+            f"Snapshot {snapshot['date']} does not contain requested tickers {missing}. "
+            "Refresh explicitly with load_snapshot(refresh=True, tickers=...)."
         )
-        if fresh is not None and not fresh.empty:
-            if isinstance(fresh.columns, pd.MultiIndex):
-                fresh_close = fresh["Close"].copy()
-            else:
-                fresh_close = fresh[["Close"]].copy()
-                fresh_close.columns = missing
-            merged = existing.join(fresh_close.reindex(existing.index), how="outer")
-            merged = merged.sort_index().reindex(columns=list(dict.fromkeys(list(existing.columns) + missing)))
-            merged.to_parquet(cache_path)
-            prices = merged.reindex(columns=list(tickers))
-            print(f"Loaded cached prices + fetched {len(missing)} new symbol(s): {prices.index.min().date()} -> {prices.index.max().date()}")
-            if end is not None:
-                prices = prices.loc[:end]
-            return prices
-        use_cache = False
-
-    if not use_cache or not cache_path.exists():
-        print("Downloading yfinance prices for the research universe...")
-        data = yf.download(
-            list(tickers),
-            start=start,
-            end=end,
-            auto_adjust=True,
-            progress=False,
-            threads=True,
-            group_by="column",
-        )
-        if data is None or data.empty:
-            raise RuntimeError("yfinance returned no price data")
-        if isinstance(data.columns, pd.MultiIndex):
-            if "Close" in data.columns.get_level_values(0):
-                prices = data["Close"].copy()
-            else:
-                prices = data.xs("Close", axis=1, level=-1).copy()
-        else:
-            prices = data[["Close"]].copy()
-            if len(tickers) == 1:
-                prices.columns = list(tickers)
-        prices = prices.sort_index().reindex(columns=list(tickers))
-        # Keep the cache aligned with the longest requested history.  Individual
-        # notebooks slice the start date they need.
-        prices.to_parquet(cache_path)
-        print(f"Downloaded and cached {prices.shape[1]} symbols, {len(prices)} rows")
-
+    prices = prices.reindex(columns=list(tickers))
+    if start is not None:
+        prices = prices.loc[start:]
     if end is not None:
         prices = prices.loc[:end]
+    print(
+        f"Loaded frozen snapshot prices ({snapshot['date']}): "
+        f"{prices.index.min().date()} -> {prices.index.max().date()} | {prices.shape[0]} rows x {prices.shape[1]} symbols"
+    )
     return prices
 
 
-def risk_free_annual_series(
-    prices: pd.DataFrame,
-    tickers: tuple[str, ...] = RISK_FREE_TICKERS,
-) -> pd.Series:
-    """Daily annualised risk-free rate (decimal) from the live yield curve.
+def rf_annual_series(prices: pd.DataFrame) -> pd.Series:
+    """Annualised risk-free yield (decimal) from ``^IRX``, with ``^TNX`` fallback.
 
-    Prefers the 13-week T-bill (``^IRX``) when present and falls back to the
-    10-year Treasury yield (``^TNX``).  Values are percent quotes in yfinance,
-    so they are divided by 100 and forward-filled across gaps.
+    ``^TNX`` is used only on dates where ``^IRX`` is missing; when any fallback
+    is used a warning is emitted.  Values are forwarded across remaining gaps so
+    there are no NaNs after the first valid observation.
     """
-    for col in tickers:
-        if col in prices.columns:
-            series = pd.to_numeric(prices[col], errors="coerce").ffill()
-            if series.notna().any():
-                return (series / 100.0).rename("rf_annual")
-    raise KeyError(
-        f"No risk-free yield columns {tickers} found in price frame. "
-        "Load the research universe via load_prices() first."
-    )
+    index = prices.index
+    if "^IRX" in prices.columns:
+        irx = pd.to_numeric(prices["^IRX"], errors="coerce").reindex(index)
+    else:
+        irx = pd.Series(np.nan, index=index, dtype=float)
+    if "^TNX" in prices.columns:
+        tnx = pd.to_numeric(prices["^TNX"], errors="coerce").reindex(index)
+    else:
+        tnx = pd.Series(np.nan, index=index, dtype=float)
+
+    if irx.notna().any():
+        combined = irx.copy()
+        missing_irx = combined.isna()
+        fallback = missing_irx & tnx.notna()
+        if fallback.any():
+            warnings.warn(
+                f"rf_annual_series: ^IRX missing on {int(fallback.sum())} date(s); "
+                "using ^TNX fallback only on those dates.",
+                RuntimeWarning,
+            )
+            combined.loc[fallback] = tnx.loc[fallback]
+        combined = combined.ffill()
+    elif tnx.notna().any():
+        warnings.warn(
+            "rf_annual_series: ^IRX unavailable; using ^TNX fallback for the full series.",
+            RuntimeWarning,
+        )
+        combined = tnx.ffill()
+    else:
+        raise KeyError(
+            "No risk-free yield columns ('^IRX' or '^TNX') found in price frame. "
+            "Load the research universe via load_prices() first."
+        )
+    return (combined / 100.0).rename("rf_annual")
 
 
-def risk_free_daily_series(
-    prices: pd.DataFrame,
-    periods: int = 252,
-    tickers: tuple[str, ...] = RISK_FREE_TICKERS,
-) -> pd.Series:
-    """Exact daily-compounded risk-free rate from the annualised yield series."""
-    annual = risk_free_annual_series(prices, tickers)
+def rf_daily_series(prices: pd.DataFrame, periods: int = 252) -> pd.Series:
+    """Exact daily-compounded risk-free rate from :func:`rf_annual_series`."""
+    annual = rf_annual_series(prices)
     return ((1.0 + annual) ** (1.0 / periods) - 1.0).rename("rf_daily")
-
-
-def latest_risk_free_rate(
-    prices: pd.DataFrame,
-    tickers: tuple[str, ...] = RISK_FREE_TICKERS,
-) -> float:
-    """Latest observed annualised risk-free yield as a decimal."""
-    series = risk_free_annual_series(prices, tickers).dropna()
-    if series.empty:
-        raise ValueError("Risk-free yield series is empty")
-    return float(series.iloc[-1])
 
 
 def load_metadata(
     tickers: tuple[str, ...] = SAMPLE_TICKERS,
     use_cache: bool = True,
+    refresh: bool = False,
 ) -> pd.DataFrame:
-    """Fetch a compact current yfinance metadata table for exposure analysis."""
-    cache_path = cache_dir() / "phase_metadata.json"
-    cached: dict[str, dict] = {}
-    if use_cache and cache_path.exists():
-        cached = json.loads(cache_path.read_text())
-
-    rows = []
-    for ticker in tickers:
-        if ticker not in cached:
-            try:
-                info = yf.Ticker(ticker).info
-            except Exception as exc:  # network or rate-limit fallback
-                warnings.warn(f"Metadata fetch failed for {ticker}: {exc}")
-                info = {}
-            cached[ticker] = {
-                "ticker": ticker,
-                "name": info.get("longName") or info.get("shortName") or ticker,
-                "sector": info.get("sector") or SECTOR_MAP.get(ticker, "Unknown"),
-                "industry": info.get("industry") or "Unknown",
-                "country": info.get("country") or "Unknown",
-                "marketCap": info.get("marketCap"),
-                "trailingPE": info.get("trailingPE"),
-                "priceToBook": info.get("priceToBook"),
-                "returnOnEquity": info.get("returnOnEquity"),
-                "operatingMargins": info.get("operatingMargins"),
-                "revenueGrowth": info.get("revenueGrowth"),
-                "earningsGrowth": info.get("earningsGrowth"),
-                "beta": info.get("beta"),
-            }
-        rows.append(cached[ticker])
-
-    cache_path.write_text(json.dumps(cached, indent=2))
-    return pd.DataFrame(rows).set_index("ticker")
+    """Load the compact metadata table from the frozen snapshot (no network)."""
+    del use_cache
+    snapshot = load_snapshot(refresh=refresh)
+    metadata = snapshot["metadata"]
+    missing = [ticker for ticker in tickers if ticker not in metadata.index]
+    if missing:
+        raise KeyError(
+            f"Snapshot {snapshot['date']} does not contain metadata for {missing}. "
+            "Refresh explicitly with load_snapshot(refresh=True, metadata_tickers=...)."
+        )
+    print(f"Loaded metadata from frozen snapshot {snapshot['date']}")
+    return metadata.reindex(list(tickers)).copy()
 
 
 def annualized_return(returns: pd.Series, periods: int = 252) -> float:
