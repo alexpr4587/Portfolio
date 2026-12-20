@@ -1,0 +1,11 @@
+ticker,weight,as_of,source
+AAPL,0.0815136,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+NVDA,0.0582469,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+MSFT,0.0570794,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+AMZN,0.040069498,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+GOOGL,0.0273293,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+AVGO,0.0243452,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+META,0.0220411,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+GOOG,0.0218834,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+TSLA,0.0183976,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)
+LLY,0.0176034,2026-12-19,yfinance funds_data.top_holdings (retrieved 2026-12-20; current undated source)

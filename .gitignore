@@ -6,6 +6,7 @@ data/*
 !data/.gitkeep
 research/data/*
 !research/data/.gitkeep
+!research/data/etf_holdings/
 
 # --- python ---
 __pycache__/

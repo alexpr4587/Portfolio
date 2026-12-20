@@ -1,0 +1,66 @@
+{
+  "stage": "phase2_stage3",
+  "checks": {
+    "pytest": "PASS (4 passed)",
+    "phase2_notebook_offline_execution": "PASS (30 cells: 13 code, 17 markdown; 0 error outputs; all code cells executed)",
+    "etf_missing_file_fallback_test": "PASS (missing QQQ file printed big ILLUSTRATIVE FIXTURE FALLBACK warning with clear FileNotFoundError path/schema message; fallback_used=[QQQ]; file restored and final rerun uses dated files)",
+    "results_json_deterministic_rerun": "PASS (equal)",
+    "notebook_outputs_deterministic_rerun": "PASS (identical outputs)",
+    "docs_build_numbers_checks": "PASS (Phase 1 and Phase 2 --check empty diff, 0 bytes)",
+    "stale_phrase_scan": "PASS (no stale Consumer Cyclical dominating, market-cap-weighted mix, curated fixture, old exposure numbers, or outdated planned/static-rolling claims; partial appears only for final partial year)",
+    "phase2_highlights": {
+      "broad_benchmark_names": 50,
+      "portfolio_factor_exposure": {
+        "value_proxy": {
+          "within_universe_zscore": -0.01528798424951017,
+          "vs_broad_market_zscore": -0.15099781642922416
+        },
+        "quality_proxy": {
+          "within_universe_zscore": 0.9112926835522038,
+          "vs_broad_market_zscore": 1.5830293917052503
+        },
+        "growth_proxy": {
+          "within_universe_zscore": 0.9863584055430318,
+          "vs_broad_market_zscore": 1.0944257386719056
+        },
+        "momentum_proxy": {
+          "within_universe_zscore": -0.6914969450326939,
+          "vs_broad_market_zscore": -0.32975154501145065
+        },
+        "size_proxy": {
+          "within_universe_zscore": -0.8896959940059606,
+          "vs_broad_market_zscore": -1.7173987304726326
+        }
+      },
+      "industry_available": true,
+      "revenue_geography_available": false,
+      "etf_fallback_used": [],
+      "incremental_qqq_overlap_ex_technology": 0.0,
+      "oos_lw_best_years": [
+        2021,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "oos_sample_best_year": 2022,
+      "rolling_market_beta_latest": 1.1748280707833185,
+      "oos_factor_implied_worst_vol_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "oos_worst_frobenius_by_year": {
+        "2021": "Factor-implied",
+        "2022": "Ledoit-Wolf",
+        "2023": "Factor-implied",
+        "2024": "Factor-implied",
+        "2025": "Factor-implied",
+        "2026": "Factor-implied"
+      }
+    }
+  }
+}
