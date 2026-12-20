@@ -1,0 +1,27 @@
+{
+  "portfolio_value": 10000000.0,
+  "participation_rate": 0.20,
+  "impact_coefficient": 0.10,
+  "max_quote_spread_bps": 100.0,
+  "fallback_adv_shares": {
+    "AAPL": 40000000,
+    "MSFT": 25000000,
+    "NVDA": 200000000,
+    "JPM": 8000000,
+    "XOM": 14000000,
+    "JNJ": 8000000,
+    "PG": 9500000,
+    "HD": 5000000
+  },
+  "fallback_spread_bps": {
+    "AAPL": 5.0,
+    "MSFT": 5.0,
+    "NVDA": 5.0,
+    "JPM": 5.0,
+    "XOM": 5.0,
+    "JNJ": 5.0,
+    "PG": 5.0,
+    "HD": 5.0
+  },
+  "notes": "Snapshot info provides averageVolume and bid/ask for the eight holdings. Crossed or >100bp quotes and missing values fall back to the documented conservative assumptions above. Impact is a square-root model: cost fraction = impact_coefficient * daily_vol * sqrt(days_to_liquidate), where days_to_liquidate = position_value / (ADV_dollars * participation_rate)."
+}
