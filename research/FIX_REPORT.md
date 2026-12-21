@@ -119,15 +119,18 @@ backtested.
 
 ## Task 4: neural-network forecasts were badly scaled
 
-**What was wrong:** MLP, GRU and LSTM training errors were far larger than the
-error from simply predicting zero. The models were fitting a scaled target, but
-the predictions were scored without being transformed back to return units.
-This was a bug, not evidence that neural networks cannot work.
+**What was wrong:** Before the fix, the target was not scaled. Raw-return
+targets and randomly initialized output heads produced very large initial
+predictions; with the fixed epoch budget, optimization made too little
+progress, so training MSE was far above the zero-prediction baseline. This was
+not a bug in the inverse transform.
 
-**What changed:** The target scaler is fit on training data only. Predictions are
+**What changed:** After the fix, the target is standardized with a
+StandardScaler fit on the training rows only. Predictions are
 inverse-transformed before scoring, and the output heads start at zero. A new
 sanity check requires training MSE to be no more than 1.05 times the MSE of
-predicting zero. The Phase 6 notebook was rerun in full.
+predicting zero. The Phase 6 notebook was rerun in full, and the zero-init
+option is now configurable for the diagnostic ablation.
 
 **Before/after training and test errors:**
 
@@ -140,14 +143,61 @@ predicting zero. The Phase 6 notebook was rerun in full.
 The “before” column is the final-epoch training MSE recorded by the old run.
 The “after” column is the full-training MSE used by the new sanity check.
 
+**Prediction spread and MSE versus always predicting the training mean:**
+
+The metrics are averaged across the nine sample assets. The training-mean
+baseline uses each asset’s mean return through the initial training end; for
+test rows it is the same constant baseline. MSE values are in bps².
+
+| Neural model | Sample | std(pred)/std(actual) | Model MSE (bps²) | Training-mean MSE (bps²) | MSE / training-mean MSE |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MLP | train | 0.0591 | 29613.63 | 30390.69 | 0.9744 |
+| MLP | test | 0.0501 | 33114.64 | 33007.37 | 1.0032 |
+| GRU | train | 0.0287 | 30244.15 | 30390.69 | 0.9952 |
+| GRU | test | 0.0479 | 33089.28 | 33007.37 | 1.0025 |
+| LSTM | train | 0.0250 | 30243.27 | 30390.69 | 0.9951 |
+| LSTM | test | 0.0468 | 33086.08 | 33007.37 | 1.0024 |
+
+Neural predictions are nearly constant: across training and test, the
+prediction-to-actual standard-deviation ratio is at most 0.0591 and at least
+0.0250; they explain only a small share of actual return variability, and the
+neural MSE is close to the MSE of always predicting the training mean.
+
+**Zero-init vs no-zero-init ablation (initial SPY training window only):**
+
+Using the same chronological training/validation split and five seeds, the
+table records `best_epoch` and the best-state train/validation MSE for each
+seed. The no-zero-init diagnostic runs bypass the training-MSE sanity
+assertion.
+
+| Model | Seed | Zero-init best epoch | No-zero-init best epoch | Zero-init train MSE (bps²) | No-zero-init train MSE (bps²) | Zero-init val MSE (bps²) | No-zero-init val MSE (bps²) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GRU | 11 | 60 | 60 | 13514.98 | 13523.91 | 6571.89 | 6638.29 |
+| GRU | 23 | 60 | 12 | 13522.31 | 13593.48 | 6572.96 | 6549.71 |
+| GRU | 37 | 54 | 60 | 13531.22 | 13576.16 | 6567.91 | 6537.95 |
+| GRU | 53 | 59 | 59 | 13542.53 | 13540.09 | 6566.84 | 6565.27 |
+| GRU | 71 | 60 | 60 | 13508.02 | 13454.35 | 6574.17 | 6587.19 |
+| LSTM | 11 | 60 | 60 | 13521.37 | 13566.98 | 6566.30 | 6665.03 |
+| LSTM | 23 | 60 | 32 | 13535.01 | 13590.88 | 6582.35 | 6579.12 |
+| LSTM | 37 | 54 | 37 | 13496.03 | 13662.84 | 6588.90 | 6594.44 |
+| LSTM | 53 | 59 | 43 | 13511.78 | 13571.46 | 6577.07 | 6555.90 |
+| LSTM | 71 | 59 | 51 | 13505.48 | 13575.04 | 6600.84 | 6564.20 |
+| MLP | 11 | 2 | 20 | 13621.14 | 13139.28 | 6619.46 | 6542.19 |
+| MLP | 23 | 1 | 60 | 13621.53 | 10980.44 | 6615.90 | 7046.89 |
+| MLP | 37 | 35 | 42 | 12128.61 | 11648.88 | 6562.88 | 6484.27 |
+| MLP | 53 | 44 | 48 | 11970.92 | 11919.27 | 6476.20 | 6560.46 |
+| MLP | 71 | 1 | 8 | 13621.41 | 13480.44 | 6616.19 | 6687.60 |
+
 **What it means:** The neural models now learn the target at the right scale.
 Their test RMSE is close to the naive random-walk baseline, but still slightly
 worse. That is the honest result: the bug is fixed, but the neural models do not
 beat the simple baseline.
 
-**Still unresolved:** The neural models still do not beat naive. The project
-still uses one train/test split, so this is not evidence about all periods or
-all seeds.
+**Still unresolved:** The neural models still do not beat naive. The
+predictions are nearly constant, so the models add little information over
+always predicting the training mean. The project still uses one train/test
+split and one initialization variant, so this is not evidence about all
+periods or all seeds.
 
 ## Task 5: generated companion documents dropped results
 

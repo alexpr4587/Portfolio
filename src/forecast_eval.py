@@ -540,6 +540,8 @@ class TorchTrainConfig:
     patience: int = 6
     validation_fraction: float = 0.15
     seed: int = 42
+    zero_init_output: bool = True
+    check_training_mse: bool = True
 
 
 class TorchForecaster:
@@ -580,8 +582,9 @@ class TorchForecaster:
                 nn.ReLU(),
                 nn.Linear(cfg.hidden, 1),
             )
-            nn.init.zeros_(net[-1].weight)
-            nn.init.zeros_(net[-1].bias)
+            if cfg.zero_init_output:
+                nn.init.zeros_(net[-1].weight)
+                nn.init.zeros_(net[-1].bias)
             return net
         if cfg.kind in {"GRU", "LSTM"}:
             rnn = nn.GRU if cfg.kind == "GRU" else nn.LSTM
@@ -596,8 +599,9 @@ class TorchForecaster:
                     return self.head(out[:, -1, :])
 
             net = SeqNet(cfg.hidden)
-            nn.init.zeros_(net.head.weight)
-            nn.init.zeros_(net.head.bias)
+            if cfg.zero_init_output:
+                nn.init.zeros_(net.head.weight)
+                nn.init.zeros_(net.head.bias)
             return net
         raise ValueError(f"Unknown torch model kind: {cfg.kind}")
 
@@ -709,10 +713,11 @@ class TorchForecaster:
         train_pred = self._inverse_target(train_pred_std)
         train_mse = float(np.mean((train_pred - y_arr.ravel()) ** 2))
         zero_mse = float(np.mean(y_arr.ravel() ** 2))
-        assert train_mse <= 1.05 * zero_mse, (
-            f"{cfg.kind} training MSE {train_mse:.6g} exceeds 1.05x "
-            f"zero-prediction MSE {zero_mse:.6g}"
-        )
+        if cfg.check_training_mse:
+            assert train_mse <= 1.05 * zero_mse, (
+                f"{cfg.kind} training MSE {train_mse:.6g} exceeds 1.05x "
+                f"zero-prediction MSE {zero_mse:.6g}"
+            )
         self.training_mse_ = train_mse
         self.zero_mse_ = zero_mse
         self.model_ = model
@@ -849,6 +854,8 @@ def build_model(
             patience=int(params.get("patience", 6)),
             validation_fraction=float(params.get("validation_fraction", 0.15)),
             seed=int(params.get("seed", seed)),
+            zero_init_output=bool(params.get("zero_init_output", True)),
+            check_training_mse=bool(params.get("check_training_mse", True)),
         )
         return TorchForecaster(cfg)
     if name in {"GRU", "LSTM"}:
@@ -863,6 +870,8 @@ def build_model(
             weight_decay=float(params.get("weight_decay", 1e-4)),
             patience=int(params.get("patience", 6)),
             seed=int(params.get("seed", seed)),
+            zero_init_output=bool(params.get("zero_init_output", True)),
+            check_training_mse=bool(params.get("check_training_mse", True)),
         )
         return TorchForecaster(cfg)
     raise ValueError(f"Unknown model: {name}")

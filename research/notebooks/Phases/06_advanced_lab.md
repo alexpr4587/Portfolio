@@ -76,6 +76,19 @@ Phase 6 is deliberately skeptical: it tests advanced methods against simple base
 | FF3 proxy | -0.540 | 0.0211 | 0.0169 | 0.00e+00 | 0 |
 | FF5 quality/low-vol proxy | -0.589 | 0.0215 | 0.0169 | 0.00e+00 | 0 |
 
+### Neural prediction spread and baseline MSE
+
+| Neural model | Sample | std(pred)/std(actual) | Model MSE (bps²) | Training-mean MSE (bps²) | MSE / training-mean MSE |
+| --- | --- | --- | --- | --- | --- |
+| MLP | train | 0.0591 | 29613.63 | 30390.69 | 0.9744 |
+| MLP | test | 0.0501 | 33114.64 | 33007.37 | 1.0032 |
+| GRU | train | 0.0287 | 30244.15 | 30390.69 | 0.9952 |
+| GRU | test | 0.0479 | 33089.28 | 33007.37 | 1.0025 |
+| LSTM | train | 0.0250 | 30243.27 | 30390.69 | 0.9951 |
+| LSTM | test | 0.0468 | 33086.08 | 33007.37 | 1.0024 |
+
+Neural predictions are nearly constant: across training and test, the prediction-to-actual standard-deviation ratio is at most 0.0591 and at least 0.0250; they explain only a small share of actual return variability, and the neural MSE is close to the MSE of always predicting the training mean.
+
 | HMM item | Value |
 | --- | --- |
 | Best K | 4 |

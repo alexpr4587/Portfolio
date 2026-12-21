@@ -1308,6 +1308,24 @@ def render_phase6(data):
     loadings = pca.get("loadings", [])
     pca_subperiods = pca.get("subperiod_corrs", [])
     clustering = data.get("clustering", {})
+    forecast = data["forecast"]
+    neural_diag = forecast["neural_diagnostics"]
+    pred_std_ratios = [row["pred_std_to_actual_std"] for row in neural_diag]
+    max_pred_std_ratio = max(pred_std_ratios) if pred_std_ratios else None
+    if max_pred_std_ratio is not None and max_pred_std_ratio < 0.1:
+        neural_pred_sentence = (
+            f"Neural predictions are nearly constant: across training and test, the "
+            f"prediction-to-actual standard-deviation ratio is at most {max_pred_std_ratio:.4f} "
+            f"and at least {min(pred_std_ratios):.4f}; they explain only a small share of "
+            "actual return variability, and the neural MSE is close to the MSE of always "
+            "predicting the training mean."
+        )
+    else:
+        neural_pred_sentence = (
+            "Neural predictions have substantial spread relative to actual returns; the "
+            "table reports the prediction-to-actual standard-deviation ratio and MSE versus "
+            "always predicting the training mean."
+        )
     output_md = (
         "### Output of this run\n\n### PCA explained variance and loading stability\n\n"
         + table(
@@ -1342,6 +1360,24 @@ def render_phase6(data):
                 for r in data.get("factor_model_summary", [])
             ],
         )
+        + "\n\n"
+        + "### Neural prediction spread and baseline MSE\n\n"
+        + table(
+            ["Neural model", "Sample", "std(pred)/std(actual)", "Model MSE (bps²)", "Training-mean MSE (bps²)", "MSE / training-mean MSE"],
+            [
+                [
+                    row["model"],
+                    row["sample"],
+                    ratio(row["pred_std_to_actual_std"], 4),
+                    number(row["model_mse_bps2"], 2),
+                    number(row["train_mean_mse_bps2"], 2),
+                    ratio(row["mse_ratio_vs_train_mean"], 4),
+                ]
+                for row in neural_diag
+            ],
+        )
+        + "\n\n"
+        + neural_pred_sentence
         + "\n\n"
         + table(
             ["HMM item", "Value"],

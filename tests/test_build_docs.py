@@ -95,6 +95,9 @@ def test_phase6_includes_all_scorecard_rows_and_all_volatility_models():
     assert headers[0] == "Model"
     assert [row[0] for row in rows] == [row["model"] for row in data["volatility"]["summary"]]
     assert len(rows) == len(data["volatility"]["summary"])
+    assert "### Neural prediction spread and baseline MSE" in output
+    assert "Neural predictions are nearly constant" in output
+    assert "std(pred)/std(actual)" in output
     assert {model["model"] for model in data["volatility"]["summary"]} == {
         "GARCH",
         "GJR",

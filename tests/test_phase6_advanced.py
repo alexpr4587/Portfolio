@@ -23,6 +23,8 @@ from src.factors import (
     predictive_factor_evaluation,
 )
 from src.forecast_eval import (
+    TorchForecaster,
+    TorchTrainConfig,
     build_model,
     build_seed_averaged_model,
     build_supervised_frame,
@@ -342,6 +344,38 @@ def test_torch_mlp_and_seed_average_fit_with_epoch_curves():
     ).fit(X, constant)
     assert constant_model.target_scaler_.mean_[0] == pytest.approx(0.02)
     assert np.allclose(constant_model.predict(X.tail(3)), 0.02, atol=1e-10)
+
+
+def test_torch_zero_init_output_is_configurable_for_all_kinds():
+    for kind in ("MLP", "GRU", "LSTM"):
+        n_features = 3 if kind == "MLP" else 1
+        default_forecaster = TorchForecaster(
+            TorchTrainConfig(kind=kind, hidden=4, seq_len=3)
+        )
+        default_net = default_forecaster._build_model(n_features)
+        default_head = default_net[-1] if kind == "MLP" else default_net.head
+        assert np.allclose(default_head.weight.detach().numpy(), 0.0)
+        assert np.allclose(default_head.bias.detach().numpy(), 0.0)
+        assert default_forecaster.config.check_training_mse is True
+
+        plain_forecaster = TorchForecaster(
+            TorchTrainConfig(
+                kind=kind, hidden=4, seq_len=3,
+                zero_init_output=False, check_training_mse=False,
+            )
+        )
+        plain_net = plain_forecaster._build_model(n_features)
+        plain_head = plain_net[-1] if kind == "MLP" else plain_net.head
+        assert not np.allclose(plain_head.weight.detach().numpy(), 0.0)
+        assert plain_forecaster.config.check_training_mse is False
+
+    plain_via_build = build_model(
+        "MLP",
+        {"hidden": 4, "epochs": 1, "patience": 1, "zero_init_output": False, "check_training_mse": False},
+        seed=1,
+    )
+    assert plain_via_build.config.zero_init_output is False
+    assert plain_via_build.config.check_training_mse is False
 
 
 # ---------------------------------------------------------------------------
