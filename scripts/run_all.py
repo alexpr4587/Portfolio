@@ -25,10 +25,10 @@ DEFAULT_MANIFEST = ROOT / "research" / "results" / "run_manifest.json"
 DEFAULT_NOTEBOOKS = [
     PHASE_DIR / "01_portfolio_overview_lab.ipynb",
     PHASE_DIR / "02_analytics_lab.ipynb",
-    PHASE_DIR / "03_risk_lab.ipynb",
     PHASE_DIR / "04_fundamentals_lab.ipynb",
-    PHASE_DIR / "05_construction_lab.ipynb",
     PHASE_DIR / "06_advanced_lab.ipynb",
+    PHASE_DIR / "03_risk_lab.ipynb",
+    PHASE_DIR / "05_construction_lab.ipynb",
     ROOT / "research" / "notebooks" / "Quant-Research-Stack.ipynb",
 ]
 SMOKE_NOTEBOOK = ROOT / "tests" / "fixtures" / "smoke_notebook.ipynb"
