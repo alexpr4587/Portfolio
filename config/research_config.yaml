@@ -1,0 +1,161 @@
+# Central research configuration for the Phase 1-6 notebooks.
+# All hard-coded research parameters live here. Notebooks may read this file
+# through research/notebooks/Phases/phase_utils.py (RESEARCH_CONFIG) and
+# docs/ASSUMPTIONS.md is generated from it by docs/build_docs.py.
+snapshot:
+  date: "2026-12-19"
+  path: "research/data/snapshots/2026-12-19"
+  prices_file: "prices.parquet"
+  prices_universe50_file: "prices_universe50.parquet"
+
+universe:
+  sample: [AAPL, MSFT, NVDA, JPM, XOM, JNJ, PG, HD]
+  benchmark: SPY
+  factor_proxies: [SPY, IWM, IWD, IWF, QUAL, USMV]
+  extra: [QQQ, ^IRX, ^TNX]
+  broad_factor_config: "research/config/benchmark_factor_universe.csv"
+  broad_factor_names: 50
+  sectors:
+    Technology: 14
+    Financial Services: 7
+    Healthcare: 6
+    Communication Services: 6
+    Consumer Cyclical: 5
+    Consumer Defensive: 5
+    Industrials: 5
+    Energy: 2
+
+weights:
+  sample_target: {AAPL: 0.18, MSFT: 0.18, NVDA: 0.12, JPM: 0.12, XOM: 0.10, JNJ: 0.10, PG: 0.10, HD: 0.10}
+  initial_capital: 100000.0
+  flows: {deposit_1: 10000, deposit_2: 5000, withdrawal: -8000}
+
+windows:
+  phase1_book_start: "2019-01-01"
+  phase2_price_window: "2019-01-03 -> 2026-12-18"
+  phase3_risk_window: "2005-01-04 -> 2026-12-18"
+  phase5_backtest_start: "2019-01-01"
+  phase5_primary_lookback: 252
+  phase5_primary_mode: monthly
+  phase5_frontier_train_end: "2021-12-31"
+  phase5_frontier_oos_start: "2022-01-01"
+  phase6_factor_start: "2015-01-01"
+  phase6_train_end: "2021-12-31"
+  phase6_test_start: "2022-01-01"
+
+seeds:
+  global: 42
+  numpy: 42
+  python_hash: 42
+  torch: 42
+
+risk_free:
+  preferred_ticker: ^IRX
+  fallback_ticker: ^TNX
+  periods_per_year: 252
+
+covariance:
+  ewma_lambda: 0.94
+  shrink_target: scaled_identity
+  condition_number_monitor: true
+
+risk_measures:
+  confidence_levels: [0.95, 0.99]
+  horizons: [1, 21]
+  pot_threshold_quantile: 0.90
+  cf_invalid_abs_z: 4.0
+  rolling_var_lookback: 250
+
+stress:
+  shocks:
+    equity: [-0.20, -0.10]
+    rate_bp: 200
+    technology: -0.30
+    liquidity_bp: 300
+  windows:
+    - Global financial crisis (2008-09 to 2009-03)
+    - COVID crash (2020-02 to 2020-03)
+    - 2022 rate/equity shock (2022 full year)
+    - Taper tantrum (2013-05-22 to 2013-06-24)
+    - EM/China devaluation (2015-08-10 to 2015-08-26)
+
+pOT:
+  block_size: 20
+  bootstrap_draws: 500
+  co_exceedance_quantile: 0.05
+
+liquidity:
+  portfolio_value: 10000000.0
+  participation_rate: 0.20
+  impact_coefficient: 0.10
+  max_quote_spread_bps: 100.0
+  fallback_adv_shares: {AAPL: 40000000, MSFT: 25000000, NVDA: 200000000, JPM: 8000000, XOM: 14000000, JNJ: 8000000, PG: 9500000, HD: 5000000}
+  fallback_spread_bps: {AAPL: 5.0, MSFT: 5.0, NVDA: 5.0, JPM: 5.0, XOM: 5.0, JNJ: 5.0, PG: 5.0, HD: 5.0}
+
+phase4:
+  config: "research/config/fundamentals_config.json"
+  universe_file: "research/config/benchmark_factor_universe.csv"
+  pe_vendor_divergence_threshold: 0.25
+  equity_risk_premium: 0.05
+  cost_debt_spread_default: 0.015
+  terminal_growth: 0.025
+  discount_rate_sensitivity: [0.07, 0.08, 0.09, 0.10, 0.11, 0.12]
+  terminal_growth_sensitivity: [0.015, 0.02, 0.025, 0.03, 0.035]
+  valuation_weight_default: 0.10
+  valuation_weight_grid: [0.10, 0.25, 0.40]
+  roic_persistence_threshold: 0.15
+  tax_fallback: 0.21
+  tax_clip: [0.00, 0.50]
+
+phase5:
+  config: "research/config/construction_config.json"
+  max_weight: 0.40
+  min_variance_binding_cap: 0.25
+  max_leverage: 1.30
+  borrow_spread: 0.015
+  equity_risk_premium: 0.05
+  bl_risk_aversion: 2.5
+  bl_tau: 0.05
+  bl_view_confidence: 0.35
+  bl_view_tilt_scale: 0.01
+  bl_tau_grid: [0.01, 0.05, 0.10, 0.25]
+  bl_confidence_scale_grid: [0.10, 0.25, 0.50, 1.00]
+  hcp_clusters: 3
+  resample_draws: 500
+  backtest_resample_draws: 10
+  resample_block_size: 20
+  bootstrap_draws: 500
+  cvar_alphas: [0.99, 0.95]
+  cvar_regularized_max_weight: 0.25
+  cvar_regularized_min_weight: 0.02
+  cvar_diversification_penalty: 0.005
+  vol_target: 0.12
+  vol_target_ewma_lambda: 0.94
+  vol_target_caps: [1.0, 1.5]
+  cost_grid_bps: [10, 25, 50, 100]
+  cardinality_k: 4
+  drift_band: 0.05
+
+phase6:
+  config: "research/config/advanced_config.json"
+  hmm_state_grid: [2, 3, 4]
+  hmm_validation_fraction: 0.2
+  hmm_seeds: 20
+  scorecard_alpha: 0.10
+  scorecard_min_subperiod_wins: 2
+  pca_loading_stability_threshold: 0.70
+  clustering:
+    k_range: [2, 3, 4, 5, 6]
+    rolling_window: 252
+    step: 63
+    gap_refs: 10
+  autoencoder:
+    epochs: 120
+    bottleneck: 3
+    hidden: 16
+    batch_size: 64
+    patience: 12
+    seed: 42
+  anomaly:
+    rolling_window: 252
+    thresholds: [3.0, 5.0, 7.0, 10.0]

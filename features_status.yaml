@@ -1,0 +1,821 @@
+schema_version: 1
+features:
+- id: r1_return_decomposition
+  section: 1.1 Return and Risk Modeling
+  topic: Return decomposition — arithmetic vs geometric returns
+  status: built
+  why: '`01_portfolio_overview_lab.ipynb` reconciles arithmetic, log, and geometric
+    returns to flow-adjusted TWR and sector attribution. Factor-level attribution
+    remains planned.'
+  path: research/notebooks/Phases/01_portfolio_overview_lab.ipynb
+  locator: §5 attribution
+  test: none
+- id: r2_volatility_modeling
+  section: 1.1 Return and Risk Modeling
+  topic: Volatility modeling — historical, EWMA, GARCH(1,1)
+  status: built
+  why: Historical/EWMA in risk and construction labs; GARCH(1,1)-t and MLP volatility
+    baselines in advanced lab. Multivariate GARCH is planned.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §3 volatility
+  test: test_garch_walkforward_and_dcc_shapes_and_causality
+- id: r3_sample_covariance
+  section: 1.1 Return and Risk Modeling
+  topic: Correlation and covariance estimation — sample covariance
+  status: built
+  why: Used in analytics, risk, and construction labs; condition numbers reported
+    for the frozen 8-asset panel.
+  path: research/notebooks/Phases/02_analytics_lab.ipynb
+  locator: §4 covariance
+  test: test_covariance_estimators_are_psd_and_oos_summary_has_daily_losses
+- id: r4_shrinkage_covariance
+  section: 1.1 Return and Risk Modeling
+  topic: Correlation and covariance estimation — shrinkage (Ledoit–Wolf, OAS)
+  status: built
+  why: Ledoit-Wolf and OAS compared with sample covariance; shrinkage intensities
+    reported.
+  path: research/notebooks/Phases/02_analytics_lab.ipynb
+  locator: §4 covariance
+  test: test_covariance_estimators_are_psd_and_oos_summary_has_daily_losses
+- id: r5_factor_implied_covariance
+  section: 1.1 Return and Risk Modeling
+  topic: Correlation and covariance estimation — factor-implied covariance
+  status: built
+  why: ETF-proxy factor-implied covariance estimated and compared with sample covariance
+    by condition number.
+  path: research/notebooks/Phases/02_analytics_lab.ipynb
+  locator: §4 factor covariance
+  test: none
+- id: r6_regime_covariance
+  section: 1.1 Return and Risk Modeling
+  topic: Correlation and covariance estimation — regime-switching covariance
+  status: partial
+  why: Two-state HMM/GMM regime covariance matrices estimated and compared; out-of-sample
+    stability and allocation are next.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §4 regime covariance
+  test: test_regime_covariance_forecast_and_volatility_loss_helpers
+- id: r7_linear_factor_models
+  section: 1.2 Factor Modeling
+  topic: Linear factor models — CAPM, Fama–French, Carhart, Q-factor
+  status: partial
+  why: CAPM, ETF-proxy Fama-French 3/5, and rate-augmented FF5 with train/test R²;
+    Carhart/Q-factor need official factor data.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §3 factor models
+  test: test_factor_tests_separate_contemporaneous_and_lagged_predictive
+- id: r8_macro_factor_models
+  section: 1.2 Factor Modeling
+  topic: Macro factor models — inflation, rates, credit, commodities
+  status: partial
+  why: Daily `^TNX` rate-change factor added to ETF-proxy model. Point-in-time inflation/credit/commodity
+    factors are planned.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §3 factor models
+  test: none
+- id: r9_statistical_factor_models
+  section: 1.2 Factor Modeling
+  topic: Statistical factor models — PCA, ICA, NMF
+  status: built
+  why: PCA with train/test explained variance and loading stability; FastICA and NMF
+    loadings compared.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §3 factor models
+  test: none
+- id: r10_ml_factor_extraction
+  section: 1.2 Factor Modeling
+  topic: Machine-learning factor extraction — autoencoders, manifold learning
+  status: planned
+  why: Compare nonlinear factor extraction against PCA on the same train/test split
+    before construction use.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: r11_mctr
+  section: 1.3 Risk Decomposition
+  topic: Marginal contribution to risk (MCTR)
+  status: built
+  why: Explicit MCTR, component volatility, component share, and reconciliation to
+    total risk.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §7 risk decomposition
+  test: none
+- id: r12_component_risk
+  section: 1.3 Risk Decomposition
+  topic: Component contribution to risk (CR)
+  status: built
+  why: Risk contributions sum to portfolio total; weights and covariance come from
+    construction/risk labs.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §7 risk decomposition
+  test: none
+- id: r13_beta_decomposition
+  section: 1.3 Risk Decomposition
+  topic: Beta decomposition
+  status: built
+  why: Asset-beta contributions reconciled to portfolio beta; ETF-proxy factor beta
+    decomposition added.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §7 risk decomposition
+  test: none
+- id: r14_factor_risk_attribution
+  section: 1.3 Risk Decomposition
+  topic: Factor risk attribution
+  status: built
+  why: Portfolio factor exposures and contributions to factor/total variance using
+    ETF-proxy model.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §7 risk attribution
+  test: none
+- id: r15_drawdown_decomposition
+  section: 1.3 Risk Decomposition
+  topic: Drawdown decomposition
+  status: built
+  why: Maximum drawdown decomposed peak-to-trough by position and sector.
+  path: research/notebooks/Phases/01_portfolio_overview_lab.ipynb
+  locator: §5 drawdown
+  test: none
+- id: o1_mean_variance
+  section: 2.1 Classical Optimization
+  topic: Mean–variance optimization
+  status: built
+  why: Max-Sharpe and min-variance with explicit views and constraints.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §2 frontier
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o2_efficient_frontier
+  section: 2.1 Classical Optimization
+  topic: Efficient frontier construction
+  status: built
+  why: Constrained target-return frontier with 40% cap, volatility, effective N, comparison
+    plot.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §8 frontier
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o3_tangency
+  section: 2.1 Classical Optimization
+  topic: Tangency portfolio
+  status: built
+  why: Constrained max-Sharpe benchmark; BL and reference portfolios compared.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §2 frontier
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o4_min_variance
+  section: 2.1 Classical Optimization
+  topic: Minimum-variance portfolio
+  status: built
+  why: Risk-only benchmark in construction lab.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §2 min variance
+  test: test_toy_min_variance_matches_brute_force_grid
+- id: o5_resampled
+  section: 2.2 Robust Optimization
+  topic: Resampled efficient frontier (Michaud)
+  status: built
+  why: Michaud-style resampled max-Sharpe over 100 bootstrap resamples with weight
+    dispersion.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §6 resampling
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o6_bayesian_mvo
+  section: 2.2 Robust Optimization
+  topic: Bayesian mean–variance optimization
+  status: partial
+  why: Hierarchical Bayesian means and inverse-Wishart covariance in advanced lab;
+    posterior not yet passed to Phase 5 optimizer.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §5 Bayesian covariance
+  test: test_empirical_bayes_positive_part_tau2_and_sector_pooling_rule
+- id: o7_black_litterman
+  section: 2.2 Robust Optimization
+  topic: Black–Litterman model
+  status: partial
+  why: BL update with explicit P/Q/confidences/risk_aversion/tau; equal-weight prior
+    used, market-cap equilibrium prior pending verification.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §5 Black–Litterman
+  test: test_black_litterman_omega_and_posterior_match_hand_computed_two_asset
+- id: o8_robust_covariance
+  section: 2.2 Robust Optimization
+  topic: Robust covariance shrinkage
+  status: partial
+  why: Ledoit-Wolf and OAS compared; worst-case covariance and OOS likelihood selection
+    planned.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §2 covariance
+  test: test_estimators_return_finite_deterministic_alternatives
+- id: o9_worst_case
+  section: 2.2 Robust Optimization
+  topic: Worst-case optimization under uncertainty sets
+  status: planned
+  why: Box/ellipsoidal uncertainty on returns and covariance vs Black-Litterman allocation.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: o10_turnover_constraints
+  section: 2.3 Constraint Engineering
+  topic: Turnover constraints
+  status: built
+  why: Turnover limit in cvxpy problem; turnover measured in backtests.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 costs
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o11_transaction_costs
+  section: 2.3 Constraint Engineering
+  topic: Transaction cost modeling
+  status: partial
+  why: 10 bps cost and 10–100 bps cost/slippage grid; ticker-level spread/impact pending.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 costs
+  test: none
+- id: o12_leverage_limits
+  section: 2.3 Constraint Engineering
+  topic: Leverage limits
+  status: partial
+  why: Long-only, fully invested portfolios enforced; explicit leverage/margin/cash
+    borrowing planned.
+  path: tests/test_optimizers.py
+  locator: test_every_optimizer_satisfies_its_constraints
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o13_sector_caps
+  section: 2.3 Constraint Engineering
+  topic: Sector/industry caps
+  status: built
+  why: Technology sector cap in constrained cvxpy example; 40% per-asset cap in Portfolio-Research.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §6 constraints
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o14_esg_constraints
+  section: 2.3 Constraint Engineering
+  topic: ESG constraints
+  status: planned
+  why: ESG data source, exclusion policy, and constraint tests without look-ahead
+    scores pending.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: o15_cardinality
+  section: 2.3 Constraint Engineering
+  topic: Cardinality constraints (mixed-integer programming)
+  status: partial
+  why: Exact 4-of-8 minimum-variance enumeration; MIP formulations for larger universes
+    planned.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §7 cardinality
+  test: test_cardinality_mip_formulation_and_enumeration_fallback
+- id: o16_risk_parity
+  section: 2.4 Advanced Optimization
+  topic: Risk parity
+  status: built
+  why: Risk-parity weights in construction lab; inverse-volatility baseline in Portfolio-Research.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 alternatives
+  test: test_toy_risk_parity_has_equal_risk_contributions
+- id: o17_hrp
+  section: 2.4 Advanced Optimization
+  topic: Hierarchical Risk Parity (HRP)
+  status: built
+  why: HRP implemented with toy acceptance check and backtest comparison.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 alternatives
+  test: test_toy_hrp_tree_and_ward_sum_one_and_are_nonnegative
+- id: o18_hcp
+  section: 2.4 Advanced Optimization
+  topic: Hierarchical Clustering Portfolio (HCP)
+  status: built
+  why: HCP weights compared with HRP and alternatives in summary table.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 alternatives
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o19_min_correlation
+  section: 2.4 Advanced Optimization
+  topic: Minimum correlation portfolio
+  status: built
+  why: Minimum-correlation portfolio implemented and compared with alternatives.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 alternatives
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o20_max_diversification
+  section: 2.4 Advanced Optimization
+  topic: Maximum diversification portfolio
+  status: built
+  why: Maximum diversification implemented and compared with risk parity; rolling
+    drawdown/turnover next.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 alternatives
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o21_kelly
+  section: 2.4 Advanced Optimization
+  topic: Kelly criterion (fractional Kelly)
+  status: built
+  why: True log-growth fractional Kelly with cash allowed, max weight/leverage, and
+    borrow spread.
+  path: tests/test_optimizers.py
+  locator: test_every_optimizer_satisfies_its_constraints
+  test: test_every_optimizer_satisfies_its_constraints
+- id: o22_cvar_optimization
+  section: 2.4 Advanced Optimization
+  topic: CVaR optimization (Rockafellar–Uryasev)
+  status: built
+  why: Empirical Rockafellar–Uryasev CVaR 99% LP with scenario losses; parametric
+    CVaR-99 overlay retained.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §4 CVaR
+  test: test_toy_cvar_lp_sums_to_one_and_reports_tail_count
+- id: o23_stochastic_programming
+  section: 2.4 Advanced Optimization
+  topic: Stochastic programming
+  status: planned
+  why: Two-period rebalancing problem with costs and scenario-dependent constraints.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: o24_rl_allocation
+  section: 2.4 Advanced Optimization
+  topic: Reinforcement learning allocation policies
+  status: planned
+  why: Test only after strong supervised baseline with purged walk-forward, costs,
+    and simple policy comparison.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: k1_evt
+  section: 3.1 Tail Risk Modeling
+  topic: Extreme value theory (EVT)
+  status: built
+  why: GPD tail at 90% threshold; POT VaR/CVaR compared with historical, normal, Cornish-Fisher.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §5 EVT
+  test: none
+- id: k2_pot
+  section: 3.1 Tail Risk Modeling
+  topic: Peak-over-threshold (POT)
+  status: built
+  why: POT with 553 exceedances; GPD shape/scale and bootstrap tail intervals.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §5 EVT
+  test: none
+- id: k3_cornish_fisher
+  section: 3.1 Tail Risk Modeling
+  topic: Cornish–Fisher expansion
+  status: built
+  why: Historical, parametric, and Cornish-Fisher VaR/CVaR for 1D and 21D horizons.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §3 VaR
+  test: none
+- id: k4_copula_tail
+  section: 3.1 Tail Risk Modeling
+  topic: Copula-based tail dependence
+  status: partial
+  why: Empirical lower-tail co-exceedance vs Gaussian-copula benchmark; fitted t/vine
+    copulas planned.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §8 copulas
+  test: none
+- id: k5_historical_stress
+  section: 3.2 Stress Testing
+  topic: Historical scenarios
+  status: built
+  why: GFC, COVID crash, 2022, taper tantrum, EM/China devaluation replays.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §6 stress
+  test: none
+- id: k6_hypothetical_stress
+  section: 3.2 Stress Testing
+  topic: Hypothetical scenarios
+  status: built
+  why: Technology -30%, equity -10% via beta, and 300 bps liquidity-freeze exit-cost
+    scenario.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §6 stress
+  test: none
+- id: k7_regime_switching
+  section: 3.2 Stress Testing
+  topic: Regime-switching models
+  status: partial
+  why: Two-state Gaussian HMM, GMM, and regime-conditioned covariance; switching regressions/allocations
+    planned.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §4 regime models
+  test: test_hmm_filter_is_causal_prefix_invariant_and_seed_stable
+- id: k8_var
+  section: 3.3 Risk Measures
+  topic: VaR (parametric, historical, Monte Carlo)
+  status: built
+  why: Historical, parametric, Monte Carlo VaR at 95%/99% for 1M/1Y horizons.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §3 VaR
+  test: none
+- id: k9_cvar_es
+  section: 3.3 Risk Measures
+  topic: CVaR / Expected Shortfall
+  status: built
+  why: Historical, parametric, Monte Carlo CVaR compared; parametric CVaR-99 constraint
+    tested.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §3 CVaR
+  test: none
+- id: k10_drawdown_risk
+  section: 3.3 Risk Measures
+  topic: Drawdown risk
+  status: built
+  why: Maximum drawdown and duration across overview, risk, construction, and Portfolio-Research
+    labs.
+  path: research/notebooks/Phases/01_portfolio_overview_lab.ipynb
+  locator: §5 drawdown
+  test: none
+- id: k11_liquidity_var
+  section: 3.3 Risk Measures
+  topic: Liquidity-adjusted VaR
+  status: partial
+  why: Liquidity-adjusted VaR/CVaR exit-cost sensitivity table; position-level ADV/spread
+    data pending.
+  path: research/notebooks/Phases/03_risk_lab.ipynb
+  locator: §7 liquidity
+  test: none
+- id: k12_portfolio_greeks
+  section: 3.3 Risk Measures
+  topic: Portfolio greeks (for derivatives)
+  status: planned
+  why: Cash equities/ETFs only; derivatives risk after modeling a derivatives book.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: m1_time_series
+  section: 4.1 Forecasting Models
+  topic: Time-series models — ARIMA, VAR, Prophet
+  status: partial
+  why: ARIMA(1,0,0), local-level state-space, VAR(5) on SPY/rate changes; Prophet-style
+    decomposition planned.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §2 time series
+  test: test_forecast_model_wrappers_and_dm_metric_shapes
+- id: m2_ml_regressors
+  section: 4.1 Forecasting Models
+  topic: ML regressors — Random Forest, XGBoost, LightGBM
+  status: partial
+  why: Tree ensembles vs naive baselines; none beats naive here; purged walk-forward
+    next.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §2 ML regressors
+  test: test_forecast_model_wrappers_and_dm_metric_shapes
+- id: m3_deep_learning
+  section: 4.1 Forecasting Models
+  topic: Deep learning — LSTM, GRU, Temporal CNNs, Transformers
+  status: partial
+  why: Simple GRU sequence forecast; LSTM/TCN/Transformer, walk-forward, seed stability
+    planned.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §2 deep learning
+  test: test_torch_mlp_and_seed_average_fit_with_epoch_curves
+- id: m4_volatility_forecasting
+  section: 4.1 Forecasting Models
+  topic: Volatility forecasting — deep volatility models
+  status: partial
+  why: MLP volatility baseline alongside GARCH(1,1)-t; deep volatility MSE/QLIKE comparisons
+    planned.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §7 volatility
+  test: test_garch_walkforward_and_dcc_shapes_and_causality
+- id: m5_clustering
+  section: 4.2 Clustering and Regime Detection
+  topic: K-means, DBSCAN, spectral clustering
+  status: built
+  why: Clustering on PCA loadings; cluster stability across windows next.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §6 clustering
+  test: none
+- id: m6_hrp_clustering
+  section: 4.2 Clustering and Regime Detection
+  topic: Hierarchical clustering for HRP
+  status: built
+  why: Hierarchical clustering used by HRP with toy acceptance check.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 HRP
+  test: test_toy_hrp_tree_and_ward_sum_one_and_are_nonnegative
+- id: m7_hmm
+  section: 4.2 Clustering and Regime Detection
+  topic: Hidden Markov models
+  status: built
+  why: Two-state Gaussian HMM with train/test decode, transition matrix, state stability.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §4 HMM
+  test: test_hmm_filter_is_causal_prefix_invariant_and_seed_stable
+- id: m8_gmm
+  section: 4.2 Clustering and Regime Detection
+  topic: Gaussian mixture models
+  status: built
+  why: Two-component GMM regime model compared with HMM test-period state statistics.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §4 GMM
+  test: none
+- id: m9_isolation_forest
+  section: 4.3 Anomaly Detection
+  topic: Isolation Forest
+  status: built
+  why: Isolation Forest, Mahalanobis distance, and MLP autoencoder reconstruction-error
+    detector on daily returns.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §9 anomaly
+  test: none
+- id: m10_autoencoder
+  section: 4.3 Anomaly Detection
+  topic: Autoencoder reconstruction error
+  status: built
+  why: Autoencoder reconstruction error compared with Mahalanobis and Isolation Forest
+    scores; false-positive diagnostics needed.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §9 anomaly
+  test: test_autoencoder_pca_comparison_and_anomaly_and_clustering
+- id: m11_mahalanobis
+  section: 4.3 Anomaly Detection
+  topic: Mahalanobis distance outlier detection
+  status: built
+  why: Mahalanobis distance with Ledoit-Wolf covariance; flagged days inspected.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §9 anomaly
+  test: none
+- id: m12_genetic
+  section: 4.4 Machine-Learning Optimization
+  topic: Genetic algorithms
+  status: planned
+  why: Compare genetic algorithm with mixed-integer and convex-relaxation baselines
+    on toy problems first.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: m13_pso
+  section: 4.4 Machine-Learning Optimization
+  topic: Particle swarm optimization
+  status: planned
+  why: Test swarm methods on toy problems before portfolio weights.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: m14_bayesian_opt
+  section: 4.4 Machine-Learning Optimization
+  topic: Bayesian optimization for hyperparameters
+  status: planned
+  why: Use for model selection/risk hyperparameters with nested walk-forward validation.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: m15_rl_agents
+  section: 4.4 Machine-Learning Optimization
+  topic: Reinforcement learning allocation agents
+  status: planned
+  why: Test only after strong walk-forward baseline, explicit costs, and simple policy
+    benchmark.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d1_etl
+  section: 5.1 Data Engineering
+  topic: ETL pipelines for market data/fundamentals/alternative data
+  status: partial
+  why: '`phase_utils.py` freezes yfinance into dated snapshots with manifests/hashes;
+    orchestrated ETL planned.'
+  path: tests/test_rf.py
+  locator: test_daily_rf_is_positive_and_has_no_nans_after_first_valid
+  test: test_daily_rf_is_positive_and_has_no_nans_after_first_valid
+- id: d2_tick_to_bar
+  section: 5.1 Data Engineering
+  topic: Tick-to-bar aggregation
+  status: planned
+  why: Daily bars only; add tick-to-bar when a tick source and execution question
+    exist.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d3_corporate_actions
+  section: 5.1 Data Engineering
+  topic: Corporate actions adjustment
+  status: partial
+  why: Adjusted close prices and metadata checks; point-in-time ledger and manual
+    audit planned.
+  path: research/notebooks/Phases/02_analytics_lab.ipynb
+  locator: §2 metadata
+  test: none
+- id: d4_survivorship
+  section: 5.1 Data Engineering
+  topic: Survivorship-bias-free datasets
+  status: planned
+  why: Current yfinance universe is survivorship-biased; point-in-time DATABANK extract
+    is a priority.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d5_streaming
+  section: 5.2 Compute and Architecture
+  topic: Real-time streaming
+  status: planned
+  why: Production engineering capability outside research notebooks.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d6_distributed
+  section: 5.2 Compute and Architecture
+  topic: Distributed computing
+  status: planned
+  why: Single-machine notebooks; add Ray/Dask when runtime is the bottleneck.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d7_gpu
+  section: 5.2 Compute and Architecture
+  topic: GPU acceleration
+  status: planned
+  why: Add GPU path only when a validated experiment needs it.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d8_cloud
+  section: 5.2 Compute and Architecture
+  topic: Cloud orchestration
+  status: planned
+  why: Local Docker services for app/IBKR gateway; cloud orchestration planned for
+    production pipelines.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: b1_event_driven
+  section: 5.3 Backtesting and Simulation
+  topic: Event-driven backtesting
+  status: planned
+  why: Vectorized walk-forward/rebalancing only; event-driven engine for path-dependent
+    execution planned.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: b2_monte_carlo
+  section: 5.3 Backtesting and Simulation
+  topic: Monte Carlo simulation
+  status: built
+  why: Cholesky and block-bootstrap Monte Carlo for 1M/1Y horizons.
+  path: src/portfolio_engine.py
+  locator: simulate_cholesky_asset_returns
+  test: none
+- id: b3_bootstrap
+  section: 5.3 Backtesting and Simulation
+  topic: Bootstrap resampling
+  status: built
+  why: Circular block bootstrap with block size 5 vs Cholesky.
+  path: src/portfolio_engine.py
+  locator: simulate_bootstrap_asset_returns
+  test: none
+- id: b4_walk_forward
+  section: 5.3 Backtesting and Simulation
+  topic: Walk-forward analysis
+  status: partial
+  why: Trailing 252-day re-estimation with monthly/drift rebalancing and costs; Portfolio-Research
+    walk-forward not audited.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 walk-forward
+  test: test_walk_forward_embargo_and_refit_cadence_are_causal
+- id: b5_transaction_cost_backtest
+  section: 5.3 Backtesting and Simulation
+  topic: Transaction cost modeling
+  status: partial
+  why: 10 bps cost and 10–100 bps cost/slippage sensitivity grid; spread/commission/impact
+    models next.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 costs
+  test: none
+- id: b6_slippage_modeling
+  section: 5.3 Backtesting and Simulation
+  topic: Slippage modeling
+  status: partial
+  why: All-in cost/slippage grid 10–100 bps; explicit spread/square-root impact planned.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 costs
+  test: none
+- id: d9_rest_api
+  section: 5.4 Deployment
+  topic: REST APIs for optimization engines
+  status: planned
+  why: Clean service interface after tests and model cards are ready.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d10_dashboard
+  section: 5.4 Deployment
+  topic: Dash/Streamlit quant dashboards
+  status: planned
+  why: Small dashboard after model registry and monitoring metrics are stable.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: d11_ci_cd
+  section: 5.4 Deployment
+  topic: CI/CD for quant models
+  status: built
+  why: Unit tests, deterministic seeds, model-card checks, and consistency checker
+    in CI.
+  path: scripts/check_consistency.py
+  locator: main
+  test: none
+- id: d12_model_monitoring
+  section: 5.4 Deployment
+  topic: Model monitoring and drift detection
+  status: planned
+  why: Rolling Sharpe, turnover, VaR exceptions, factor loadings, and input drift
+    with review triggers.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: h1_implied_risk_premia
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Implied risk premia extraction
+  status: partial
+  why: Portfolio-Research equilibrium prior not audited; Phase 5 uses equal-weight
+    prior. Market-cap equilibrium prior verification/port pending.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §5 Black–Litterman
+  test: none
+- id: h2_term_structure
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Term-structure modeling (Nelson–Siegel, Svensson)
+  status: planned
+  why: Single `^TNX` rate proxy; point-in-time Treasury curve and Nelson-Siegel/Svensson
+    factors planned.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: h3_copula_construction
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Copula-based portfolio construction
+  status: planned
+  why: Compare t/vine-copula allocation with Gaussian covariance optimizer on stress
+    losses.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: h4_entropy_pooling
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Entropy pooling
+  status: planned
+  why: Test as alternative to Black-Litterman views; compare constraints and stability.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: h5_bayesian_shrinkage
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Bayesian shrinkage of expected returns
+  status: partial
+  why: Hierarchical Bayesian mean shrinkage in advanced lab; posterior integration
+    into optimizer planned.
+  path: research/notebooks/Phases/06_advanced_lab.ipynb
+  locator: §5 Bayesian means
+  test: test_empirical_bayes_positive_part_tau2_and_sector_pooling_rule
+- id: h6_multi_period
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Multi-period dynamic optimization
+  status: planned
+  why: Two-period problem vs myopic rebalancing.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: h7_rebalance_frequency
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Transaction-cost-aware rebalancing frequency optimization
+  status: partial
+  why: Monthly vs 5pp drift band across 10–100 bps costs; explicit frequency optimization
+    planned.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 costs
+  test: none
+- id: h8_turnover_relaxation
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Portfolio turnover minimization via convex relaxation
+  status: partial
+  why: Hard turnover constraint and turnover-penalized min-variance grid; convex-relaxation
+    comparison planned.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §9 costs
+  test: none
+- id: h9_risk_budgeting
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Risk budgeting with nonlinear constraints
+  status: partial
+  why: Risk parity implemented; nonlinear risk-budget constraints inside optimizer
+    planned.
+  path: research/notebooks/Phases/05_construction_lab.ipynb
+  locator: §3 alternatives
+  test: none
+- id: h10_vol_targeting
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Multi-asset volatility targeting
+  status: planned
+  why: Test across equity/bond/commodity proxies with costs and leverage limits.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none
+- id: h11_lead_lag
+  section: 6. Non-Obvious, High-Signal Quant Techniques
+  topic: Cross-asset lead–lag modeling
+  status: planned
+  why: Lagged relationships with point-in-time data, multiple-testing controls, and
+    out-of-sample checks.
+  path: research/notebooks/Quant-Research-Stack.ipynb
+  locator: §8 next experiments
+  test: none

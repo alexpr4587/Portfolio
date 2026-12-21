@@ -1,0 +1,39 @@
+{
+  "universe_file": "benchmark_factor_universe.csv",
+  "sector_universe_min_tickers": 30,
+  "sector_universe_max_tickers": 50,
+  "pe_vendor_divergence_threshold": 0.25,
+  "equity_risk_premium": 0.05,
+  "cost_debt_spread_default": 0.015,
+  "terminal_growth": 0.025,
+  "discount_rate_sensitivity": [0.07, 0.08, 0.09, 0.10, 0.11, 0.12],
+  "terminal_growth_sensitivity": [0.015, 0.02, 0.025, 0.03, 0.035],
+  "valuation_weight_default": 0.10,
+  "valuation_weight_grid": [0.10, 0.25, 0.40],
+  "roic_persistence_threshold": 0.15,
+  "financial_sector": "Financial Services",
+  "bank_industry_keyword": "bank",
+  "bank_sensitive_score_metrics": [
+    "roic",
+    "fcf_margin",
+    "fcf_conversion",
+    "net_debt_to_ebitda",
+    "interest_coverage",
+    "fcf_yield",
+    "ev_ebitda"
+  ],
+  "bank_not_applicable_metrics": [
+    "roic",
+    "fcf",
+    "fcf_margin",
+    "fcf_conversion",
+    "net_debt_to_ebitda",
+    "interest_coverage",
+    "fcf_yield",
+    "ev_ebitda",
+    "ev_fcf",
+    "debt_to_ebitda",
+    "capex_ratio",
+    "acquisition_ratio"
+  ]
+}

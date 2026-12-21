@@ -1662,5 +1662,9 @@
       "research_book_max_dd": -0.11824138245801818,
       "spy_return": -0.06487087105640965
     }
+  },
+  "doc_claims": {
+    "total_exit_cost": 7272.73,
+    "total_exit_cost_pct": 0.0007
   }
 }

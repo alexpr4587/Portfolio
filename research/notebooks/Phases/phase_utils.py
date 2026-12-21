@@ -18,6 +18,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import yaml
 
 try:
     import yfinance as yf
@@ -77,6 +78,21 @@ SERIES_PALETTE = [
     PALETTE["muted"],
     PALETTE["ink"],
 ]
+
+ROOT = Path(__file__).resolve().parents[3]
+RESEARCH_CONFIG_PATH = ROOT / "config" / "research_config.yaml"
+
+
+def load_research_config(path: str | Path = RESEARCH_CONFIG_PATH) -> dict:
+    """Load the central research configuration YAML if present."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    with path.open() as fh:
+        return yaml.safe_load(fh) or {}
+
+
+RESEARCH_CONFIG = load_research_config()
 
 
 def project_root() -> Path:

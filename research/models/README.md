@@ -49,7 +49,7 @@ Regimes, data gaps, look-ahead risks, capacity, turnover.
 
 | Model | Phase | Status | Card |
 |-------|-------|--------|------|
-| _(none yet)_ | | | |
+| Phase 5 Construction Reference — HRP | 5 | draft | [phase5_construction_2026-12-19.md](phase5_construction_2026-12-19.md) |
 
 ## Graduation to the app
 

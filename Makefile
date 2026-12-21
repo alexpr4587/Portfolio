@@ -32,3 +32,32 @@ ibkr-live-logs:
 
 tailscale:
 	./scripts/install_tailscale_proxy.sh
+
+PYTHON ?= python3
+RESEARCH_PYTHONPATH = research/notebooks/Phases:.
+
+setup:
+	$(PYTHON) -m pip install -r requirements-research.txt
+
+snapshot:
+	PYTHONPATH="$(RESEARCH_PYTHONPATH)" $(PYTHON) -c "from phase_utils import load_snapshot; print('snapshot:', load_snapshot(refresh=True)['date'])"
+
+run:
+	$(PYTHON) scripts/run_all.py
+
+smoke:
+	$(PYTHON) scripts/run_all.py --smoke --manifest /tmp/quant_research_run_manifest.json
+
+test:
+	$(PYTHON) -m pytest -q
+
+docs:
+	$(PYTHON) scripts/render_features.py
+
+check:
+	$(PYTHON) scripts/check_consistency.py --write-report research/results/consistency_report.json
+
+check-ci:
+	$(PYTHON) scripts/check_consistency.py --skip-data --write-report /tmp/consistency_report.json
+
+verify: run check test

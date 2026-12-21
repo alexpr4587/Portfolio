@@ -1177,6 +1177,12 @@
       "sharpe": 0.973131991397984
     }
   ],
+  "doc_claims": {
+    "final_nav_buy_and_hold": 939657.95,
+    "nav_decimal_tail": 657.95,
+    "nvda_shares": 3657.26,
+    "nvda_shares_decimal_tail": 657.26
+  },
   "drawdowns": {
     "open_episodes": 1,
     "top5": [

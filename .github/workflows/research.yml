@@ -1,0 +1,25 @@
+name: research
+
+on:
+  push:
+    branches: [ "main", "audit-fixes" ]
+  pull_request:
+    branches: [ "main", "audit-fixes" ]
+
+jobs:
+  test-and-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install research dependencies
+        run: python -m pip install -r requirements-research.txt
+      - name: Run unit tests
+        run: python -m pytest -q
+      - name: Run consistency checker (static checks; frozen snapshot is gitignored)
+        run: make check-ci
+      - name: Run runner smoke test
+        run: make smoke
