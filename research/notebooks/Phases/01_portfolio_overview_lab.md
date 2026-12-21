@@ -15,7 +15,7 @@ Phase 1 is the tracking layer: positions, values, external cash flows, time-weig
 | Initial capital | 100,000 |
 | External flows | 2021-01-04: +10,000, 2023-01-03: +5,000, 2024-06-03: -8,000 |
 | Canonical deposit policy | invest deposits at next close |
-| Universe |  |
+| Universe | AAPL, HD, JNJ, JPM, MSFT, NVDA, PG, XOM |
 | Benchmark | SPY |
 
 | Ticker | Weight |
@@ -47,10 +47,10 @@ Phase 1 is the tracking layer: positions, values, external cash flows, time-weig
 
 | Metric | Buy-and-hold book | SPY |
 | --- | --- | --- |
-| Final NAV | 939,657.95 | — |
-| Net external flows | 7,000.00 | — |
-| TWR | 790.67% | — |
-| MWR / XIRR | 31.60% | — |
+| Final NAV | 939,657.95 | n/a |
+| Net external flows | 7,000.00 | n/a |
+| TWR | 790.67% | n/a |
+| MWR / XIRR | 31.60% | n/a |
 | Annualised return | 31.67% | 16.07% |
 | Annualised volatility | 29.78% | 19.36% |
 | Sharpe (dynamic rf) | 0.98 | 0.73 |

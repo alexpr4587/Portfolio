@@ -50,14 +50,14 @@ Numbers below are filled by `docs/build_readme.py` from `research/results/*.json
 | Number | Safe interpretation | Unsafe interpretation |
 |---|---|---|
 | Book annualised return 31.67% (Phase 1, 2019+, flows) | Mechanics of TWR/XIRR and canonical-book accounting work; NVDA drift dominates the book | “My portfolio earns 31.67%/yr” |
-| NVDA latest weight 12.00% | Drift tracking matters; the drifted canonical book is concentrated in NVDA | “NVDA should be 12.00% of every portfolio” |
+| NVDA latest weight 54.96% | Drift tracking matters; the drifted canonical book is concentrated in NVDA | “NVDA should be 54.96% of every portfolio” |
 | SPY annualised return 16.07% / Sharpe 0.73 | Benchmark for the same 2019+ window | “The book beats SPY by a durable margin” |
 | Book Sharpe (dynamic rf) 0.98 | Sharpe uses `^IRX` with `^TNX` fallback; latest rf 4.290% | “Sharpe uses a flat 2% risk-free rate” |
 | 99% 1-day VaR historical 3.59% | One method’s historical tail estimate for a constant-weight book over 2005-26 | “A forward-looking risk limit for today’s book” |
 | 99% 1-day VaR normal 2.95% | Gaussian benchmark that under-states the tail | “The risk estimate” |
 | 99% 1-day VaR Cornish-Fisher | Rejected: |z_CF| > 4.0 with high excess kurtosis | “A valid 21-day or 1-day VaR number” |
 | EWMA volatility forecast 26.69% | Phase 6 documented EWMA forecast volatility under its assumptions | “Expected future volatility” |
-| Max-Sharpe Sharpe ~1.17 (Phase 5) | In-sample optimized estimate driven by concentrated mean views | “Achievable out-of-sample Sharpe” |
+| Max-Sharpe Sharpe ~1.18 (Phase 5) | In-sample optimized estimate driven by concentrated mean views | “Achievable out-of-sample Sharpe” |
 | EW 5pp band vs monthly (Phase 5) | Fewer trades helped net of costs in this sample | “Bands are optimal” |
 
 ## Project map
@@ -71,7 +71,7 @@ Portfolio/
 ├── scripts/            dev / sync / helper scripts
 ├── config/             central research_config.yaml
 ├── docs/               generated methods, assumptions, limitations, glossary, changelog
-└── tests/              23 unit tests
+└── tests/              unit tests
 ```
 
 ## Docker mode (robust to gateway IP changes)

@@ -49,7 +49,7 @@ Overall status: **passed**.
 | 1 | No literal 2% in SUMMARY §4.4 | FIXED | `check_risk_free_usage` passes; no flat 2% rf in notebooks. |
 | 2 | Dynamic rf applied in Phase 4/5/6 | FIXED | Documented per-phase; Phase 5/6 use dynamic rf in Sharpe/factor math. `SUMMARY.md` §3. |
 | 3 | Arithmetic contributions sum to cumulative return | FIXED | Arithmetic daily sums labeled "NOT cumulative"; Carino compounds to TWR. `01_portfolio_overview_lab.md` §3.8/Table 9. |
-| 4 | Clustering description (K-means/DBSCAN) | FIXED | Phase 6 reports k=3 hierarchical/spectral; DBSCAN described separately. `06_advanced_lab.md`. |
+| 4 | Clustering description (K-means/DBSCAN) | FIXED | Phase 6 reports k=3 hierarchical/spectral; no DBSCAN result is produced by current Phase 6 code/results. `06_advanced_lab.md`. |
 | 5 | BL equilibrium from market-cap weights | FIXED | Phase 5 uses snapshot market-cap weights. `phase5_construction_metrics.json` `bl_compare`. |
 | 6 | Companion 05 backtest Sharpe strings | FIXED | Regenerated from JSON: 1.04 / 1.07 / 0.55 / 0.94 (matches notebook). `05_construction_lab.md`. |
 | 7 | Phase 5 "252-day trailing window" | FIXED | Text matches code; expanding documented as alternative. `config/research_config.yaml`. |

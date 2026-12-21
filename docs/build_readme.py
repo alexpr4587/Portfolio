@@ -16,24 +16,37 @@ RESULTS = ROOT / "research" / "results"
 
 def pct(value, digits=2):
     if value is None:
-        return "—"
+        return "n/a"
     return f"{value:.{digits}%}"
+
+
+def pct_points(value, digits=2):
+    if value is None:
+        return "n/a"
+    return f"{value:.{digits}f}%"
 
 
 def ratio(value, digits=2):
     if value is None:
-        return "—"
+        return "n/a"
     return f"{value:.{digits}f}"
 
 
 def number(value, digits=2):
     if value is None:
-        return "—"
+        return "n/a"
     return f"{value:,.{digits}f}"
 
 
 def load(name):
     return json.loads((RESULTS / name).read_text())
+
+
+def one_match(rows, key, value, label):
+    matches = [row for row in rows if row[key] == value]
+    if len(matches) != 1:
+        raise ValueError(f"expected one {label}, found {len(matches)}")
+    return matches[0]
 
 
 def main() -> int:
@@ -42,11 +55,14 @@ def main() -> int:
     p5 = load("phase5_construction_metrics.json")
     p6 = load("phase6_advanced_metrics.json")
 
-    main = p1.get("main", {})
-    summary = p3.get("summary", {})
-    vol = p3.get("vol_table", {})
-    dd = p3.get("drawdowns", {})
-    methods_99 = [r for r in p3.get("all_methods_1d", []) if r.get("Confidence") == 0.99]
+    main = p1["main"]
+    methods_99 = [r for r in p3["all_methods_1d"] if r["Confidence"] == 0.99]
+    latest_nvda_weight = one_match(p1["latest_allocation"], "ticker", "NVDA", "NVDA latest allocation")["weight"]
+    latest_rf = p1["risk_free"]["latest_annual_rate"]
+    hist_var_99 = one_match(methods_99, "Method", "Historical", "historical 99% VaR")["VaR"]
+    normal_var_99 = one_match(methods_99, "Method", "Parametric normal", "normal 99% VaR")["VaR"]
+    ewma_vol = one_match(p6["volatility"]["summary"], "model", "EWMA", "EWMA volatility summary")
+    max_sharpe = one_match(p5["expected_return_summary"], "assumption", "Sample mean", "sample-mean expected-return summary")["sharpe"]
 
     lines = [
         "# Portfolio OS",
@@ -107,15 +123,15 @@ def main() -> int:
         "",
         "| Number | Safe interpretation | Unsafe interpretation |",
         "|---|---|---|",
-        f"| Book annualised return {pct(main.get('annualised_return'))} (Phase 1, 2019+, flows) | Mechanics of TWR/XIRR and canonical-book accounting work; NVDA drift dominates the book | “My portfolio earns {pct(main.get('annualised_return'))}/yr” |",
-        f"| NVDA latest weight {pct(p1.get('inputs', {}).get('sample_weights', {}).get('NVDA', 0.5496))} | Drift tracking matters; the drifted canonical book is concentrated in NVDA | “NVDA should be {pct(p1.get('inputs', {}).get('sample_weights', {}).get('NVDA', 0.5496))} of every portfolio” |",
-        f"| SPY annualised return {pct(main.get('spy_annualised_return'))} / Sharpe {ratio(main.get('spy_sharpe'))} | Benchmark for the same 2019+ window | “The book beats SPY by a durable margin” |",
-        f"| Book Sharpe (dynamic rf) {ratio(main.get('sharpe'))} | Sharpe uses `^IRX` with `^TNX` fallback; latest rf {pct(0.0429, 3)} | “Sharpe uses a flat 2% risk-free rate” |",
-        f"| 99% 1-day VaR historical {pct(next((r.get('VaR') for r in methods_99 if r.get('Method') == 'Historical'), None))} | One method’s historical tail estimate for a constant-weight book over 2005-26 | “A forward-looking risk limit for today’s book” |",
-        f"| 99% 1-day VaR normal {pct(next((r.get('VaR') for r in methods_99 if r.get('Method') == 'Parametric normal'), None))} | Gaussian benchmark that under-states the tail | “The risk estimate” |",
-        f"| 99% 1-day VaR Cornish-Fisher | Rejected: |z_CF| > 4.0 with high excess kurtosis | “A valid 21-day or 1-day VaR number” |",
-        f"| EWMA volatility forecast {pct(p6.get('doc_claims', {}).get('ewma_forecast_vol_annualised'))} | Phase 6 documented EWMA forecast volatility under its assumptions | “Expected future volatility” |",
-        "| Max-Sharpe Sharpe ~1.17 (Phase 5) | In-sample optimized estimate driven by concentrated mean views | “Achievable out-of-sample Sharpe” |",
+        f"| Book annualised return {pct(main['annualised_return'])} (Phase 1, 2019+, flows) | Mechanics of TWR/XIRR and canonical-book accounting work; NVDA drift dominates the book | “My portfolio earns {pct(main['annualised_return'])}/yr” |",
+        f"| NVDA latest weight {pct(latest_nvda_weight)} | Drift tracking matters; the drifted canonical book is concentrated in NVDA | “NVDA should be {pct(latest_nvda_weight)} of every portfolio” |",
+        f"| SPY annualised return {pct(main['spy_annualised_return'])} / Sharpe {ratio(main['spy_sharpe'])} | Benchmark for the same 2019+ window | “The book beats SPY by a durable margin” |",
+        f"| Book Sharpe (dynamic rf) {ratio(main['sharpe'])} | Sharpe uses `^IRX` with `^TNX` fallback; latest rf {pct(latest_rf, 3)} | “Sharpe uses a flat 2% risk-free rate” |",
+        f"| 99% 1-day VaR historical {pct(hist_var_99)} | One method’s historical tail estimate for a constant-weight book over 2005-26 | “A forward-looking risk limit for today’s book” |",
+        f"| 99% 1-day VaR normal {pct(normal_var_99)} | Gaussian benchmark that under-states the tail | “The risk estimate” |",
+        "| 99% 1-day VaR Cornish-Fisher | Rejected: |z_CF| > 4.0 with high excess kurtosis | “A valid 21-day or 1-day VaR number” |",
+        f"| EWMA volatility forecast {pct_points(ewma_vol['avg_ann_forecast_vol'])} | Phase 6 documented EWMA forecast volatility under its assumptions | “Expected future volatility” |",
+        f"| Max-Sharpe Sharpe ~{ratio(max_sharpe)} (Phase 5) | In-sample optimized estimate driven by concentrated mean views | “Achievable out-of-sample Sharpe” |",
         "| EW 5pp band vs monthly (Phase 5) | Fewer trades helped net of costs in this sample | “Bands are optimal” |",
         "",
         "## Project map",
@@ -129,7 +145,7 @@ def main() -> int:
         "├── scripts/            dev / sync / helper scripts",
         "├── config/             central research_config.yaml",
         "├── docs/               generated methods, assumptions, limitations, glossary, changelog",
-        "└── tests/              23 unit tests",
+        "└── tests/              unit tests",
         "```",
         "",
         "## Docker mode (robust to gateway IP changes)",

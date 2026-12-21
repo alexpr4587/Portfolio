@@ -82,7 +82,7 @@ Full formulas and locations are in `docs/METHODS.md`. Key implemented ideas:
 | Master notebook executed end-to-end | Passed, zero error outputs |
 | `scripts/run_all.py` manifest created | `research/results/run_manifest.json` |
 | `scripts/check_consistency.py` | Passed |
-| Unit tests | 23 passed |
+| Unit tests | 30 passed |
 | Companion docs regenerated from JSON | `docs/build_docs.py --check` clean |
 
 See `research/results/run_manifest.json` for per-notebook runtime/status and `research/results/consistency_report.json` for consistency results.
@@ -107,7 +107,7 @@ See `research/results/run_manifest.json` for per-notebook runtime/status and `re
 | 1 Flat 2% rf in markdown | Removed; no flat 2% rf in phase notebook code or markdown. |
 | 2 Dynamic rf in Phases 4–6 | Documented per-phase usage above; Phase 5 and 6 use dynamic rf where rf enters Sharpe/factor math. |
 | 3 Arithmetic contributions sum to cumulative return | Fixed: arithmetic daily sums are labeled “sum of daily returns, does NOT equal cumulative return”; Carino contributions compound to TWR. |
-| 4 Clustering description | Phase 6 hierarchical/spectral selection chooses k=3 on the eight-name sample; DBSCAN results are reported separately rather than as a single cluster. |
+| 4 Clustering description | Phase 6 hierarchical/spectral selection chooses k=3 on the eight-name sample; the current Phase 6 code/results do not produce DBSCAN results. |
 | 5 BL equilibrium prior | Phase 5 now uses snapshot market-cap weights `w_mkt` for `π = δΣw_mkt`; equal-weight illustration removed. |
 | 6 Scorecard Sharpe strings | Companion 05 and SUMMARY now reference computed `research/results/phase5_construction_metrics.json` values instead of hard-coded strings. |
 | 7 Phase 5 window text | Text now matches code: backtest starts 2019-01-01 with trailing 252d primary lookback and monthly mode; expanding lookback is an alternative. |
