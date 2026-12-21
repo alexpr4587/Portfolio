@@ -559,10 +559,13 @@ class TorchForecaster:
         self.torch = torch
         self.nn = nn
         self.scaler_: StandardScaler | None = None
+        self.target_scaler_: StandardScaler | None = None
         self.seq_cols_: list[str] = []
         self.model_ = None
         self.history_: list[dict[str, float]] = []
         self.best_epoch_: int | None = None
+        self.training_mse_: float | None = None
+        self.zero_mse_: float | None = None
         self.torch.manual_seed(int(config.seed))
         np.random.seed(int(config.seed))
 
@@ -570,13 +573,16 @@ class TorchForecaster:
         nn = self.nn
         cfg = self.config
         if cfg.kind == "MLP":
-            return nn.Sequential(
+            net = nn.Sequential(
                 nn.Linear(n_features, max(cfg.hidden * 2, 8)),
                 nn.ReLU(),
                 nn.Linear(max(cfg.hidden * 2, 8), cfg.hidden),
                 nn.ReLU(),
                 nn.Linear(cfg.hidden, 1),
             )
+            nn.init.zeros_(net[-1].weight)
+            nn.init.zeros_(net[-1].bias)
+            return net
         if cfg.kind in {"GRU", "LSTM"}:
             rnn = nn.GRU if cfg.kind == "GRU" else nn.LSTM
             class SeqNet(nn.Module):
@@ -589,7 +595,10 @@ class TorchForecaster:
                     out, _ = self.rnn(x)
                     return self.head(out[:, -1, :])
 
-            return SeqNet(cfg.hidden)
+            net = SeqNet(cfg.hidden)
+            nn.init.zeros_(net.head.weight)
+            nn.init.zeros_(net.head.bias)
+            return net
         raise ValueError(f"Unknown torch model kind: {cfg.kind}")
 
     def _scale_array(self, X: pd.DataFrame, fit: bool = False) -> np.ndarray:
@@ -599,6 +608,12 @@ class TorchForecaster:
         if self.scaler_ is not None:
             arr = self.scaler_.transform(arr)
         return arr
+
+    def _inverse_target(self, pred: np.ndarray) -> np.ndarray:
+        arr = np.asarray(pred, dtype=float).reshape(-1, 1)
+        if self.target_scaler_ is not None:
+            arr = self.target_scaler_.inverse_transform(arr)
+        return arr.ravel()
 
     def _to_input(self, arr: np.ndarray):
         torch = self.torch
@@ -625,6 +640,9 @@ class TorchForecaster:
         arr = self._scale_array(X, fit=True)
         self.scaler_cols_ = list(X.columns)
         y_arr = np.asarray(y, dtype=float).reshape(-1, 1)
+        self.target_scaler_ = StandardScaler().fit(y_arr)
+        y_scaled = self.target_scaler_.transform(y_arr)
+        target_var = float(self.target_scaler_.scale_[0] ** 2)
         if cfg.kind == "MLP":
             x_t = torch.tensor(arr, dtype=torch.float32)
             n_in = arr.shape[1]
@@ -632,7 +650,7 @@ class TorchForecaster:
             seq = self._sequence_tensor(arr)
             x_t = torch.tensor(seq, dtype=torch.float32)
             n_in = 1
-        y_t = torch.tensor(y_arr, dtype=torch.float32)
+        y_t = torch.tensor(y_scaled, dtype=torch.float32)
         n = len(x_t)
         n_val = max(10, int(round(n * cfg.validation_fraction)))
         n_fit = max(10, n - n_val)
@@ -668,7 +686,11 @@ class TorchForecaster:
                 val_loss = float(loss_fn(val_pred, y_val).detach())
                 train_loss = float(loss_fn(model(x_fit), y_fit).detach()) if n_fit <= 2000 else float(np.mean(train_losses))
             history.append(
-                {"epoch": epoch, "train_loss": train_loss, "val_loss": val_loss}
+                {
+                    "epoch": epoch,
+                    "train_loss": train_loss * target_var,
+                    "val_loss": val_loss * target_var,
+                }
             )
             if val_loss < best_val - 1e-12:
                 best_val = val_loss
@@ -682,6 +704,17 @@ class TorchForecaster:
         if best_state is not None:
             model.load_state_dict(best_state)
         model.eval()
+        with torch.no_grad():
+            train_pred_std = model(x_t).cpu().numpy().ravel()
+        train_pred = self._inverse_target(train_pred_std)
+        train_mse = float(np.mean((train_pred - y_arr.ravel()) ** 2))
+        zero_mse = float(np.mean(y_arr.ravel() ** 2))
+        assert train_mse <= 1.05 * zero_mse, (
+            f"{cfg.kind} training MSE {train_mse:.6g} exceeds 1.05x "
+            f"zero-prediction MSE {zero_mse:.6g}"
+        )
+        self.training_mse_ = train_mse
+        self.zero_mse_ = zero_mse
         self.model_ = model
         self.history_ = history
         self.best_epoch_ = int(best_epoch)
@@ -699,7 +732,7 @@ class TorchForecaster:
         self.model_.eval()
         with torch.no_grad():
             pred = self.model_(x_t).cpu().numpy().ravel()
-        return pred
+        return self._inverse_target(pred)
 
     def training_history(self) -> pd.DataFrame:
         return pd.DataFrame(self.history_)

@@ -307,6 +307,9 @@ def test_torch_mlp_and_seed_average_fit_with_epoch_curves():
     model.fit(X, y)
     assert len(model.training_history()) == 50
     assert np.isfinite(model.predict(X.tail(2))).all()
+    assert model.training_mse_ <= 1.05 * model.zero_mse_
+    assert model.target_scaler_.mean_[0] == pytest.approx(float(y.mean()))
+    assert model.target_scaler_.scale_[0] == pytest.approx(float(y.std(ddof=0)))
 
     avg = build_seed_averaged_model(
         "MLP",
@@ -316,12 +319,29 @@ def test_torch_mlp_and_seed_average_fit_with_epoch_curves():
     assert len(avg.models_) == 2
     assert len(avg.histories()) == 2
     assert avg.predict(X.tail(2)).shape == (2,)
+    assert all(m.training_mse_ <= 1.05 * m.zero_mse_ for m in avg.models_)
 
     seq_model = build_model(
         "GRU",
         {"epochs": 5, "hidden": 4, "batch_size": 32, "seq_len": 3, "patience": 50},
     ).fit(X, y)
     assert np.isfinite(seq_model.predict(X.tail(2))).all()
+    assert seq_model.training_mse_ <= 1.05 * seq_model.zero_mse_
+
+    lstm_model = build_model(
+        "LSTM",
+        {"epochs": 5, "hidden": 4, "batch_size": 32, "seq_len": 3, "patience": 50},
+    ).fit(X, y)
+    assert np.isfinite(lstm_model.predict(X.tail(2))).all()
+    assert lstm_model.training_mse_ <= 1.05 * lstm_model.zero_mse_
+
+    constant = pd.Series(0.02, index=y.index)
+    constant_model = build_model(
+        "MLP",
+        {"epochs": 3, "hidden": 4, "batch_size": 32, "patience": 50, "seed": 7},
+    ).fit(X, constant)
+    assert constant_model.target_scaler_.mean_[0] == pytest.approx(0.02)
+    assert np.allclose(constant_model.predict(X.tail(3)), 0.02, atol=1e-10)
 
 
 # ---------------------------------------------------------------------------
