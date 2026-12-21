@@ -660,196 +660,132 @@
       "index": 31
     },
     {
-      "CAGR": 0.3621699691,
-      "Excess vs EW": 0.1040507072,
-      "Excess vs SPY": 0.1791591134,
-      "IR vs EW": 0.8445676592,
-      "IR vs SPY": 1.2966148358,
+      "CAGR": 0.1987911653,
+      "Excess vs EW": -0.0405610511,
+      "Excess vs SPY": 0.0345473551,
+      "IR vs EW": -0.3711310045,
+      "IR vs SPY": 0.2520629054,
       "Lookback": "252d",
-      "Max drawdown": -0.3449137492,
+      "Max drawdown": -0.2716641643,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1623791325,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.273057187,
-      "Volatility": 0.2752783267,
+      "Sharpe": 0.8531091614,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 18.7386231148,
+      "Volatility": 0.2055680862,
       "index": 32
     },
     {
-      "CAGR": 0.3672140148,
-      "Excess vs EW": 0.1080009024,
-      "Excess vs SPY": 0.1831093086,
-      "IR vs EW": 0.8692874699,
-      "IR vs SPY": 1.312206951,
+      "CAGR": 0.2008267193,
+      "Excess vs EW": -0.0388344346,
+      "Excess vs SPY": 0.0362739715,
+      "IR vs EW": -0.3554326888,
+      "IR vs SPY": 0.2650444237,
       "Lookback": "252d",
-      "Max drawdown": -0.3421450059,
+      "Max drawdown": -0.2716641643,
       "Mode": "band",
-      "Rebalances": 15,
-      "Sharpe": 1.1730285998,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0923877624,
-      "Volatility": 0.2761468048,
+      "Rebalances": 66,
+      "Sharpe": 0.860923202,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 17.7974962387,
+      "Volatility": 0.2057083411,
       "index": 33
     },
     {
-      "CAGR": 0.3625020493,
-      "Excess vs EW": 0.10438646,
-      "Excess vs SPY": 0.1794948661,
-      "IR vs EW": 0.8428862518,
-      "IR vs SPY": 1.2906418721,
+      "CAGR": 0.2975363892,
+      "Excess vs EW": 0.0516503888,
+      "Excess vs SPY": 0.1267587949,
+      "IR vs EW": 0.409262329,
+      "IR vs SPY": 0.8888709228,
       "Lookback": "expanding",
-      "Max drawdown": -0.3481830673,
+      "Max drawdown": -0.3767173209,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1621754153,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.1396464348,
-      "Volatility": 0.275615685,
+      "Sharpe": 1.023711673,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 7.8139229684,
+      "Volatility": 0.2613974392,
       "index": 34
     },
     {
-      "CAGR": 0.3698920019,
-      "Excess vs EW": 0.1100397969,
-      "Excess vs SPY": 0.185148203,
-      "IR vs EW": 0.8815615379,
-      "IR vs SPY": 1.317148665,
+      "CAGR": 0.2978039635,
+      "Excess vs EW": 0.0518764514,
+      "Excess vs SPY": 0.1269848575,
+      "IR vs EW": 0.4112981532,
+      "IR vs SPY": 0.8914376352,
       "Lookback": "expanding",
-      "Max drawdown": -0.3454433861,
+      "Max drawdown": -0.3757797095,
       "Mode": "band",
-      "Rebalances": 16,
-      "Sharpe": 1.1792217811,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0687206403,
-      "Volatility": 0.2764252051,
+      "Rebalances": 47,
+      "Sharpe": 1.0243995146,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 6.1544480016,
+      "Volatility": 0.261441879,
       "index": 35
     },
     {
-      "CAGR": 0.2122071226,
-      "Excess vs EW": -0.028277795,
-      "Excess vs SPY": 0.0468306112,
-      "IR vs EW": -0.2538286249,
-      "IR vs SPY": 0.3366904401,
+      "CAGR": 0.1388387967,
+      "Excess vs EW": -0.0922625899,
+      "Excess vs SPY": -0.0171541838,
+      "IR vs EW": -0.6789860168,
+      "IR vs SPY": -0.1127442795,
       "Lookback": "252d",
-      "Max drawdown": -0.2708238152,
+      "Max drawdown": -0.2928577812,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.8887257025,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.9285497461,
-      "Volatility": 0.2111405436,
+      "Sharpe": 0.6077333375,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 24.2250569333,
+      "Volatility": 0.2035103642,
       "index": 36
     },
     {
-      "CAGR": 0.2151104888,
-      "Excess vs EW": -0.0259875971,
-      "Excess vs SPY": 0.049120809,
-      "IR vs EW": -0.2347669889,
-      "IR vs SPY": 0.3551270375,
+      "CAGR": 0.1430071723,
+      "Excess vs EW": -0.0885804178,
+      "Excess vs SPY": -0.0134720116,
+      "IR vs EW": -0.6531450828,
+      "IR vs SPY": -0.0887346922,
       "Lookback": "252d",
-      "Max drawdown": -0.2708238152,
+      "Max drawdown": -0.2928577812,
       "Mode": "band",
-      "Rebalances": 68,
-      "Sharpe": 0.9016432611,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.1532057172,
-      "Volatility": 0.2106558535,
+      "Rebalances": 71,
+      "Sharpe": 0.6254319452,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 23.5919887699,
+      "Volatility": 0.2036396717,
       "index": 37
     },
     {
-      "CAGR": 0.3094028133,
-      "Excess vs EW": 0.0655368102,
-      "Excess vs SPY": 0.1406452164,
-      "IR vs EW": 0.4679439578,
-      "IR vs SPY": 0.8987702454,
+      "CAGR": 0.3202434738,
+      "Excess vs EW": 0.0774219006,
+      "Excess vs SPY": 0.1525303067,
+      "IR vs EW": 0.510286682,
+      "IR vs SPY": 0.9147523666,
       "Lookback": "expanding",
-      "Max drawdown": -0.4254302898,
+      "Max drawdown": -0.4401824111,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.0096261496,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 8.247591579,
-      "Volatility": 0.2787908756,
+      "Sharpe": 1.0064736913,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 7.9678738535,
+      "Volatility": 0.2914689467,
       "index": 38
     },
     {
-      "CAGR": 0.3143831429,
-      "Excess vs EW": 0.0693019898,
-      "Excess vs SPY": 0.1444103959,
-      "IR vs EW": 0.4957656217,
-      "IR vs SPY": 0.9241066236,
+      "CAGR": 0.3244442328,
+      "Excess vs EW": 0.0810977774,
+      "Excess vs SPY": 0.1562061835,
+      "IR vs EW": 0.5280496409,
+      "IR vs SPY": 0.9284381262,
       "Lookback": "expanding",
-      "Max drawdown": -0.4217366122,
+      "Max drawdown": -0.4412989637,
       "Mode": "band",
-      "Rebalances": 52,
-      "Sharpe": 1.0236641733,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 6.4862880374,
-      "Volatility": 0.2786449022,
+      "Rebalances": 51,
+      "Sharpe": 1.0131258096,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 6.2868587499,
+      "Volatility": 0.2931824565,
       "index": 39
-    },
-    {
-      "CAGR": 0.1331815574,
-      "Excess vs EW": -0.0976767185,
-      "Excess vs SPY": -0.0225683124,
-      "IR vs EW": -0.710425896,
-      "IR vs SPY": -0.1473992619,
-      "Lookback": "252d",
-      "Max drawdown": -0.292857781,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.587235594,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 24.5182259027,
-      "Volatility": 0.2013964914,
-      "index": 40
-    },
-    {
-      "CAGR": 0.1361301255,
-      "Excess vs EW": -0.095049804,
-      "Excess vs SPY": -0.0199413978,
-      "IR vs EW": -0.6918544259,
-      "IR vs SPY": -0.1304127664,
-      "Lookback": "252d",
-      "Max drawdown": -0.292857781,
-      "Mode": "band",
-      "Rebalances": 71,
-      "Sharpe": 0.5998888502,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 23.9497759898,
-      "Volatility": 0.2015284068,
-      "index": 41
-    },
-    {
-      "CAGR": 0.3136949026,
-      "Excess vs EW": 0.0720132228,
-      "Excess vs SPY": 0.1471216289,
-      "IR vs EW": 0.4767485825,
-      "IR vs SPY": 0.8862705264,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4399587392,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9930375424,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 8.1910942097,
-      "Volatility": 0.2899679093,
-      "index": 42
-    },
-    {
-      "CAGR": 0.3143301414,
-      "Excess vs EW": 0.073005603,
-      "Excess vs SPY": 0.1481140092,
-      "IR vs EW": 0.4758638756,
-      "IR vs SPY": 0.8817200944,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4391368339,
-      "Mode": "band",
-      "Rebalances": 53,
-      "Sharpe": 0.9905003797,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 6.5906438902,
-      "Volatility": 0.2917112185,
-      "index": 43
     },
     {
       "CAGR": 0.1974037745,
@@ -865,7 +801,7 @@
       "Strategy": "Fractional Kelly (50%)",
       "Total one-way turnover": 11.6001777991,
       "Volatility": 0.1635647616,
-      "index": 44
+      "index": 40
     },
     {
       "CAGR": 0.1972668621,
@@ -881,7 +817,7 @@
       "Strategy": "Fractional Kelly (50%)",
       "Total one-way turnover": 10.4924164589,
       "Volatility": 0.1651208399,
-      "index": 45
+      "index": 41
     },
     {
       "CAGR": 0.2445640001,
@@ -897,7 +833,7 @@
       "Strategy": "Fractional Kelly (50%)",
       "Total one-way turnover": 3.4324471395,
       "Volatility": 0.1951296192,
-      "index": 46
+      "index": 42
     },
     {
       "CAGR": 0.2555736694,
@@ -913,7 +849,7 @@
       "Strategy": "Fractional Kelly (50%)",
       "Total one-way turnover": 2.1722781082,
       "Volatility": 0.1979002458,
-      "index": 47
+      "index": 43
     },
     {
       "CAGR": 0.1236507538,
@@ -929,7 +865,7 @@
       "Strategy": "CVaR 99%",
       "Total one-way turnover": 13.224521161,
       "Volatility": 0.171666586,
-      "index": 48
+      "index": 44
     },
     {
       "CAGR": 0.1274243651,
@@ -945,7 +881,7 @@
       "Strategy": "CVaR 99%",
       "Total one-way turnover": 12.3197191522,
       "Volatility": 0.1716216074,
-      "index": 49
+      "index": 45
     },
     {
       "CAGR": 0.1392820993,
@@ -961,7 +897,7 @@
       "Strategy": "CVaR 99%",
       "Total one-way turnover": 3.2244485963,
       "Volatility": 0.1713345818,
-      "index": 50
+      "index": 46
     },
     {
       "CAGR": 0.1362708863,
@@ -977,7 +913,7 @@
       "Strategy": "CVaR 99%",
       "Total one-way turnover": 2.0891374471,
       "Volatility": 0.1716607051,
-      "index": 51
+      "index": 47
     },
     {
       "CAGR": 0.1107062982,
@@ -993,7 +929,7 @@
       "Strategy": "CVaR 95%",
       "Total one-way turnover": 10.2727357329,
       "Volatility": 0.1624764862,
-      "index": 52
+      "index": 48
     },
     {
       "CAGR": 0.1107435127,
@@ -1009,7 +945,7 @@
       "Strategy": "CVaR 95%",
       "Total one-way turnover": 9.4284164663,
       "Volatility": 0.162570747,
-      "index": 53
+      "index": 49
     },
     {
       "CAGR": 0.1267832377,
@@ -1025,7 +961,7 @@
       "Strategy": "CVaR 95%",
       "Total one-way turnover": 2.9115308859,
       "Volatility": 0.163134257,
-      "index": 54
+      "index": 50
     },
     {
       "CAGR": 0.1284278151,
@@ -1041,7 +977,7 @@
       "Strategy": "CVaR 95%",
       "Total one-way turnover": 1.6072226058,
       "Volatility": 0.1631635548,
-      "index": 55
+      "index": 51
     },
     {
       "CAGR": 0.1533229224,
@@ -1057,7 +993,7 @@
       "Strategy": "CVaR 99% regularized",
       "Total one-way turnover": 9.3545934871,
       "Volatility": 0.1764618705,
-      "index": 56
+      "index": 52
     },
     {
       "CAGR": 0.154673547,
@@ -1073,7 +1009,7 @@
       "Strategy": "CVaR 99% regularized",
       "Total one-way turnover": 8.2144219809,
       "Volatility": 0.1768390197,
-      "index": 57
+      "index": 53
     },
     {
       "CAGR": 0.1710504701,
@@ -1089,7 +1025,7 @@
       "Strategy": "CVaR 99% regularized",
       "Total one-way turnover": 3.7765677313,
       "Volatility": 0.1717442595,
-      "index": 58
+      "index": 54
     },
     {
       "CAGR": 0.1695276323,
@@ -1105,7 +1041,7 @@
       "Strategy": "CVaR 99% regularized",
       "Total one-way turnover": 2.3708742832,
       "Volatility": 0.1716058572,
-      "index": 59
+      "index": 55
     },
     {
       "CAGR": 0.1804522133,
@@ -1121,7 +1057,7 @@
       "Strategy": "Sector-neutral risk parity",
       "Total one-way turnover": 4.457117514,
       "Volatility": 0.1718882658,
-      "index": 60
+      "index": 56
     },
     {
       "CAGR": 0.1861943671,
@@ -1137,7 +1073,7 @@
       "Strategy": "Sector-neutral risk parity",
       "Total one-way turnover": 2.9694746316,
       "Volatility": 0.1719981433,
-      "index": 61
+      "index": 57
     },
     {
       "CAGR": 0.1756240147,
@@ -1153,7 +1089,7 @@
       "Strategy": "Sector-neutral risk parity",
       "Total one-way turnover": 3.124752737,
       "Volatility": 0.1711180424,
-      "index": 62
+      "index": 58
     },
     {
       "CAGR": 0.1832167137,
@@ -1169,71 +1105,71 @@
       "Strategy": "Sector-neutral risk parity",
       "Total one-way turnover": 1.738186309,
       "Volatility": 0.170921517,
+      "index": 59
+    },
+    {
+      "CAGR": 0.2214105593,
+      "Excess vs EW": -0.0241843749,
+      "Excess vs SPY": 0.0509240312,
+      "IR vs EW": -0.3072132021,
+      "IR vs SPY": 0.459652479,
+      "Lookback": "252d",
+      "Max drawdown": -0.2884837548,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 0.9888461929,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.8984982675,
+      "Volatility": 0.193907601,
+      "index": 60
+    },
+    {
+      "CAGR": 0.2221622941,
+      "Excess vs EW": -0.0235821539,
+      "Excess vs SPY": 0.0515262522,
+      "IR vs EW": -0.2995131287,
+      "IR vs SPY": 0.4648801062,
+      "Lookback": "252d",
+      "Max drawdown": -0.2884837548,
+      "Mode": "band",
+      "Rebalances": 92,
+      "Sharpe": 0.9923069634,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.6574415255,
+      "Volatility": 0.1938384552,
+      "index": 61
+    },
+    {
+      "CAGR": 0.296746669,
+      "Excess vs EW": 0.0435397787,
+      "Excess vs SPY": 0.1186481849,
+      "IR vs EW": 0.4954607815,
+      "IR vs SPY": 1.0787525949,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2952731954,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 1.124192693,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 14.5777871291,
+      "Volatility": 0.2308066009,
+      "index": 62
+    },
+    {
+      "CAGR": 0.2986513093,
+      "Excess vs EW": 0.0450278418,
+      "Excess vs SPY": 0.1201362479,
+      "IR vs EW": 0.5104717504,
+      "IR vs SPY": 1.0905191576,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2952731954,
+      "Mode": "band",
+      "Rebalances": 86,
+      "Sharpe": 1.1301956643,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 13.9898458355,
+      "Volatility": 0.2308973219,
       "index": 63
-    },
-    {
-      "CAGR": 0.2268239461,
-      "Excess vs EW": -0.0191714119,
-      "Excess vs SPY": 0.0559369942,
-      "IR vs EW": -0.2440058283,
-      "IR vs SPY": 0.5041821537,
-      "Lookback": "252d",
-      "Max drawdown": -0.2893896476,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9993052365,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.3157270286,
-      "Volatility": 0.1968922909,
-      "index": 64
-    },
-    {
-      "CAGR": 0.2277690592,
-      "Excess vs EW": -0.0184072054,
-      "Excess vs SPY": 0.0567012007,
-      "IR vs EW": -0.234041356,
-      "IR vs SPY": 0.5106482386,
-      "Lookback": "252d",
-      "Max drawdown": -0.2893896476,
-      "Mode": "band",
-      "Rebalances": 93,
-      "Sharpe": 1.0033551918,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.1747587484,
-      "Volatility": 0.1968597095,
-      "index": 65
-    },
-    {
-      "CAGR": 0.3015309338,
-      "Excess vs EW": 0.0487643651,
-      "Excess vs SPY": 0.1238727712,
-      "IR vs EW": 0.5282430038,
-      "IR vs SPY": 1.0843365811,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3129903788,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 1.1153442367,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.6533715399,
-      "Volatility": 0.2373182057,
-      "index": 66
-    },
-    {
-      "CAGR": 0.3038417113,
-      "Excess vs EW": 0.050468453,
-      "Excess vs SPY": 0.1255768592,
-      "IR vs EW": 0.5472210152,
-      "IR vs SPY": 1.0999453261,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3129903788,
-      "Mode": "band",
-      "Rebalances": 88,
-      "Sharpe": 1.1239414398,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.1915397426,
-      "Volatility": 0.2370191502,
-      "index": 67
     },
     {
       "CAGR": 0.1608401639,
@@ -1249,7 +1185,7 @@
       "Strategy": "SPY",
       "Total one-way turnover": 0.0,
       "Volatility": 0.1935797281,
-      "index": 68
+      "index": 64
     }
   ],
   "bl_compare": [
@@ -1546,6 +1482,10 @@
       "view_excess_Q": 0.0767497302
     }
   ],
+  "black_litterman": {
+    "backtested": false,
+    "note": "static as-of-snapshot-date allocation; current-vintage market caps and Phase 4 scores are not backtested"
+  },
   "cardinality": {
     "enumeration_subset": [
       "MSFT",
@@ -1576,7 +1516,12 @@
     }
   },
   "chosen_model": {
+    "equal_weight_sharpe": 1.0931853063,
+    "equal_weight_volatility": 0.1975204849,
     "name": "HRP (Ledoit-Wolf covariance, single-linkage tree recursive bisection)",
+    "primary_sharpe": 0.8482619459,
+    "primary_volatility": 0.161598254,
+    "selection_rationale": "lower volatility than equal weight, not higher Sharpe",
     "strategy_key": "HRP",
     "weights": {
       "AAPL": 0.0365011716,
@@ -3425,628 +3370,420 @@
       "index": 127
     },
     {
-      "CAGR": 0.3619802023,
+      "CAGR": 0.1992616383,
       "Lookback": "252d",
-      "Max drawdown": -0.344957369,
+      "Max drawdown": -0.2716672076,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1618814614,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.273057187,
-      "Volatility": 0.2752754964,
+      "Sharpe": 0.8550951594,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 18.7386231148,
+      "Volatility": 0.2055440028,
       "all_in_cost_bps": 10.0,
       "index": 128
     },
     {
-      "CAGR": 0.361138711,
+      "CAGR": 0.1950247752,
       "Lookback": "252d",
-      "Max drawdown": -0.3452131944,
+      "Max drawdown": -0.2719904667,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1596495791,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.273057187,
-      "Volatility": 0.275270616,
+      "Sharpe": 0.8379791618,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 18.7386231148,
+      "Volatility": 0.2055077317,
       "all_in_cost_bps": 25.0,
       "index": 129
     },
     {
-      "CAGR": 0.3597364612,
+      "CAGR": 0.1879901001,
       "Lookback": "252d",
-      "Max drawdown": -0.3456393738,
+      "Max drawdown": -0.2725292319,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1559192887,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.273057187,
-      "Volatility": 0.2752649375,
+      "Sharpe": 0.8093358309,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 18.7386231148,
+      "Volatility": 0.2054734992,
       "all_in_cost_bps": 50.0,
       "index": 130
     },
     {
-      "CAGR": 0.3569328342,
+      "CAGR": 0.1740206445,
       "Lookback": "252d",
-      "Max drawdown": -0.3464909968,
+      "Max drawdown": -0.2736067623,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1484198291,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.273057187,
-      "Volatility": 0.2752627885,
+      "Sharpe": 0.7516607698,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 18.7386231148,
+      "Volatility": 0.2055033957,
       "all_in_cost_bps": 100.0,
       "index": 131
     },
     {
-      "CAGR": 0.3670798361,
+      "CAGR": 0.2011645588,
       "Lookback": "252d",
-      "Max drawdown": -0.3421420066,
+      "Max drawdown": -0.2716672076,
       "Mode": "band",
-      "Rebalances": 15,
-      "Sharpe": 1.1726770859,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0923877624,
-      "Volatility": 0.27614545,
+      "Rebalances": 66,
+      "Sharpe": 0.8623598854,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 17.7974962387,
+      "Volatility": 0.2056869039,
       "all_in_cost_bps": 10.0,
       "index": 132
     },
     {
-      "CAGR": 0.3665396335,
+      "CAGR": 0.1971335764,
       "Lookback": "252d",
-      "Max drawdown": -0.3422308116,
+      "Max drawdown": -0.2719904667,
       "Mode": "band",
-      "Rebalances": 15,
-      "Sharpe": 1.1712386056,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0923877624,
-      "Volatility": 0.2761471846,
+      "Rebalances": 66,
+      "Sharpe": 0.8461302093,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 17.7974962387,
+      "Volatility": 0.2056477129,
       "all_in_cost_bps": 25.0,
       "index": 133
     },
     {
-      "CAGR": 0.3656388306,
+      "CAGR": 0.190438831,
       "Lookback": "252d",
-      "Max drawdown": -0.3423788199,
+      "Max drawdown": -0.2725292319,
       "Mode": "band",
-      "Rebalances": 15,
-      "Sharpe": 1.1688306174,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0923877624,
-      "Volatility": 0.2761525709,
+      "Rebalances": 66,
+      "Sharpe": 0.8189625635,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 17.7974962387,
+      "Volatility": 0.2056086224,
       "all_in_cost_bps": 50.0,
       "index": 134
     },
     {
-      "CAGR": 0.3638354679,
+      "CAGR": 0.1771373157,
       "Lookback": "252d",
-      "Max drawdown": -0.3426748364,
+      "Max drawdown": -0.2736067623,
       "Mode": "band",
-      "Rebalances": 15,
-      "Sharpe": 1.1639754877,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0923877624,
-      "Volatility": 0.2761727003,
+      "Rebalances": 66,
+      "Sharpe": 0.7642305556,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 17.7974962387,
+      "Volatility": 0.2056288434,
       "all_in_cost_bps": 100.0,
       "index": 135
     },
     {
-      "CAGR": 0.3622834917,
+      "CAGR": 0.2981587307,
       "Lookback": "expanding",
-      "Max drawdown": -0.3482331897,
+      "Max drawdown": -0.3763676161,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1616012044,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.1396464348,
-      "Volatility": 0.2756130228,
+      "Sharpe": 1.0256076246,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 7.8139229684,
+      "Volatility": 0.2613766372,
       "all_in_cost_bps": 10.0,
       "index": 136
     },
     {
-      "CAGR": 0.3614760937,
+      "CAGR": 0.2962451566,
       "Lookback": "expanding",
-      "Max drawdown": -0.3484779386,
+      "Max drawdown": -0.3770780674,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1594645512,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.1396464348,
-      "Volatility": 0.275607788,
+      "Sharpe": 1.0199521329,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 7.8139229684,
+      "Volatility": 0.2613789619,
       "all_in_cost_bps": 25.0,
       "index": 137
     },
     {
-      "CAGR": 0.3601305808,
+      "CAGR": 0.2930608092,
       "Lookback": "expanding",
-      "Max drawdown": -0.3488856737,
+      "Max drawdown": -0.3782605325,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1558930691,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.1396464348,
-      "Volatility": 0.2756014984,
+      "Sharpe": 1.0105116668,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 7.8139229684,
+      "Volatility": 0.2613866815,
       "all_in_cost_bps": 50.0,
       "index": 138
     },
     {
-      "CAGR": 0.3574401066,
+      "CAGR": 0.2867106051,
       "Lookback": "expanding",
-      "Max drawdown": -0.3497004695,
+      "Max drawdown": -0.3806193967,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.1487115508,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 3.1396464348,
-      "Volatility": 0.2755980519,
+      "Sharpe": 0.9915776998,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 7.8139229684,
+      "Volatility": 0.2614165373,
       "all_in_cost_bps": 100.0,
       "index": 139
     },
     {
-      "CAGR": 0.3697266262,
+      "CAGR": 0.2982889982,
       "Lookback": "expanding",
-      "Max drawdown": -0.3454678017,
+      "Max drawdown": -0.3755368334,
       "Mode": "band",
-      "Rebalances": 16,
-      "Sharpe": 1.1787892532,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0687206403,
-      "Volatility": 0.2764237282,
+      "Rebalances": 47,
+      "Sharpe": 1.0258896222,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 6.1544480016,
+      "Volatility": 0.2614211712,
       "all_in_cost_bps": 10.0,
       "index": 140
     },
     {
-      "CAGR": 0.3691914973,
+      "CAGR": 0.2967812735,
       "Lookback": "expanding",
-      "Max drawdown": -0.3455752633,
+      "Max drawdown": -0.3759355623,
       "Mode": "band",
-      "Rebalances": 16,
-      "Sharpe": 1.1773754593,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0687206403,
-      "Volatility": 0.2764232636,
+      "Rebalances": 47,
+      "Sharpe": 1.0214211318,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 6.1544480016,
+      "Volatility": 0.2614279918,
       "all_in_cost_bps": 25.0,
       "index": 141
     },
     {
-      "CAGR": 0.3682991476,
+      "CAGR": 0.2942709465,
       "Lookback": "expanding",
-      "Max drawdown": -0.3457543464,
+      "Max drawdown": -0.3765996915,
       "Mode": "band",
-      "Rebalances": 16,
-      "Sharpe": 1.1750086199,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0687206403,
-      "Volatility": 0.2764249607,
+      "Rebalances": 47,
+      "Sharpe": 1.013958965,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 6.1544480016,
+      "Volatility": 0.261443278,
       "all_in_cost_bps": 50.0,
       "index": 142
     },
     {
-      "CAGR": 0.3665126787,
+      "CAGR": 0.2892598275,
       "Lookback": "expanding",
-      "Max drawdown": -0.3461124392,
+      "Max drawdown": -0.3779263801,
       "Mode": "band",
-      "Rebalances": 16,
-      "Sharpe": 1.1702357944,
-      "Strategy": "Black-Litterman",
-      "Total one-way turnover": 2.0687206403,
-      "Volatility": 0.2764376231,
+      "Rebalances": 47,
+      "Sharpe": 0.9989811084,
+      "Strategy": "Max Sharpe (JS)",
+      "Total one-way turnover": 6.1544480016,
+      "Volatility": 0.261488541,
       "all_in_cost_bps": 100.0,
       "index": 143
     },
     {
-      "CAGR": 0.2126585404,
+      "CAGR": 0.1390760621,
       "Lookback": "252d",
-      "Max drawdown": -0.270883594,
+      "Max drawdown": -0.2929267087,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.8905642772,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.9285497461,
-      "Volatility": 0.2111175578,
+      "Sharpe": 0.6087674115,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 24.2250569333,
+      "Volatility": 0.203505593,
       "all_in_cost_bps": 10.0,
       "index": 144
     },
     {
-      "CAGR": 0.2078741737,
+      "CAGR": 0.1338761669,
       "Lookback": "252d",
-      "Max drawdown": -0.2712233671,
+      "Max drawdown": -0.2931311539,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.871810806,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.9285497461,
-      "Volatility": 0.2111237831,
+      "Sharpe": 0.586253373,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 24.2250569333,
+      "Volatility": 0.203516396,
       "all_in_cost_bps": 25.0,
       "index": 145
     },
     {
-      "CAGR": 0.1999339206,
+      "CAGR": 0.1252542409,
       "Lookback": "252d",
-      "Max drawdown": -0.2717896555,
+      "Max drawdown": -0.2934718959,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.8404310209,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.9285497461,
-      "Volatility": 0.2111659343,
+      "Sharpe": 0.548642019,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 24.2250569333,
+      "Volatility": 0.2035689447,
       "all_in_cost_bps": 50.0,
       "index": 146
     },
     {
-      "CAGR": 0.1841791088,
+      "CAGR": 0.1081764368,
       "Lookback": "252d",
-      "Max drawdown": -0.2729222324,
+      "Max drawdown": -0.3030077865,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.7772711012,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.9285497461,
-      "Volatility": 0.2113692818,
+      "Sharpe": 0.4731763817,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 24.2250569333,
+      "Volatility": 0.2038034265,
       "all_in_cost_bps": 100.0,
       "index": 147
     },
     {
-      "CAGR": 0.2154878153,
+      "CAGR": 0.1432117579,
       "Lookback": "252d",
-      "Max drawdown": -0.270883594,
+      "Max drawdown": -0.2929267087,
       "Mode": "band",
-      "Rebalances": 68,
-      "Sharpe": 0.9031896325,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.1532057172,
-      "Volatility": 0.2106340979,
+      "Rebalances": 71,
+      "Sharpe": 0.6263191677,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 23.5919887699,
+      "Volatility": 0.2036360609,
       "all_in_cost_bps": 10.0,
       "index": 148
     },
     {
-      "CAGR": 0.2108694438,
+      "CAGR": 0.1381289443,
       "Lookback": "252d",
-      "Max drawdown": -0.2712233671,
+      "Max drawdown": -0.2931311539,
       "Mode": "band",
-      "Rebalances": 68,
-      "Sharpe": 0.8850900476,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.1532057172,
-      "Volatility": 0.2106395603,
+      "Rebalances": 71,
+      "Sharpe": 0.6044105998,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 23.5919887699,
+      "Volatility": 0.2036441464,
       "all_in_cost_bps": 25.0,
       "index": 149
     },
     {
-      "CAGR": 0.2032028713,
+      "CAGR": 0.1296995883,
       "Lookback": "252d",
-      "Max drawdown": -0.2717896555,
+      "Max drawdown": -0.2934718959,
       "Mode": "band",
-      "Rebalances": 68,
-      "Sharpe": 0.8547966114,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.1532057172,
-      "Volatility": 0.210680596,
+      "Rebalances": 71,
+      "Sharpe": 0.5678035568,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 23.5919887699,
+      "Volatility": 0.2036922262,
       "all_in_cost_bps": 50.0,
       "index": 150
     },
     {
-      "CAGR": 0.1879843576,
+      "CAGR": 0.1129974123,
       "Lookback": "252d",
-      "Max drawdown": -0.2729222324,
+      "Max drawdown": -0.300452066,
       "Mode": "band",
-      "Rebalances": 68,
-      "Sharpe": 0.7937946615,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 20.1532057172,
-      "Volatility": 0.2108822982,
+      "Rebalances": 71,
+      "Sharpe": 0.4943263088,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 23.5919887699,
+      "Volatility": 0.2039180057,
       "all_in_cost_bps": 100.0,
       "index": 151
     },
     {
-      "CAGR": 0.310141685,
+      "CAGR": 0.3209699548,
       "Lookback": "expanding",
-      "Max drawdown": -0.4249879269,
+      "Max drawdown": -0.4398800592,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.011694061,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 8.247591579,
-      "Volatility": 0.2787742859,
+      "Sharpe": 1.0083955176,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 7.9678738535,
+      "Volatility": 0.2914553069,
       "all_in_cost_bps": 10.0,
       "index": 152
     },
     {
-      "CAGR": 0.3081033627,
+      "CAGR": 0.3189844313,
       "Lookback": "expanding",
-      "Max drawdown": -0.4257897359,
+      "Max drawdown": -0.4406988388,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 1.0061181041,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 8.247591579,
-      "Volatility": 0.2787688303,
+      "Sharpe": 1.00324189,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 7.9678738535,
+      "Volatility": 0.2914502737,
       "all_in_cost_bps": 25.0,
       "index": 153
     },
     {
-      "CAGR": 0.3047118224,
+      "CAGR": 0.3156805034,
       "Lookback": "expanding",
-      "Max drawdown": -0.4271238428,
+      "Max drawdown": -0.4420610875,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.9968109525,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 8.247591579,
-      "Volatility": 0.2787634848,
+      "Sharpe": 0.994640217,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 7.9678738535,
+      "Volatility": 0.2914453704,
       "all_in_cost_bps": 50.0,
       "index": 154
     },
     {
-      "CAGR": 0.2979499267,
+      "CAGR": 0.3090923907,
       "Lookback": "expanding",
-      "Max drawdown": -0.4297836695,
+      "Max drawdown": -0.4447766652,
       "Mode": "monthly",
       "Rebalances": 96,
-      "Sharpe": 0.9781462468,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 8.247591579,
-      "Volatility": 0.2787668464,
+      "Sharpe": 0.9773921553,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 7.9678738535,
+      "Volatility": 0.2914486347,
       "all_in_cost_bps": 100.0,
       "index": 155
     },
     {
-      "CAGR": 0.3149970375,
+      "CAGR": 0.3250360144,
       "Lookback": "expanding",
-      "Max drawdown": -0.4213295065,
+      "Max drawdown": -0.4410559147,
       "Mode": "band",
-      "Rebalances": 52,
-      "Sharpe": 1.0253827526,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 6.4862880374,
-      "Volatility": 0.2786291235,
+      "Rebalances": 51,
+      "Sharpe": 1.0146736477,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 6.2868587499,
+      "Volatility": 0.2931728721,
       "all_in_cost_bps": 10.0,
       "index": 156
     },
     {
-      "CAGR": 0.3133876557,
+      "CAGR": 0.3234641746,
       "Lookback": "expanding",
-      "Max drawdown": -0.4219930664,
+      "Max drawdown": -0.4416530932,
       "Mode": "band",
-      "Rebalances": 52,
-      "Sharpe": 1.0209940738,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 6.4862880374,
-      "Volatility": 0.2786252737,
+      "Rebalances": 51,
+      "Sharpe": 1.010638998,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 6.2868587499,
+      "Volatility": 0.2931656385,
       "all_in_cost_bps": 25.0,
       "index": 157
     },
     {
-      "CAGR": 0.3107083657,
+      "CAGR": 0.3208472487,
       "Lookback": "expanding",
-      "Max drawdown": -0.4230975253,
+      "Max drawdown": -0.4426471955,
       "Mode": "band",
-      "Rebalances": 52,
-      "Sharpe": 1.0136658526,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 6.4862880374,
-      "Volatility": 0.2786225635,
+      "Rebalances": 51,
+      "Sharpe": 1.0039023799,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 6.2868587499,
+      "Volatility": 0.293157016,
       "all_in_cost_bps": 50.0,
       "index": 158
     },
     {
-      "CAGR": 0.3053610618,
+      "CAGR": 0.3156239018,
       "Lookback": "expanding",
-      "Max drawdown": -0.4253009243,
+      "Max drawdown": -0.4446309253,
       "Mode": "band",
-      "Rebalances": 52,
-      "Sharpe": 0.998959138,
-      "Strategy": "Max Sharpe (JS)",
-      "Total one-way turnover": 6.4862880374,
-      "Volatility": 0.2786310409,
+      "Rebalances": 51,
+      "Sharpe": 0.9903844442,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "Total one-way turnover": 6.2868587499,
+      "Volatility": 0.2931526474,
       "all_in_cost_bps": 100.0,
       "index": 159
-    },
-    {
-      "CAGR": 0.1333857909,
-      "Lookback": "252d",
-      "Max drawdown": -0.2929267084,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.5881386706,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 24.5182259027,
-      "Volatility": 0.2013926539,
-      "all_in_cost_bps": 10.0,
-      "index": 160
-    },
-    {
-      "CAGR": 0.1281492227,
-      "Lookback": "252d",
-      "Max drawdown": -0.2931311536,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.5651220604,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 24.5182259027,
-      "Volatility": 0.2013988229,
-      "all_in_cost_bps": 25.0,
-      "index": 161
-    },
-    {
-      "CAGR": 0.1194667907,
-      "Lookback": "252d",
-      "Max drawdown": -0.2934718956,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.5266676121,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 24.5182259027,
-      "Volatility": 0.2014459663,
-      "all_in_cost_bps": 50.0,
-      "index": 162
-    },
-    {
-      "CAGR": 0.1022702648,
-      "Lookback": "252d",
-      "Max drawdown": -0.2941533796,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.4495040846,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 24.5182259027,
-      "Volatility": 0.2016783288,
-      "all_in_cost_bps": 100.0,
-      "index": 163
-    },
-    {
-      "CAGR": 0.1363011362,
-      "Lookback": "252d",
-      "Max drawdown": -0.2929267084,
-      "Mode": "band",
-      "Rebalances": 71,
-      "Sharpe": 0.600642264,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 23.9497759898,
-      "Volatility": 0.2015254814,
-      "all_in_cost_bps": 10.0,
-      "index": 164
-    },
-    {
-      "CAGR": 0.1311724328,
-      "Lookback": "252d",
-      "Max drawdown": -0.2931311536,
-      "Mode": "band",
-      "Rebalances": 71,
-      "Sharpe": 0.5781768076,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 23.9497759898,
-      "Volatility": 0.2015294746,
-      "all_in_cost_bps": 25.0,
-      "index": 165
-    },
-    {
-      "CAGR": 0.1226674175,
-      "Lookback": "252d",
-      "Max drawdown": -0.2934718956,
-      "Mode": "band",
-      "Rebalances": 71,
-      "Sharpe": 0.540637088,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 23.9497759898,
-      "Volatility": 0.2015730708,
-      "all_in_cost_bps": 50.0,
-      "index": 166
-    },
-    {
-      "CAGR": 0.1058169863,
-      "Lookback": "252d",
-      "Max drawdown": -0.2941533796,
-      "Mode": "band",
-      "Rebalances": 71,
-      "Sharpe": 0.4652864168,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 23.9497759898,
-      "Volatility": 0.2017986441,
-      "all_in_cost_bps": 100.0,
-      "index": 167
-    },
-    {
-      "CAGR": 0.3144223303,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4396887854,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9949778475,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 8.1910942097,
-      "Volatility": 0.2899555061,
-      "all_in_cost_bps": 10.0,
-      "index": 168
-    },
-    {
-      "CAGR": 0.3123913465,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4405288485,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9896544172,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 8.1910942097,
-      "Volatility": 0.2899494438,
-      "all_in_cost_bps": 25.0,
-      "index": 169
-    },
-    {
-      "CAGR": 0.3090119701,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4419264438,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9807694342,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 8.1910942097,
-      "Volatility": 0.2899429173,
-      "all_in_cost_bps": 50.0,
-      "index": 170
-    },
-    {
-      "CAGR": 0.3022741517,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4447122443,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9629536968,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 8.1910942097,
-      "Volatility": 0.2899432802,
-      "all_in_cost_bps": 100.0,
-      "index": 171
-    },
-    {
-      "CAGR": 0.3148749728,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4388839874,
-      "Mode": "band",
-      "Rebalances": 53,
-      "Sharpe": 0.9919423321,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 6.5906438902,
-      "Volatility": 0.2917026227,
-      "all_in_cost_bps": 10.0,
-      "index": 172
-    },
-    {
-      "CAGR": 0.3132398717,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4395907601,
-      "Mode": "band",
-      "Rebalances": 53,
-      "Sharpe": 0.9876913161,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 6.5906438902,
-      "Volatility": 0.2916948368,
-      "all_in_cost_bps": 25.0,
-      "index": 173
-    },
-    {
-      "CAGR": 0.3105178466,
-      "Lookback": "expanding",
-      "Max drawdown": -0.4407670055,
-      "Mode": "band",
-      "Rebalances": 53,
-      "Sharpe": 0.9805937666,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 6.5906438902,
-      "Volatility": 0.2916854343,
-      "all_in_cost_bps": 50.0,
-      "index": 174
-    },
-    {
-      "CAGR": 0.3050855605,
-      "Lookback": "expanding",
-      "Max drawdown": -0.443113099,
-      "Mode": "band",
-      "Rebalances": 53,
-      "Sharpe": 0.9663528729,
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "Total one-way turnover": 6.5906438902,
-      "Volatility": 0.2916800336,
-      "all_in_cost_bps": 100.0,
-      "index": 175
     },
     {
       "CAGR": 0.1978273287,
@@ -4059,7 +3796,7 @@
       "Total one-way turnover": 11.6001777991,
       "Volatility": 0.1635537141,
       "all_in_cost_bps": 10.0,
-      "index": 176
+      "index": 160
     },
     {
       "CAGR": 0.1952070908,
@@ -4072,7 +3809,7 @@
       "Total one-way turnover": 11.6001777991,
       "Volatility": 0.1635501597,
       "all_in_cost_bps": 25.0,
-      "index": 177
+      "index": 161
     },
     {
       "CAGR": 0.1908510823,
@@ -4085,7 +3822,7 @@
       "Total one-way turnover": 11.6001777991,
       "Volatility": 0.1635526103,
       "all_in_cost_bps": 50.0,
-      "index": 178
+      "index": 162
     },
     {
       "CAGR": 0.1821803852,
@@ -4098,7 +3835,7 @@
       "Total one-way turnover": 11.6001777991,
       "Volatility": 0.1635889117,
       "all_in_cost_bps": 100.0,
-      "index": 179
+      "index": 163
     },
     {
       "CAGR": 0.1975252424,
@@ -4111,7 +3848,7 @@
       "Total one-way turnover": 10.4924164589,
       "Volatility": 0.1651112747,
       "all_in_cost_bps": 10.0,
-      "index": 180
+      "index": 164
     },
     {
       "CAGR": 0.1951554914,
@@ -4124,7 +3861,7 @@
       "Total one-way turnover": 10.4924164589,
       "Volatility": 0.1651077854,
       "all_in_cost_bps": 25.0,
-      "index": 181
+      "index": 165
     },
     {
       "CAGR": 0.1912146479,
@@ -4137,7 +3874,7 @@
       "Total one-way turnover": 10.4924164589,
       "Volatility": 0.165110303,
       "all_in_cost_bps": 50.0,
-      "index": 182
+      "index": 166
     },
     {
       "CAGR": 0.1833656521,
@@ -4150,7 +3887,7 @@
       "Total one-way turnover": 10.4924164589,
       "Volatility": 0.1651465829,
       "all_in_cost_bps": 100.0,
-      "index": 183
+      "index": 167
     },
     {
       "CAGR": 0.2446996881,
@@ -4163,7 +3900,7 @@
       "Total one-way turnover": 3.4324471395,
       "Volatility": 0.1951279517,
       "all_in_cost_bps": 10.0,
-      "index": 184
+      "index": 168
     },
     {
       "CAGR": 0.2438934557,
@@ -4176,7 +3913,7 @@
       "Total one-way turnover": 3.4324471395,
       "Volatility": 0.195122259,
       "all_in_cost_bps": 25.0,
-      "index": 185
+      "index": 169
     },
     {
       "CAGR": 0.2425504649,
@@ -4189,7 +3926,7 @@
       "Total one-way turnover": 3.4324471395,
       "Volatility": 0.1951145364,
       "all_in_cost_bps": 50.0,
-      "index": 186
+      "index": 170
     },
     {
       "CAGR": 0.2398672161,
@@ -4202,7 +3939,7 @@
       "Total one-way turnover": 3.4324471395,
       "Volatility": 0.1951057107,
       "all_in_cost_bps": 100.0,
-      "index": 187
+      "index": 171
     },
     {
       "CAGR": 0.2556650912,
@@ -4215,7 +3952,7 @@
       "Total one-way turnover": 2.1722781082,
       "Volatility": 0.1978944017,
       "all_in_cost_bps": 10.0,
-      "index": 188
+      "index": 172
     },
     {
       "CAGR": 0.255150206,
@@ -4228,7 +3965,7 @@
       "Total one-way turnover": 2.1722781082,
       "Volatility": 0.1978879407,
       "all_in_cost_bps": 25.0,
-      "index": 189
+      "index": 173
     },
     {
       "CAGR": 0.2542920827,
@@ -4241,7 +3978,7 @@
       "Total one-way turnover": 2.1722781082,
       "Volatility": 0.1978789898,
       "all_in_cost_bps": 50.0,
-      "index": 190
+      "index": 174
     },
     {
       "CAGR": 0.2525759033,
@@ -4254,7 +3991,7 @@
       "Total one-way turnover": 2.1722781082,
       "Volatility": 0.1978679042,
       "all_in_cost_bps": 100.0,
-      "index": 191
+      "index": 175
     },
     {
       "CAGR": 0.1249795272,
@@ -4267,7 +4004,7 @@
       "Total one-way turnover": 13.224521161,
       "Volatility": 0.1716358714,
       "all_in_cost_bps": 10.0,
-      "index": 192
+      "index": 176
     },
     {
       "CAGR": 0.1221735328,
@@ -4280,7 +4017,7 @@
       "Total one-way turnover": 13.224521161,
       "Volatility": 0.1716659505,
       "all_in_cost_bps": 25.0,
-      "index": 193
+      "index": 177
     },
     {
       "CAGR": 0.1175088202,
@@ -4293,7 +4030,7 @@
       "Total one-way turnover": 13.224521161,
       "Volatility": 0.1717344406,
       "all_in_cost_bps": 50.0,
-      "index": 194
+      "index": 178
     },
     {
       "CAGR": 0.1082240539,
@@ -4306,7 +4043,7 @@
       "Total one-way turnover": 13.224521161,
       "Volatility": 0.1719401542,
       "all_in_cost_bps": 100.0,
-      "index": 195
+      "index": 179
     },
     {
       "CAGR": 0.1286463108,
@@ -4319,7 +4056,7 @@
       "Total one-way turnover": 12.3197191522,
       "Volatility": 0.1715872789,
       "all_in_cost_bps": 10.0,
-      "index": 196
+      "index": 180
     },
     {
       "CAGR": 0.1260234148,
@@ -4332,7 +4069,7 @@
       "Total one-way turnover": 12.3197191522,
       "Volatility": 0.1716210023,
       "all_in_cost_bps": 25.0,
-      "index": 197
+      "index": 181
     },
     {
       "CAGR": 0.1216618287,
@@ -4345,7 +4082,7 @@
       "Total one-way turnover": 12.3197191522,
       "Volatility": 0.171695701,
       "all_in_cost_bps": 50.0,
-      "index": 198
+      "index": 182
     },
     {
       "CAGR": 0.1129757171,
@@ -4358,7 +4095,7 @@
       "Total one-way turnover": 12.3197191522,
       "Volatility": 0.1719143271,
       "all_in_cost_bps": 100.0,
-      "index": 199
+      "index": 183
     },
     {
       "CAGR": 0.1396863574,
@@ -4371,7 +4108,7 @@
       "Total one-way turnover": 3.2244485963,
       "Volatility": 0.1713304178,
       "all_in_cost_bps": 10.0,
-      "index": 200
+      "index": 184
     },
     {
       "CAGR": 0.1389926369,
@@ -4384,7 +4121,7 @@
       "Total one-way turnover": 3.2244485963,
       "Volatility": 0.1713333967,
       "all_in_cost_bps": 25.0,
-      "index": 201
+      "index": 185
     },
     {
       "CAGR": 0.1378365664,
@@ -4397,7 +4134,7 @@
       "Total one-way turnover": 3.2244485963,
       "Volatility": 0.1713424449,
       "all_in_cost_bps": 50.0,
-      "index": 202
+      "index": 186
     },
     {
       "CAGR": 0.1355249039,
@@ -4410,7 +4147,7 @@
       "Total one-way turnover": 3.2244485963,
       "Volatility": 0.1713758501,
       "all_in_cost_bps": 100.0,
-      "index": 203
+      "index": 187
     },
     {
       "CAGR": 0.1365185971,
@@ -4423,7 +4160,7 @@
       "Total one-way turnover": 2.0891374471,
       "Volatility": 0.1716611418,
       "all_in_cost_bps": 10.0,
-      "index": 204
+      "index": 188
     },
     {
       "CAGR": 0.1360701848,
@@ -4436,7 +4173,7 @@
       "Total one-way turnover": 2.0891374471,
       "Volatility": 0.1716614786,
       "all_in_cost_bps": 25.0,
-      "index": 205
+      "index": 189
     },
     {
       "CAGR": 0.1353224183,
@@ -4449,7 +4186,7 @@
       "Total one-way turnover": 2.0891374471,
       "Volatility": 0.1716661302,
       "all_in_cost_bps": 50.0,
-      "index": 206
+      "index": 190
     },
     {
       "CAGR": 0.1338253275,
@@ -4462,7 +4199,7 @@
       "Total one-way turnover": 2.0891374471,
       "Volatility": 0.1716907693,
       "all_in_cost_bps": 100.0,
-      "index": 207
+      "index": 191
     },
     {
       "CAGR": 0.1116296617,
@@ -4475,7 +4212,7 @@
       "Total one-way turnover": 10.2727357329,
       "Volatility": 0.1624759721,
       "all_in_cost_bps": 10.0,
-      "index": 208
+      "index": 192
     },
     {
       "CAGR": 0.109475807,
@@ -4488,7 +4225,7 @@
       "Total one-way turnover": 10.2727357329,
       "Volatility": 0.1624733572,
       "all_in_cost_bps": 25.0,
-      "index": 209
+      "index": 193
     },
     {
       "CAGR": 0.105893619,
@@ -4501,7 +4238,7 @@
       "Total one-way turnover": 10.2727357329,
       "Volatility": 0.1624782477,
       "all_in_cost_bps": 50.0,
-      "index": 210
+      "index": 194
     },
     {
       "CAGR": 0.0987575494,
@@ -4514,7 +4251,7 @@
       "Total one-way turnover": 10.2727357329,
       "Volatility": 0.1625227036,
       "all_in_cost_bps": 100.0,
-      "index": 211
+      "index": 195
     },
     {
       "CAGR": 0.1116023386,
@@ -4527,7 +4264,7 @@
       "Total one-way turnover": 9.4284164663,
       "Volatility": 0.1625716907,
       "all_in_cost_bps": 10.0,
-      "index": 212
+      "index": 196
     },
     {
       "CAGR": 0.1096253295,
@@ -4540,7 +4277,7 @@
       "Total one-way turnover": 9.4284164663,
       "Volatility": 0.1625703036,
       "all_in_cost_bps": 25.0,
-      "index": 213
+      "index": 197
     },
     {
       "CAGR": 0.1063364281,
@@ -4553,7 +4290,7 @@
       "Total one-way turnover": 9.4284164663,
       "Volatility": 0.1625772421,
       "all_in_cost_bps": 50.0,
-      "index": 214
+      "index": 198
     },
     {
       "CAGR": 0.0997814956,
@@ -4566,7 +4303,7 @@
       "Total one-way turnover": 9.4284164663,
       "Volatility": 0.1626257993,
       "all_in_cost_bps": 100.0,
-      "index": 215
+      "index": 199
     },
     {
       "CAGR": 0.1269264133,
@@ -4579,7 +4316,7 @@
       "Total one-way turnover": 2.9115308859,
       "Volatility": 0.1631344293,
       "all_in_cost_bps": 10.0,
-      "index": 216
+      "index": 200
     },
     {
       "CAGR": 0.1263069945,
@@ -4592,7 +4329,7 @@
       "Total one-way turnover": 2.9115308859,
       "Volatility": 0.1631364075,
       "all_in_cost_bps": 25.0,
-      "index": 217
+      "index": 201
     },
     {
       "CAGR": 0.125274635,
@@ -4605,7 +4342,7 @@
       "Total one-way turnover": 2.9115308859,
       "Volatility": 0.1631437561,
       "all_in_cost_bps": 50.0,
-      "index": 218
+      "index": 202
     },
     {
       "CAGR": 0.1232099255,
@@ -4618,7 +4355,7 @@
       "Total one-way turnover": 2.9115308859,
       "Volatility": 0.1631736441,
       "all_in_cost_bps": 100.0,
-      "index": 219
+      "index": 203
     },
     {
       "CAGR": 0.1284144943,
@@ -4631,7 +4368,7 @@
       "Total one-way turnover": 1.6072226058,
       "Volatility": 0.1631637984,
       "all_in_cost_bps": 10.0,
-      "index": 220
+      "index": 204
     },
     {
       "CAGR": 0.1280718974,
@@ -4644,7 +4381,7 @@
       "Total one-way turnover": 1.6072226058,
       "Volatility": 0.1631668246,
       "all_in_cost_bps": 25.0,
-      "index": 221
+      "index": 205
     },
     {
       "CAGR": 0.1275003899,
@@ -4657,7 +4394,7 @@
       "Total one-way turnover": 1.6072226058,
       "Volatility": 0.1631758824,
       "all_in_cost_bps": 50.0,
-      "index": 222
+      "index": 206
     },
     {
       "CAGR": 0.1263554406,
@@ -4670,7 +4407,7 @@
       "Total one-way turnover": 1.6072226058,
       "Volatility": 0.1632090466,
       "all_in_cost_bps": 100.0,
-      "index": 223
+      "index": 207
     },
     {
       "CAGR": 0.1543400355,
@@ -4683,7 +4420,7 @@
       "Total one-way turnover": 9.3545934871,
       "Volatility": 0.1764516741,
       "all_in_cost_bps": 10.0,
-      "index": 224
+      "index": 208
     },
     {
       "CAGR": 0.1523029574,
@@ -4696,7 +4433,7 @@
       "Total one-way turnover": 9.3545934871,
       "Volatility": 0.1764509299,
       "all_in_cost_bps": 25.0,
-      "index": 225
+      "index": 209
     },
     {
       "CAGR": 0.1489138365,
@@ -4709,7 +4446,7 @@
       "Total one-way turnover": 9.3545934871,
       "Volatility": 0.1764592825,
       "all_in_cost_bps": 50.0,
-      "index": 226
+      "index": 210
     },
     {
       "CAGR": 0.142158078,
@@ -4722,7 +4459,7 @@
       "Total one-way turnover": 9.3545934871,
       "Volatility": 0.1765119512,
       "all_in_cost_bps": 100.0,
-      "index": 227
+      "index": 211
     },
     {
       "CAGR": 0.1556617738,
@@ -4735,7 +4472,7 @@
       "Total one-way turnover": 8.2144219809,
       "Volatility": 0.176830935,
       "all_in_cost_bps": 10.0,
-      "index": 228
+      "index": 212
     },
     {
       "CAGR": 0.1538705927,
@@ -4748,7 +4485,7 @@
       "Total one-way turnover": 8.2144219809,
       "Volatility": 0.1768330312,
       "all_in_cost_bps": 25.0,
-      "index": 229
+      "index": 213
     },
     {
       "CAGR": 0.1508894368,
@@ -4761,7 +4498,7 @@
       "Total one-way turnover": 8.2144219809,
       "Volatility": 0.1768463346,
       "all_in_cost_bps": 50.0,
-      "index": 230
+      "index": 214
     },
     {
       "CAGR": 0.1449426464,
@@ -4774,7 +4511,7 @@
       "Total one-way turnover": 8.2144219809,
       "Volatility": 0.1769097146,
       "all_in_cost_bps": 100.0,
-      "index": 231
+      "index": 215
     },
     {
       "CAGR": 0.1714124986,
@@ -4787,7 +4524,7 @@
       "Total one-way turnover": 3.7765677313,
       "Volatility": 0.1717345506,
       "all_in_cost_bps": 10.0,
-      "index": 232
+      "index": 216
     },
     {
       "CAGR": 0.1705774745,
@@ -4800,7 +4537,7 @@
       "Total one-way turnover": 3.7765677313,
       "Volatility": 0.1717331216,
       "all_in_cost_bps": 25.0,
-      "index": 233
+      "index": 217
     },
     {
       "CAGR": 0.1691862247,
@@ -4813,7 +4550,7 @@
       "Total one-way turnover": 3.7765677313,
       "Volatility": 0.1717350045,
       "all_in_cost_bps": 50.0,
-      "index": 234
+      "index": 218
     },
     {
       "CAGR": 0.1664054297,
@@ -4826,7 +4563,7 @@
       "Total one-way turnover": 3.7765677313,
       "Volatility": 0.1717547607,
       "all_in_cost_bps": 100.0,
-      "index": 235
+      "index": 219
     },
     {
       "CAGR": 0.1697150246,
@@ -4839,7 +4576,7 @@
       "Total one-way turnover": 2.3708742832,
       "Volatility": 0.1715947453,
       "all_in_cost_bps": 10.0,
-      "index": 236
+      "index": 220
     },
     {
       "CAGR": 0.1691913268,
@@ -4852,7 +4589,7 @@
       "Total one-way turnover": 2.3708742832,
       "Volatility": 0.1715941751,
       "all_in_cost_bps": 25.0,
-      "index": 237
+      "index": 221
     },
     {
       "CAGR": 0.1683181468,
@@ -4865,7 +4602,7 @@
       "Total one-way turnover": 2.3708742832,
       "Volatility": 0.1715975429,
       "all_in_cost_bps": 50.0,
-      "index": 238
+      "index": 222
     },
     {
       "CAGR": 0.1665704633,
@@ -4878,7 +4615,7 @@
       "Total one-way turnover": 2.3708742832,
       "Volatility": 0.17162047,
       "all_in_cost_bps": 100.0,
-      "index": 239
+      "index": 223
     },
     {
       "CAGR": 0.1805891646,
@@ -4891,7 +4628,7 @@
       "Total one-way turnover": 4.457117514,
       "Volatility": 0.1718863498,
       "all_in_cost_bps": 10.0,
-      "index": 240
+      "index": 224
     },
     {
       "CAGR": 0.1795960836,
@@ -4904,7 +4641,7 @@
       "Total one-way turnover": 4.457117514,
       "Volatility": 0.1718828665,
       "all_in_cost_bps": 25.0,
-      "index": 241
+      "index": 225
     },
     {
       "CAGR": 0.1779419161,
@@ -4917,7 +4654,7 @@
       "Total one-way turnover": 4.457117514,
       "Volatility": 0.1718814197,
       "all_in_cost_bps": 50.0,
-      "index": 242
+      "index": 226
     },
     {
       "CAGR": 0.1746371981,
@@ -4930,7 +4667,7 @@
       "Total one-way turnover": 4.457117514,
       "Volatility": 0.1718948717,
       "all_in_cost_bps": 100.0,
-      "index": 243
+      "index": 227
     },
     {
       "CAGR": 0.1862502621,
@@ -4943,7 +4680,7 @@
       "Total one-way turnover": 2.9694746316,
       "Volatility": 0.1719978846,
       "all_in_cost_bps": 10.0,
-      "index": 244
+      "index": 228
     },
     {
       "CAGR": 0.1855852043,
@@ -4956,7 +4693,7 @@
       "Total one-way turnover": 2.9694746316,
       "Volatility": 0.171992196,
       "all_in_cost_bps": 25.0,
-      "index": 245
+      "index": 229
     },
     {
       "CAGR": 0.1844766845,
@@ -4969,7 +4706,7 @@
       "Total one-way turnover": 2.9694746316,
       "Volatility": 0.1719872176,
       "all_in_cost_bps": 50.0,
-      "index": 246
+      "index": 230
     },
     {
       "CAGR": 0.1822592978,
@@ -4982,7 +4719,7 @@
       "Total one-way turnover": 2.9694746316,
       "Volatility": 0.1719941463,
       "all_in_cost_bps": 100.0,
-      "index": 247
+      "index": 231
     },
     {
       "CAGR": 0.1758177996,
@@ -4995,7 +4732,7 @@
       "Total one-way turnover": 3.124752737,
       "Volatility": 0.1711186832,
       "all_in_cost_bps": 10.0,
-      "index": 248
+      "index": 232
     },
     {
       "CAGR": 0.1751242213,
@@ -5008,7 +4745,7 @@
       "Total one-way turnover": 3.124752737,
       "Volatility": 0.1711169498,
       "all_in_cost_bps": 25.0,
-      "index": 249
+      "index": 233
     },
     {
       "CAGR": 0.1739683826,
@@ -5021,7 +4758,7 @@
       "Total one-way turnover": 3.124752737,
       "Volatility": 0.1711179458,
       "all_in_cost_bps": 50.0,
-      "index": 250
+      "index": 234
     },
     {
       "CAGR": 0.1716571648,
@@ -5034,7 +4771,7 @@
       "Total one-way turnover": 3.124752737,
       "Volatility": 0.1711345056,
       "all_in_cost_bps": 100.0,
-      "index": 251
+      "index": 235
     },
     {
       "CAGR": 0.1832642013,
@@ -5047,7 +4784,7 @@
       "Total one-way turnover": 1.738186309,
       "Volatility": 0.1709221703,
       "all_in_cost_bps": 10.0,
-      "index": 252
+      "index": 236
     },
     {
       "CAGR": 0.182875706,
@@ -5060,7 +4797,7 @@
       "Total one-way turnover": 1.738186309,
       "Volatility": 0.1709170617,
       "all_in_cost_bps": 25.0,
-      "index": 253
+      "index": 237
     },
     {
       "CAGR": 0.1822276974,
@@ -5073,7 +4810,7 @@
       "Total one-way turnover": 1.738186309,
       "Volatility": 0.1709125044,
       "all_in_cost_bps": 50.0,
-      "index": 254
+      "index": 238
     },
     {
       "CAGR": 0.1809297325,
@@ -5086,225 +4823,218 @@
       "Total one-way turnover": 1.738186309,
       "Volatility": 0.1709182292,
       "all_in_cost_bps": 100.0,
+      "index": 239
+    },
+    {
+      "CAGR": 0.2221711634,
+      "Lookback": "252d",
+      "Max drawdown": -0.2883694401,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 0.9920348191,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.8984982675,
+      "Volatility": 0.1939132948,
+      "all_in_cost_bps": 10.0,
+      "index": 240
+    },
+    {
+      "CAGR": 0.218048144,
+      "Lookback": "252d",
+      "Max drawdown": -0.2885346311,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 0.9745431138,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.8984982675,
+      "Volatility": 0.1939264423,
+      "all_in_cost_bps": 25.0,
+      "index": 241
+    },
+    {
+      "CAGR": 0.2112039251,
+      "Lookback": "252d",
+      "Max drawdown": -0.2888099492,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 0.9453275602,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.8984982675,
+      "Volatility": 0.1939623079,
+      "all_in_cost_bps": 50.0,
+      "index": 242
+    },
+    {
+      "CAGR": 0.1976179844,
+      "Lookback": "252d",
+      "Max drawdown": -0.2893605856,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 0.8866900337,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.8984982675,
+      "Volatility": 0.1940863224,
+      "all_in_cost_bps": 100.0,
+      "index": 243
+    },
+    {
+      "CAGR": 0.2229264098,
+      "Lookback": "252d",
+      "Max drawdown": -0.2883694401,
+      "Mode": "band",
+      "Rebalances": 92,
+      "Sharpe": 0.9955154199,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.6574415255,
+      "Volatility": 0.1938427074,
+      "all_in_cost_bps": 10.0,
+      "index": 244
+    },
+    {
+      "CAGR": 0.2188562805,
+      "Lookback": "252d",
+      "Max drawdown": -0.2885346311,
+      "Mode": "band",
+      "Rebalances": 92,
+      "Sharpe": 0.9782509981,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.6574415255,
+      "Volatility": 0.1938560552,
+      "all_in_cost_bps": 25.0,
+      "index": 245
+    },
+    {
+      "CAGR": 0.2120993876,
+      "Lookback": "252d",
+      "Max drawdown": -0.2888099492,
+      "Mode": "band",
+      "Rebalances": 92,
+      "Sharpe": 0.9494135259,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.6574415255,
+      "Volatility": 0.1938923408,
+      "all_in_cost_bps": 50.0,
+      "index": 246
+    },
+    {
+      "CAGR": 0.1986850367,
+      "Lookback": "252d",
+      "Max drawdown": -0.2893605856,
+      "Mode": "band",
+      "Rebalances": 92,
+      "Sharpe": 0.8915292714,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 17.6574415255,
+      "Volatility": 0.1940175177,
+      "all_in_cost_bps": 100.0,
+      "index": 247
+    },
+    {
+      "CAGR": 0.298155042,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2951384088,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 1.1288655413,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 14.5777871291,
+      "Volatility": 0.230815273,
+      "all_in_cost_bps": 10.0,
+      "index": 248
+    },
+    {
+      "CAGR": 0.2945872971,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2955584113,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 1.1169346718,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 14.5777871291,
+      "Volatility": 0.2308142771,
+      "all_in_cost_bps": 25.0,
+      "index": 249
+    },
+    {
+      "CAGR": 0.2886603043,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2976853442,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 1.0970105156,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 14.5777871291,
+      "Volatility": 0.2308208538,
+      "all_in_cost_bps": 50.0,
+      "index": 250
+    },
+    {
+      "CAGR": 0.2768781846,
+      "Lookback": "expanding",
+      "Max drawdown": -0.3019220385,
+      "Mode": "monthly",
+      "Rebalances": 96,
+      "Sharpe": 1.0570242021,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 14.5777871291,
+      "Volatility": 0.2308648891,
+      "all_in_cost_bps": 100.0,
+      "index": 251
+    },
+    {
+      "CAGR": 0.300068393,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2951384088,
+      "Mode": "band",
+      "Rebalances": 86,
+      "Sharpe": 1.134881882,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 13.9898458355,
+      "Volatility": 0.2309077286,
+      "all_in_cost_bps": 10.0,
+      "index": 252
+    },
+    {
+      "CAGR": 0.2966392471,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2952200586,
+      "Mode": "band",
+      "Rebalances": 86,
+      "Sharpe": 1.1234534677,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 13.9898458355,
+      "Volatility": 0.2309023966,
+      "all_in_cost_bps": 25.0,
+      "index": 253
+    },
+    {
+      "CAGR": 0.2909415552,
+      "Lookback": "expanding",
+      "Max drawdown": -0.2970657445,
+      "Mode": "band",
+      "Rebalances": 86,
+      "Sharpe": 1.1043653577,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 13.9898458355,
+      "Volatility": 0.230901785,
+      "all_in_cost_bps": 50.0,
+      "index": 254
+    },
+    {
+      "CAGR": 0.2796117178,
+      "Lookback": "expanding",
+      "Max drawdown": -0.3012231485,
+      "Mode": "band",
+      "Rebalances": 86,
+      "Sharpe": 1.0660455699,
+      "Strategy": "Resampled MS",
+      "Total one-way turnover": 13.9898458355,
+      "Volatility": 0.2309315914,
+      "all_in_cost_bps": 100.0,
       "index": 255
-    },
-    {
-      "CAGR": 0.2275865833,
-      "Lookback": "252d",
-      "Max drawdown": -0.2892755866,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 1.0024418785,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.3157270286,
-      "Volatility": 0.1968974524,
-      "all_in_cost_bps": 10.0,
-      "index": 256
-    },
-    {
-      "CAGR": 0.2233488924,
-      "Lookback": "252d",
-      "Max drawdown": -0.2894630148,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9848221574,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.3157270286,
-      "Volatility": 0.1969087013,
-      "all_in_cost_bps": 25.0,
-      "index": 257
-    },
-    {
-      "CAGR": 0.2163149963,
-      "Lookback": "252d",
-      "Max drawdown": -0.2897753951,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.9553910082,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.3157270286,
-      "Volatility": 0.1969417621,
-      "all_in_cost_bps": 50.0,
-      "index": 258
-    },
-    {
-      "CAGR": 0.2023550654,
-      "Lookback": "252d",
-      "Max drawdown": -0.2904001557,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 0.89631439,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.3157270286,
-      "Volatility": 0.197061517,
-      "all_in_cost_bps": 100.0,
-      "index": 259
-    },
-    {
-      "CAGR": 0.228540292,
-      "Lookback": "252d",
-      "Max drawdown": -0.2892755866,
-      "Mode": "band",
-      "Rebalances": 93,
-      "Sharpe": 1.0065337621,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.1747587484,
-      "Volatility": 0.1968628344,
-      "all_in_cost_bps": 10.0,
-      "index": 260
-    },
-    {
-      "CAGR": 0.2243318685,
-      "Lookback": "252d",
-      "Max drawdown": -0.2894630148,
-      "Mode": "band",
-      "Rebalances": 93,
-      "Sharpe": 0.9890368596,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.1747587484,
-      "Volatility": 0.196876305,
-      "all_in_cost_bps": 25.0,
-      "index": 261
-    },
-    {
-      "CAGR": 0.2173462556,
-      "Lookback": "252d",
-      "Max drawdown": -0.2897753951,
-      "Mode": "band",
-      "Rebalances": 93,
-      "Sharpe": 0.9598104678,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.1747587484,
-      "Volatility": 0.1969131621,
-      "all_in_cost_bps": 50.0,
-      "index": 262
-    },
-    {
-      "CAGR": 0.2034810505,
-      "Lookback": "252d",
-      "Max drawdown": -0.2904001557,
-      "Mode": "band",
-      "Rebalances": 93,
-      "Sharpe": 0.901143614,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 18.1747587484,
-      "Volatility": 0.1970408561,
-      "all_in_cost_bps": 100.0,
-      "index": 263
-    },
-    {
-      "CAGR": 0.3029636683,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3123286632,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 1.1199467683,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.6533715399,
-      "Volatility": 0.2373281338,
-      "all_in_cost_bps": 10.0,
-      "index": 264
-    },
-    {
-      "CAGR": 0.2993641563,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3136353882,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 1.1082885641,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.6533715399,
-      "Volatility": 0.2373256494,
-      "all_in_cost_bps": 25.0,
-      "index": 265
-    },
-    {
-      "CAGR": 0.2933844842,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3158083318,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 1.088820416,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.6533715399,
-      "Volatility": 0.2373296316,
-      "all_in_cost_bps": 50.0,
-      "index": 266
-    },
-    {
-      "CAGR": 0.2814979975,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3201357818,
-      "Mode": "monthly",
-      "Rebalances": 96,
-      "Sharpe": 1.0497513735,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.6533715399,
-      "Volatility": 0.2373680532,
-      "all_in_cost_bps": 100.0,
-      "index": 267
-    },
-    {
-      "CAGR": 0.3052851355,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3123286632,
-      "Mode": "band",
-      "Rebalances": 88,
-      "Sharpe": 1.1285717545,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.1915397426,
-      "Volatility": 0.2370301647,
-      "all_in_cost_bps": 10.0,
-      "index": 268
-    },
-    {
-      "CAGR": 0.3017926608,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3136353882,
-      "Mode": "band",
-      "Rebalances": 88,
-      "Sharpe": 1.1172789665,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.1915397426,
-      "Volatility": 0.2370244388,
-      "all_in_cost_bps": 25.0,
-      "index": 269
-    },
-    {
-      "CAGR": 0.2959900431,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3158083318,
-      "Mode": "band",
-      "Rebalances": 88,
-      "Sharpe": 1.0984185715,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.1915397426,
-      "Volatility": 0.2370230668,
-      "all_in_cost_bps": 50.0,
-      "index": 270
-    },
-    {
-      "CAGR": 0.2844526721,
-      "Lookback": "expanding",
-      "Max drawdown": -0.3201357818,
-      "Mode": "band",
-      "Rebalances": 88,
-      "Sharpe": 1.0605600193,
-      "Strategy": "Resampled MS",
-      "Total one-way turnover": 14.1915397426,
-      "Volatility": 0.2370509642,
-      "all_in_cost_bps": 100.0,
-      "index": 271
     }
   ],
   "cost_primary_pivot": [
-    {
-      "10.0": 0.3619802023,
-      "100.0": 0.3569328342,
-      "25.0": 0.361138711,
-      "50.0": 0.3597364612,
-      "Strategy": "Black-Litterman"
-    },
     {
       "10.0": 0.1116296617,
       "100.0": 0.0987575494,
@@ -5355,10 +5085,10 @@
       "Strategy": "HRP"
     },
     {
-      "10.0": 0.2126585404,
-      "100.0": 0.1841791088,
-      "25.0": 0.2078741737,
-      "50.0": 0.1999339206,
+      "10.0": 0.1992616383,
+      "100.0": 0.1740206445,
+      "25.0": 0.1950247752,
+      "50.0": 0.1879901001,
       "Strategy": "Max Sharpe (JS)"
     },
     {
@@ -5369,10 +5099,10 @@
       "Strategy": "Max diversification"
     },
     {
-      "10.0": 0.1333857909,
-      "100.0": 0.1022702648,
-      "25.0": 0.1281492227,
-      "50.0": 0.1194667907,
+      "10.0": 0.1390760621,
+      "100.0": 0.1081764368,
+      "25.0": 0.1338761669,
+      "50.0": 0.1252542409,
       "Strategy": "Mean-variance utility (gamma=4)"
     },
     {
@@ -5397,10 +5127,10 @@
       "Strategy": "Min variance cap 25%"
     },
     {
-      "10.0": 0.2275865833,
-      "100.0": 0.2023550654,
-      "25.0": 0.2233488924,
-      "50.0": 0.2163149963,
+      "10.0": 0.2221711634,
+      "100.0": 0.1976179844,
+      "25.0": 0.218048144,
+      "50.0": 0.2112039251,
       "Strategy": "Resampled MS"
     },
     {
@@ -5527,11 +5257,8 @@
   "deflation_note": {
     "block_size": 20,
     "bootstrap_draws": 500,
-    "configurations_tested": 64,
-    "unique_strategies_tested": 16
-  },
-  "doc_claims": {
-    "phase6_hierarchical_expected_return": 0.3556
+    "configurations_tested": 60,
+    "unique_strategies_tested": 15
   },
   "expected_return_estimates": [
     {
@@ -6390,13 +6117,6 @@
       "realized_CAGR": 0.2125753864,
       "realized_vol": 0.2890099995,
       "strategy": "Max Sharpe (JS)"
-    },
-    {
-      "in_sample_return": 0.3632895909,
-      "in_sample_vol": 0.256413446,
-      "realized_CAGR": 0.2138662792,
-      "realized_vol": 0.2569993888,
-      "strategy": "Black-Litterman"
     }
   ],
   "model_card_path": "research/models/phase5_construction_2026-12-19.md",
@@ -7040,182 +6760,122 @@
     {
       "Lookback": "252d",
       "Mode": "monthly",
-      "Strategy": "Black-Litterman",
-      "active_ci_high": 0.1833992978,
-      "active_ci_low": 0.0181326857,
-      "active_return_ann": 0.1040507072,
+      "Strategy": "Max Sharpe (JS)",
+      "active_ci_high": 0.0433511186,
+      "active_ci_low": -0.1074016322,
+      "active_return_ann": -0.0405610511,
       "block_size": 20,
       "index": 28,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.606,
-      "sharpe_diff": 0.0691938261,
-      "sharpe_diff_ci_high": 0.3722384553,
-      "sharpe_diff_ci_low": -0.2666040755
+      "prob_sharpe_diff_gt0": 0.11,
+      "sharpe_diff": -0.2400761449,
+      "sharpe_diff_ci_high": 0.1313280681,
+      "sharpe_diff_ci_low": -0.6301425877
     },
     {
       "Lookback": "252d",
       "Mode": "band",
-      "Strategy": "Black-Litterman",
-      "active_ci_high": 0.1910336466,
-      "active_ci_low": 0.0216327633,
-      "active_return_ann": 0.1080009024,
+      "Strategy": "Max Sharpe (JS)",
+      "active_ci_high": 0.0455729619,
+      "active_ci_low": -0.1066702247,
+      "active_return_ann": -0.0388344346,
       "block_size": 20,
       "index": 29,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.638,
-      "sharpe_diff": 0.0798432934,
-      "sharpe_diff_ci_high": 0.3822734716,
-      "sharpe_diff_ci_low": -0.24649463
+      "prob_sharpe_diff_gt0": 0.118,
+      "sharpe_diff": -0.2322621043,
+      "sharpe_diff_ci_high": 0.1428225704,
+      "sharpe_diff_ci_low": -0.621182972
     },
     {
       "Lookback": "expanding",
       "Mode": "monthly",
-      "Strategy": "Black-Litterman",
-      "active_ci_high": 0.1839959286,
-      "active_ci_low": 0.0183546559,
-      "active_return_ann": 0.10438646,
+      "Strategy": "Max Sharpe (JS)",
+      "active_ci_high": 0.1332596391,
+      "active_ci_low": -0.0289238504,
+      "active_return_ann": 0.0516503888,
       "block_size": 20,
       "index": 30,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.606,
-      "sharpe_diff": 0.068990109,
-      "sharpe_diff_ci_high": 0.3701361533,
-      "sharpe_diff_ci_low": -0.2687869894
+      "prob_sharpe_diff_gt0": 0.316,
+      "sharpe_diff": -0.0694736333,
+      "sharpe_diff_ci_high": 0.2379503077,
+      "sharpe_diff_ci_low": -0.4614511528
     },
     {
       "Lookback": "expanding",
       "Mode": "band",
-      "Strategy": "Black-Litterman",
-      "active_ci_high": 0.1942401234,
-      "active_ci_low": 0.0239349769,
-      "active_return_ann": 0.1100397969,
+      "Strategy": "Max Sharpe (JS)",
+      "active_ci_high": 0.1329009398,
+      "active_ci_low": -0.0291656301,
+      "active_return_ann": 0.0518764514,
       "block_size": 20,
       "index": 31,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.644,
-      "sharpe_diff": 0.0860364747,
-      "sharpe_diff_ci_high": 0.3903123244,
-      "sharpe_diff_ci_low": -0.2392526515
+      "prob_sharpe_diff_gt0": 0.306,
+      "sharpe_diff": -0.0687857918,
+      "sharpe_diff_ci_high": 0.2414300445,
+      "sharpe_diff_ci_low": -0.4498954875
     },
     {
       "Lookback": "252d",
       "Mode": "monthly",
-      "Strategy": "Max Sharpe (JS)",
-      "active_ci_high": 0.045446552,
-      "active_ci_low": -0.0929569764,
-      "active_return_ann": -0.028277795,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "active_ci_high": -0.0134267174,
+      "active_ci_low": -0.1841031004,
+      "active_return_ann": -0.0922625899,
       "block_size": 20,
       "index": 32,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.14,
-      "sharpe_diff": -0.2044596038,
-      "sharpe_diff_ci_high": 0.1303899018,
-      "sharpe_diff_ci_low": -0.5928426239
+      "prob_sharpe_diff_gt0": 0.008,
+      "sharpe_diff": -0.4854519688,
+      "sharpe_diff_ci_high": -0.073758871,
+      "sharpe_diff_ci_low": -1.039082664
     },
     {
       "Lookback": "252d",
       "Mode": "band",
-      "Strategy": "Max Sharpe (JS)",
-      "active_ci_high": 0.0482408827,
-      "active_ci_low": -0.0921664786,
-      "active_return_ann": -0.0259875971,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "active_ci_high": -0.0086063213,
+      "active_ci_low": -0.1816224969,
+      "active_return_ann": -0.0885804178,
       "block_size": 20,
       "index": 33,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.152,
-      "sharpe_diff": -0.1915420453,
-      "sharpe_diff_ci_high": 0.1441340593,
-      "sharpe_diff_ci_low": -0.575778958
+      "prob_sharpe_diff_gt0": 0.008,
+      "sharpe_diff": -0.4677533611,
+      "sharpe_diff_ci_high": -0.0622071609,
+      "sharpe_diff_ci_low": -1.0159354278
     },
     {
       "Lookback": "expanding",
       "Mode": "monthly",
-      "Strategy": "Max Sharpe (JS)",
-      "active_ci_high": 0.1555952371,
-      "active_ci_low": -0.0303212956,
-      "active_return_ann": 0.0655368102,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "active_ci_high": 0.1764869532,
+      "active_ci_low": -0.0255819438,
+      "active_return_ann": 0.0774219006,
       "block_size": 20,
       "index": 34,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.288,
-      "sharpe_diff": -0.0835591567,
-      "sharpe_diff_ci_high": 0.2400648433,
-      "sharpe_diff_ci_low": -0.4642812571
+      "prob_sharpe_diff_gt0": 0.304,
+      "sharpe_diff": -0.086711615,
+      "sharpe_diff_ci_high": 0.2457534309,
+      "sharpe_diff_ci_low": -0.4990269149
     },
     {
       "Lookback": "expanding",
       "Mode": "band",
-      "Strategy": "Max Sharpe (JS)",
-      "active_ci_high": 0.1608114895,
-      "active_ci_low": -0.0243539657,
-      "active_return_ann": 0.0693019898,
+      "Strategy": "Mean-variance utility (gamma=4)",
+      "active_ci_high": 0.1813277587,
+      "active_ci_low": -0.0213858955,
+      "active_return_ann": 0.0810977774,
       "block_size": 20,
       "index": 35,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.318,
-      "sharpe_diff": -0.0695211331,
-      "sharpe_diff_ci_high": 0.2446340895,
-      "sharpe_diff_ci_low": -0.4464228211
-    },
-    {
-      "Lookback": "252d",
-      "Mode": "monthly",
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "active_ci_high": -0.0162545604,
-      "active_ci_low": -0.1887416909,
-      "active_return_ann": -0.0976767185,
-      "block_size": 20,
-      "index": 36,
-      "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.006,
-      "sharpe_diff": -0.5059497123,
-      "sharpe_diff_ci_high": -0.0806233037,
-      "sharpe_diff_ci_low": -1.0612270071
-    },
-    {
-      "Lookback": "252d",
-      "Mode": "band",
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "active_ci_high": -0.0144749691,
-      "active_ci_low": -0.1869341986,
-      "active_return_ann": -0.095049804,
-      "block_size": 20,
-      "index": 37,
-      "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.008,
-      "sharpe_diff": -0.4932964561,
-      "sharpe_diff_ci_high": -0.0653546679,
-      "sharpe_diff_ci_low": -1.0587552679
-    },
-    {
-      "Lookback": "expanding",
-      "Mode": "monthly",
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "active_ci_high": 0.1697693688,
-      "active_ci_low": -0.028542584,
-      "active_return_ann": 0.0720132228,
-      "block_size": 20,
-      "index": 38,
-      "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.276,
-      "sharpe_diff": -0.1001477639,
-      "sharpe_diff_ci_high": 0.2403112716,
-      "sharpe_diff_ci_low": -0.5171129974
-    },
-    {
-      "Lookback": "expanding",
-      "Mode": "band",
-      "Strategy": "Mean-variance utility (gamma=4)",
-      "active_ci_high": 0.1745449291,
-      "active_ci_low": -0.0277830499,
-      "active_return_ann": 0.073005603,
-      "block_size": 20,
-      "index": 39,
-      "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.278,
-      "sharpe_diff": -0.1026849266,
-      "sharpe_diff_ci_high": 0.2433072912,
-      "sharpe_diff_ci_low": -0.5216224315
+      "prob_sharpe_diff_gt0": 0.31,
+      "sharpe_diff": -0.0800594967,
+      "sharpe_diff_ci_high": 0.2538056562,
+      "sharpe_diff_ci_low": -0.4903092887
     },
     {
       "Lookback": "252d",
@@ -7225,7 +6885,7 @@
       "active_ci_low": -0.1151303791,
       "active_return_ann": -0.0494643473,
       "block_size": 20,
-      "index": 40,
+      "index": 36,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.318,
       "sharpe_diff": -0.0754547013,
@@ -7240,7 +6900,7 @@
       "active_ci_low": -0.1148041597,
       "active_return_ann": -0.0493275829,
       "block_size": 20,
-      "index": 41,
+      "index": 37,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.302,
       "sharpe_diff": -0.0842255972,
@@ -7255,7 +6915,7 @@
       "active_ci_low": -0.067074555,
       "active_return_ann": -0.0051690985,
       "block_size": 20,
-      "index": 42,
+      "index": 38,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.44,
       "sharpe_diff": -0.0130507679,
@@ -7270,7 +6930,7 @@
       "active_ci_low": -0.0601175596,
       "active_return_ann": 0.004185949,
       "block_size": 20,
-      "index": 43,
+      "index": 39,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.5,
       "sharpe_diff": 0.0190995879,
@@ -7285,7 +6945,7 @@
       "active_ci_low": -0.1801052461,
       "active_return_ann": -0.1117370257,
       "block_size": 20,
-      "index": 44,
+      "index": 40,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.002,
       "sharpe_diff": -0.4862284485,
@@ -7300,7 +6960,7 @@
       "active_ci_low": -0.1764900901,
       "active_return_ann": -0.1083949665,
       "block_size": 20,
-      "index": 45,
+      "index": 41,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.004,
       "sharpe_diff": -0.4666001545,
@@ -7315,7 +6975,7 @@
       "active_ci_low": -0.1883026704,
       "active_return_ann": -0.0979554713,
       "block_size": 20,
-      "index": 46,
+      "index": 42,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.034,
       "sharpe_diff": -0.4046704628,
@@ -7330,7 +6990,7 @@
       "active_ci_low": -0.1891335155,
       "active_return_ann": -0.1005464688,
       "block_size": 20,
-      "index": 47,
+      "index": 43,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.026,
       "sharpe_diff": -0.4210655511,
@@ -7345,7 +7005,7 @@
       "active_ci_low": -0.1856102949,
       "active_return_ann": -0.1248636124,
       "block_size": 20,
-      "index": 48,
+      "index": 44,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.002,
       "sharpe_diff": -0.5327080586,
@@ -7360,7 +7020,7 @@
       "active_ci_low": -0.1852242395,
       "active_return_ann": -0.124815069,
       "block_size": 20,
-      "index": 49,
+      "index": 45,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.002,
       "sharpe_diff": -0.5327370229,
@@ -7375,7 +7035,7 @@
       "active_ci_low": -0.1916593178,
       "active_return_ann": -0.1103783876,
       "block_size": 20,
-      "index": 50,
+      "index": 46,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.026,
       "sharpe_diff": -0.4461869206,
@@ -7390,7 +7050,7 @@
       "active_ci_low": -0.1887612735,
       "active_return_ann": -0.1089156081,
       "block_size": 20,
-      "index": 51,
+      "index": 47,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.03,
       "sharpe_diff": -0.437341359,
@@ -7405,7 +7065,7 @@
       "active_ci_low": -0.1394249485,
       "active_return_ann": -0.0848070494,
       "block_size": 20,
-      "index": 52,
+      "index": 48,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.01,
       "sharpe_diff": -0.3501440666,
@@ -7420,7 +7080,7 @@
       "active_ci_low": -0.137461287,
       "active_return_ann": -0.0835679158,
       "block_size": 20,
-      "index": 53,
+      "index": 49,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.01,
       "sharpe_diff": -0.3447216909,
@@ -7435,7 +7095,7 @@
       "active_ci_low": -0.1303465352,
       "active_return_ann": -0.0703641386,
       "block_size": 20,
-      "index": 54,
+      "index": 50,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.036,
       "sharpe_diff": -0.2456622287,
@@ -7450,7 +7110,7 @@
       "active_ci_low": -0.132271874,
       "active_return_ann": -0.0716872503,
       "block_size": 20,
-      "index": 55,
+      "index": 51,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.034,
       "sharpe_diff": -0.2526840925,
@@ -7465,7 +7125,7 @@
       "active_ci_low": -0.1125843591,
       "active_return_ann": -0.062333688,
       "block_size": 20,
-      "index": 56,
+      "index": 52,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.062,
       "sharpe_diff": -0.1996372716,
@@ -7480,7 +7140,7 @@
       "active_ci_low": -0.1084366187,
       "active_return_ann": -0.0574565662,
       "block_size": 20,
-      "index": 57,
+      "index": 53,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.096,
       "sharpe_diff": -0.1718735692,
@@ -7495,7 +7155,7 @@
       "active_ci_low": -0.1223049151,
       "active_return_ann": -0.066565962,
       "block_size": 20,
-      "index": 58,
+      "index": 54,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.052,
       "sharpe_diff": -0.2203425765,
@@ -7510,7 +7170,7 @@
       "active_ci_low": -0.1142427062,
       "active_return_ann": -0.0601540863,
       "block_size": 20,
-      "index": 59,
+      "index": 55,
       "n_draws": 500,
       "prob_sharpe_diff_gt0": 0.09,
       "sharpe_diff": -0.1818311445,
@@ -7521,61 +7181,61 @@
       "Lookback": "252d",
       "Mode": "monthly",
       "Strategy": "Resampled MS",
-      "active_ci_high": 0.0305188808,
-      "active_ci_low": -0.062091297,
-      "active_return_ann": -0.0191714119,
+      "active_ci_high": 0.0274376891,
+      "active_ci_low": -0.0668115401,
+      "active_return_ann": -0.0241843749,
       "block_size": 20,
-      "index": 60,
+      "index": 56,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.224,
-      "sharpe_diff": -0.0938800698,
-      "sharpe_diff_ci_high": 0.1428589062,
-      "sharpe_diff_ci_low": -0.3553877616
+      "prob_sharpe_diff_gt0": 0.208,
+      "sharpe_diff": -0.1043391134,
+      "sharpe_diff_ci_high": 0.1470144511,
+      "sharpe_diff_ci_low": -0.3525205951
     },
     {
       "Lookback": "252d",
       "Mode": "band",
       "Strategy": "Resampled MS",
-      "active_ci_high": 0.0314712766,
-      "active_ci_low": -0.0617327524,
-      "active_return_ann": -0.0184072054,
+      "active_ci_high": 0.028864028,
+      "active_ci_low": -0.0667125811,
+      "active_return_ann": -0.0235821539,
       "block_size": 20,
-      "index": 61,
+      "index": 57,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.236,
-      "sharpe_diff": -0.0898301146,
-      "sharpe_diff_ci_high": 0.1475270321,
-      "sharpe_diff_ci_low": -0.3449480926
+      "prob_sharpe_diff_gt0": 0.214,
+      "sharpe_diff": -0.1008783429,
+      "sharpe_diff_ci_high": 0.1462649573,
+      "sharpe_diff_ci_low": -0.3467213411
     },
     {
       "Lookback": "expanding",
       "Mode": "monthly",
       "Strategy": "Resampled MS",
-      "active_ci_high": 0.1126014029,
-      "active_ci_low": -0.0116429714,
-      "active_return_ann": 0.0487643651,
+      "active_ci_high": 0.1067464009,
+      "active_ci_low": -0.0146447239,
+      "active_return_ann": 0.0435397787,
       "block_size": 20,
-      "index": 62,
+      "index": 58,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.546,
-      "sharpe_diff": 0.0221589303,
-      "sharpe_diff_ci_high": 0.2822429219,
-      "sharpe_diff_ci_low": -0.2736898069
+      "prob_sharpe_diff_gt0": 0.59,
+      "sharpe_diff": 0.0310073866,
+      "sharpe_diff_ci_high": 0.2861518184,
+      "sharpe_diff_ci_low": -0.2608929255
     },
     {
       "Lookback": "expanding",
       "Mode": "band",
       "Strategy": "Resampled MS",
-      "active_ci_high": 0.1136796459,
-      "active_ci_low": -0.0090421169,
-      "active_return_ann": 0.050468453,
+      "active_ci_high": 0.1065850658,
+      "active_ci_low": -0.0125034787,
+      "active_return_ann": 0.0450278418,
       "block_size": 20,
-      "index": 63,
+      "index": 59,
       "n_draws": 500,
-      "prob_sharpe_diff_gt0": 0.586,
-      "sharpe_diff": 0.0307561334,
-      "sharpe_diff_ci_high": 0.2920031672,
-      "sharpe_diff_ci_low": -0.2718483329
+      "prob_sharpe_diff_gt0": 0.6,
+      "sharpe_diff": 0.037010358,
+      "sharpe_diff_ci_high": 0.2864112029,
+      "sharpe_diff_ci_low": -0.2669185325
     }
   ],
   "snapshot_date": "2026-12-19",

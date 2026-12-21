@@ -893,6 +893,35 @@ def cardinality_min_variance_weights(
     }
 
 
+WALK_FORWARD_STRATEGIES = (
+    "Equal weight",
+    "Min variance",
+    "Min variance cap 25%",
+    "Risk parity",
+    "HRP",
+    "HCP",
+    "Max diversification",
+    "Min correlation",
+    "Max Sharpe (JS)",
+    "Mean-variance utility (gamma=4)",
+    "Fractional Kelly (50%)",
+    "CVaR 99%",
+    "CVaR 95%",
+    "CVaR 99% regularized",
+    "Sector-neutral risk parity",
+    "Resampled MS",
+)
+
+
+def _risk_free_known_at(history: pd.DataFrame, context: "StrategyContext") -> float:
+    """Return the annual risk-free rate observed on or before the history end."""
+    rate_series = context.risk_free_annual_series.sort_index()
+    known = rate_series.loc[: history.index[-1]].dropna()
+    if known.empty:
+        raise ValueError("No risk-free rate observation on or before the rebalance date.")
+    return float(known.iloc[-1])
+
+
 def strategy_weights(
     name: str,
     history: pd.DataFrame,
@@ -918,32 +947,20 @@ def strategy_weights(
         return max_diversification_weights(cov, max_weight=context.max_weight)
     if name == "Min correlation":
         return min_correlation_weights(corr, max_weight=context.max_weight)
-    if name == "Black-Litterman":
-        market = context.market_weights.reindex(assets).fillna(0.0)
-        scores = context.score_z.reindex(assets).fillna(0.0)
-        weights, _, _ = black_litterman_score_weights(
-            cov,
-            risk_free_rate=context.risk_free_annual,
-            market_weights=market,
-            score_z=scores,
-            risk_aversion=context.bl_risk_aversion,
-            tau=context.bl_tau,
-            view_confidence=context.bl_confidence,
-            tilt_scale=context.bl_tilt_scale,
-            max_weight=context.max_weight,
-        )
-        return weights
     if name == "Max Sharpe (JS)":
         means = james_stein_expected_returns(history)
         return max_sharpe_weights(
-            means, cov, context.risk_free_annual, max_weight=context.max_weight
+            means,
+            cov,
+            _risk_free_known_at(history, context),
+            max_weight=context.max_weight,
         )
     if name == "Mean-variance utility (gamma=4)":
         means = james_stein_expected_returns(history)
         return mean_variance_utility_weights(
             means,
             cov,
-            context.risk_free_annual,
+            _risk_free_known_at(history, context),
             gamma=4.0,
             max_weight=context.max_weight,
             allow_cash=True,
@@ -984,7 +1001,7 @@ def strategy_weights(
     if name == "Resampled MS":
         mean_weights, _ = resampled_max_sharpe_weights(
             history,
-            risk_free_rate=context.risk_free_annual,
+            risk_free_rate=_risk_free_known_at(history, context),
             n_draws=context.resample_draws,
             block_size=context.resample_block,
             max_weight=context.max_weight,
@@ -999,10 +1016,8 @@ def strategy_weights(
 class StrategyContext:
     """Static, documented inputs shared by all strategy weight functions."""
 
-    risk_free_annual: float
+    risk_free_annual_series: pd.Series
     risk_free_daily: pd.Series
-    market_weights: pd.Series
-    score_z: pd.Series
     sectors: pd.Series
     market_returns: pd.Series | None = None
     equity_risk_premium: float = 0.05
@@ -1010,10 +1025,6 @@ class StrategyContext:
     minvar_cap: float = 0.25
     max_leverage: float = 1.30
     borrow_spread: float = 0.015
-    bl_risk_aversion: float = 2.5
-    bl_tau: float = 0.05
-    bl_confidence: float = 0.35
-    bl_tilt_scale: float = 0.01
     hcp_clusters: int = 3
     cvar_reg_max_weight: float = 0.25
     cvar_reg_min_weight: float = 0.02
