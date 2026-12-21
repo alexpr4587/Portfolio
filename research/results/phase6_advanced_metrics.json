@@ -4438,7 +4438,7 @@
         "converged": true,
         "index": 3,
         "seed": 3,
-        "test_loglik": -2016.4734010175,
+        "test_loglik": -2016.4734010174,
         "train_loglik": -1683.1147130653
       },
       {
@@ -4535,7 +4535,7 @@
         "index": 15,
         "seed": 15,
         "test_loglik": -1630.6933007406,
-        "train_loglik": -1162.0049664885
+        "train_loglik": -1162.0049664884
       },
       {
         "bic": 2577.4074865086,

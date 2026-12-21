@@ -249,11 +249,11 @@ they read. They are not independent evidence.
 
 **Results:**
 
-- Tests: **30 passed** in 8.66s.
+- Tests: **31 passed** in 8.84s.
 - Full notebook run: **all 7 notebooks passed**, with zero error outputs and the
   frozen `2026-12-19` snapshot.
-- Runtimes: Phase 1 14.45s, Phase 2 9.11s, Phase 4 8.09s, Phase 6 1762.44s,
-  Phase 3 713.26s, Phase 5 95.31s, master 6.22s.
+- Runtimes: Phase 1 14.52s, Phase 2 9.21s, Phase 4 8.13s, Phase 6 1867.01s,
+  Phase 3 703.15s, Phase 5 95.83s, master 6.25s.
 - `docs/build_docs.py --check`: **ALL COMPANIONS MATCH**.
 - `docs/build_readme.py`: **Wrote README.md**.
 - `scripts/check_consistency.py`: **PASSED (0 errors)**.
@@ -289,6 +289,7 @@ fail their out-of-sample tests.
 | 2 | `a3c4eab` | Run research notebooks in dependency order |
 | 3 | `1842f55` | Remove look-ahead bias from Phase 5 walk-forward backtest |
 | 4 | `1c3c4a6` | Fix Phase 6 neural target scaling and training sanity check |
+| 4 follow-up | `8108e2d` | Configurable zero-init output and training-MSE check for Phase 6 neural models |
 | 5 | `7c3c7ab` | Fix generated phase companions and README results |
 | 5 follow-up | `f5f172a` | Align generated companion number formatting with consistency checks |
 | 6 | `4081d1e` | Final clean run of research notebook stack |
