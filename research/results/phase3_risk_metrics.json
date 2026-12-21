@@ -1627,8 +1627,8 @@
       "normal_VaR_99_1D": 0.06075567673537053
     },
     "Correlation spike \u2014 Phase 6 artifact phase6_regime_cov.parquet (high_vol regime correlation)": {
-      "annualised_vol": 0.26616983066115046,
-      "normal_VaR_99_1D": 0.03900616163373927
+      "annualised_vol": 0.2661698306611502,
+      "normal_VaR_99_1D": 0.039006161633739225
     }
   },
   "stress_table": {
