@@ -1626,9 +1626,9 @@
       "annualised_vol": 0.41458394035801294,
       "normal_VaR_99_1D": 0.06075567673537053
     },
-    "Correlation spike \u2014 documented constant 0.75 (Phase 6 regime covariance not available)": {
-      "annualised_vol": 0.2629040076587816,
-      "normal_VaR_99_1D": 0.03852756787432948
+    "Correlation spike \u2014 Phase 6 artifact phase6_regime_cov.parquet (high_vol regime correlation)": {
+      "annualised_vol": 0.26616983066115046,
+      "normal_VaR_99_1D": 0.03900616163373927
     }
   },
   "stress_table": {
@@ -1662,9 +1662,5 @@
       "research_book_max_dd": -0.11824138245801818,
       "spy_return": -0.06487087105640965
     }
-  },
-  "doc_claims": {
-    "total_exit_cost": 7272.73,
-    "total_exit_cost_pct": 0.0007
   }
 }
