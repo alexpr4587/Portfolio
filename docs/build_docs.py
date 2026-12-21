@@ -77,7 +77,7 @@ def pct(value, digits=2):
 def pct_points(value, digits=2):
     if value is None:
         return NA
-    return f"{value:.{digits}f}%"
+    return f"{value:.{digits}f}"
 
 
 def ratio(value, digits=2):
@@ -89,7 +89,7 @@ def ratio(value, digits=2):
 def number(value, digits=2):
     if value is None:
         return NA
-    return f"{value:,.{digits}f}"
+    return f"{value:.{digits}f}"
 
 
 def signed(value, digits=3):
@@ -1373,7 +1373,7 @@ def render_phase6(data):
         )
         + "\n\n### Volatility models (all models)\n\n"
         + table(
-            ["Model", "Avg annualised forecast vol", "Variance MSE", "QLIKE", "DM p (MSE vs EWMA)", "DM p (QLIKE vs EWMA)", "Subperiod wins (MSE vs EWMA)"],
+            ["Model", "Avg annualised forecast vol (%)", "Variance MSE", "QLIKE", "DM p (MSE vs EWMA)", "DM p (QLIKE vs EWMA)", "Subperiod wins (MSE vs EWMA)"],
             [
                 [
                     row["model"],
@@ -1389,7 +1389,7 @@ def render_phase6(data):
         )
         + "\n\n"
         + table(
-            ["Asset", "Model", "Observations", "Avg annualised forecast vol", "Variance MSE", "QLIKE"],
+            ["Asset", "Model", "Observations", "Avg annualised forecast vol (%)", "Variance MSE", "QLIKE"],
             [
                 [
                     row["asset"],

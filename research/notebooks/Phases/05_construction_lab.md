@@ -17,7 +17,7 @@ Phase 5 turns forecasts and covariance into weights, then tests constraints, tra
 | HCP clusters / cardinality k | 3 / 4 |
 | Backtest start / primary lookback / mode | 2019-01-01 / 252d / monthly |
 | Cost grid bps | 10, 25, 50, 100 |
-| Liquidity portfolio value | 10,000,000 |
+| Liquidity portfolio value | 10000000 |
 | Liquidity participation / impact coefficient | 20% / 0.1 |
 
 ### Step-by-step process

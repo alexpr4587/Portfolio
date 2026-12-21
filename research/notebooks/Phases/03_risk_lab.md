@@ -18,7 +18,7 @@ Phase 3 asks how the book can lose money, in what size, in what conditions, and 
 | CF invalid rule | \|z_CF\| > 4.0 |
 | Rate factors | ^IRX (3-month) preferred, ^TNX (10-year) fallback |
 | Factor proxies | MKT=SPY-rf, SMB=IWM-SPY, HML=IWD-IWF, QUAL=QUAL-SPY, LOWVOL=USMV-SPY |
-| Liquidity portfolio value | 10,000,000 |
+| Liquidity portfolio value | 10000000 |
 | Liquidity participation | 20% |
 
 ### Step-by-step process
@@ -144,7 +144,7 @@ Phase 3 asks how the book can lose money, in what size, in what conditions, and 
 
 | Metric | Value |
 | --- | --- |
-| Total exit cost | 7,272.73 |
+| Total exit cost | 7272.73 |
 | Total exit cost pct | 0.07% |
 | Liquidity-adjusted VaR 99% | 3.66% |
 | Liquidity-adjusted ES 99% | 5.21% |

@@ -12,7 +12,7 @@ Phase 1 is the tracking layer: positions, values, external cash flows, time-weig
 | Price window | 2019-01-02 -> 2026-12-18 |
 | Trading days | 2,003 |
 | Latest risk-free rate (as-of) | 4.290% on 2026-12-18 |
-| Initial capital | 100,000 |
+| Initial capital | 100000 |
 | External flows | 2021-01-04: +10,000, 2023-01-03: +5,000, 2024-06-03: -8,000 |
 | Canonical deposit policy | invest deposits at next close |
 | Universe | AAPL, HD, JNJ, JPM, MSFT, NVDA, PG, XOM |
@@ -47,8 +47,8 @@ Phase 1 is the tracking layer: positions, values, external cash flows, time-weig
 
 | Metric | Buy-and-hold book | SPY |
 | --- | --- | --- |
-| Final NAV | 939,657.95 | n/a |
-| Net external flows | 7,000.00 | n/a |
+| Final NAV | 939657.95 | n/a |
+| Net external flows | 7000.00 | n/a |
 | TWR | 790.67% | n/a |
 | MWR / XIRR | 31.60% | n/a |
 | Annualised return | 31.67% | 16.07% |
@@ -58,19 +58,19 @@ Phase 1 is the tracking layer: positions, values, external cash flows, time-weig
 
 | Policy | Ending NAV | Annualised return | Volatility | Sharpe | Max drawdown | Max cash weight |
 | --- | --- | --- | --- | --- | --- | --- |
-| Invest deposits at next close | 939,658 | 31.67% | 29.78% | 0.98 | -35.54% | 4.45% |
-| Retain deposits in cash | 911,004 | 31.16% | 29.58% | 0.97 | -35.62% | 5.89% |
+| Invest deposits at next close | 939658 | 31.67% | 29.78% | 0.98 | -35.54% | 4.45% |
+| Retain deposits in cash | 911004 | 31.16% | 29.58% | 0.97 | -35.62% | 5.89% |
 
 | Ticker | Shares | Price | Market value | Weight |
 | --- | --- | --- | --- | --- |
-| NVDA | 3,657.26 | 141.22 | 516,478 | 54.96% |
-| AAPL | 497.02 | 337.76 | 167,872 | 17.87% |
-| MSFT | 202.29 | 452.15 | 91,467 | 9.73% |
-| JPM | 163.85 | 304.23 | 49,850 | 5.31% |
-| XOM | 235.49 | 154.31 | 36,339 | 3.87% |
-| JNJ | 106.65 | 254.11 | 27,100 | 2.88% |
-| HD | 76.09 | 332.20 | 25,278 | 2.69% |
-| PG | 145.02 | 174.28 | 25,274 | 2.69% |
+| NVDA | 3657.26 | 141.22 | 516478 | 54.96% |
+| AAPL | 497.02 | 337.76 | 167872 | 17.87% |
+| MSFT | 202.29 | 452.15 | 91467 | 9.73% |
+| JPM | 163.85 | 304.23 | 49850 | 5.31% |
+| XOM | 235.49 | 154.31 | 36339 | 3.87% |
+| JNJ | 106.65 | 254.11 | 27100 | 2.88% |
+| HD | 76.09 | 332.20 | 25278 | 2.69% |
+| PG | 145.02 | 174.28 | 25274 | 2.69% |
 
 | Book / window | Annualised return | Annualised volatility | Sharpe (dynamic rf) | Maximum drawdown |
 | --- | --- | --- | --- | --- |
