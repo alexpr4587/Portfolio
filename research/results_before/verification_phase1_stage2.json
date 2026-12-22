@@ -1,0 +1,20 @@
+{
+  "stage": "phase1_stage2",
+  "checks": {
+    "pytest": "PASS (4 passed)",
+    "phase1_notebook_offline_execution": "PASS (30 cells: 14 code, 16 markdown; 0 error outputs; all code cells executed)",
+    "results_json_deterministic_rerun": "PASS (byte-identical)",
+    "notebook_outputs_deterministic_rerun": "PASS (identical outputs; only cell execution timestamp metadata differs)",
+    "docs_build_numbers_check": "PASS (empty diff, 0 bytes)",
+    "stale_phrase_scan": "PASS (no fixed 2%, partial/planned stale claims in Phase 1 markdown cells or companion)",
+    "phase1_reconciliation": {
+      "carino_cumulative_twr": 7.906664294543155,
+      "carino_sum": 7.906664294543169,
+      "carino_max_reconciliation_error": 1.4210854715202004e-14,
+      "arithmetic_daily_sum": 2.5390061286773165,
+      "arithmetic_note": "sum of daily returns, does NOT equal cumulative return",
+      "brinson_reconciliation_error_max": 2.8353828313010254e-10,
+      "factor_reconciliation_error": 0.0
+    }
+  }
+}

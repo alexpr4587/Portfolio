@@ -1,0 +1,1557 @@
+{
+  "arithmetic_attribution": {
+    "asset": [
+      {
+        "name": "NVDA",
+        "sum_daily_returns": 1.4077669190774045
+      },
+      {
+        "name": "AAPL",
+        "sum_daily_returns": 0.46918177289342006
+      },
+      {
+        "name": "MSFT",
+        "sum_daily_returns": 0.3282547077279283
+      },
+      {
+        "name": "JPM",
+        "sum_daily_returns": 0.09774971123174078
+      },
+      {
+        "name": "HD",
+        "sum_daily_returns": 0.08390651952465134
+      },
+      {
+        "name": "PG",
+        "sum_daily_returns": 0.06230528251556813
+      },
+      {
+        "name": "XOM",
+        "sum_daily_returns": 0.0514134920974659
+      },
+      {
+        "name": "JNJ",
+        "sum_daily_returns": 0.03842419192096707
+      },
+      {
+        "name": "CASH",
+        "sum_daily_returns": 3.531688170410922e-06
+      }
+    ],
+    "cumulative_twr": 7.906664294543155,
+    "note": "sum of daily returns, does NOT equal cumulative return",
+    "sector": [
+      {
+        "name": "Technology",
+        "sum_daily_returns": 2.205203399698753
+      },
+      {
+        "name": "Financial Services",
+        "sum_daily_returns": 0.09774971123174078
+      },
+      {
+        "name": "Consumer Cyclical",
+        "sum_daily_returns": 0.08390651952465134
+      },
+      {
+        "name": "Consumer Defensive",
+        "sum_daily_returns": 0.06230528251556813
+      },
+      {
+        "name": "Energy",
+        "sum_daily_returns": 0.0514134920974659
+      },
+      {
+        "name": "Healthcare",
+        "sum_daily_returns": 0.03842419192096707
+      },
+      {
+        "name": "Cash",
+        "sum_daily_returns": 3.531688170410922e-06
+      }
+    ],
+    "sum": 2.5390061286773165
+  },
+  "book_comparison": [
+    {
+      "annualised_return": 0.3166940504917666,
+      "annualised_vol": 0.2978023874593835,
+      "book": "Buy & hold (2019+, flows)",
+      "max_drawdown": -0.3554240650489924,
+      "sharpe": 0.9815406193308036
+    },
+    {
+      "annualised_return": 0.26834418675311844,
+      "annualised_vol": 0.20842733101435598,
+      "book": "Rebalanced daily (2019+)",
+      "max_drawdown": -0.3216449319124941,
+      "sharpe": 1.1151046452727802
+    },
+    {
+      "annualised_return": 0.20831043904024815,
+      "annualised_vol": 0.2072732868531,
+      "book": "Rebalanced daily (2005+ full history)",
+      "max_drawdown": -0.4836408204697058,
+      "sharpe": 0.9323125121664729
+    },
+    {
+      "annualised_return": 0.2053088872887867,
+      "annualised_vol": 0.20608385937029136,
+      "book": "Rebalanced monthly (2005+ full history)",
+      "max_drawdown": -0.49535873487389104,
+      "sharpe": 0.9244591730438012
+    }
+  ],
+  "brinson_fachler": {
+    "monthly": [
+      {
+        "active_return": -0.00030561146710684356,
+        "allocation": 0.00019294523616520054,
+        "benchmark_return": 0.05091578521089913,
+        "interaction": -5.5810963319893604e-05,
+        "month": "2019-01",
+        "portfolio_return": 0.050610173743792286,
+        "reconciliation_error": 1.4604203263379745e-16,
+        "selection": -0.0004427457399520045
+      },
+      {
+        "active_return": 0.006471630407195159,
+        "allocation": 0.007439888929816922,
+        "benchmark_return": 0.040698562285106,
+        "interaction": -0.00028260655386908625,
+        "month": "2019-02",
+        "portfolio_return": 0.04717019269230116,
+        "reconciliation_error": -3.165870343657673e-16,
+        "selection": -0.0006856519687529939
+      },
+      {
+        "active_return": 0.00469349865694408,
+        "allocation": 0.009183125367396208,
+        "benchmark_return": 0.053625762216202126,
+        "interaction": -0.0005978597838887055,
+        "month": "2019-03",
+        "portfolio_return": 0.058319260873146206,
+        "reconciliation_error": 3.434752482434078e-16,
+        "selection": -0.0038917669265630785
+      },
+      {
+        "active_return": -0.007569113463182897,
+        "allocation": -0.008754374008370707,
+        "benchmark_return": 0.0643213816346021,
+        "interaction": 0.0009657478571125379,
+        "month": "2019-04",
+        "portfolio_return": 0.05675226817141921,
+        "reconciliation_error": 3.7990444123892075e-16,
+        "selection": 0.00021951268807565103
+      },
+      {
+        "active_return": 0.00027200563847261383,
+        "allocation": -0.005614302960287773,
+        "benchmark_return": -0.10136704839658327,
+        "interaction": 0.0006867750051595241,
+        "month": "2019-05",
+        "portfolio_return": -0.10109504275811065,
+        "reconciliation_error": 5.686640394686471e-16,
+        "selection": 0.005199533593601431
+      },
+      {
+        "active_return": -0.000869408424499854,
+        "allocation": 0.005987310002937215,
+        "benchmark_return": 0.10146000030513298,
+        "interaction": -0.0012112054950696239,
+        "month": "2019-06",
+        "portfolio_return": 0.10059059188063313,
+        "reconciliation_error": -6.136584296267955e-17,
+        "selection": -0.005645512932367506
+      },
+      {
+        "active_return": 0.0034051244680130474,
+        "allocation": 0.0035933666874005004,
+        "benchmark_return": 0.025079117095340893,
+        "interaction": 0.00019602417276604525,
+        "month": "2019-07",
+        "portfolio_return": 0.02848424156335394,
+        "reconciliation_error": 7.710845850716908e-16,
+        "selection": -0.00038426639215272736
+      },
+      {
+        "active_return": -0.0006595901742089145,
+        "allocation": -0.00030118777955432893,
+        "benchmark_return": -0.004243502202940562,
+        "interaction": 0.00024301050167162833,
+        "month": "2019-08",
+        "portfolio_return": -0.004903092377149476,
+        "reconciliation_error": 1.207801220148852e-16,
+        "selection": -0.0006014128963260932
+      },
+      {
+        "active_return": -0.0006266972739485399,
+        "allocation": -0.0003365890355466165,
+        "benchmark_return": 0.03837472817194593,
+        "interaction": 0.00016342582667593498,
+        "month": "2019-09",
+        "portfolio_return": 0.03774803089799739,
+        "reconciliation_error": 1.3053794156725473e-16,
+        "selection": -0.0004535340650777279
+      },
+      {
+        "active_return": -0.003799785965572497,
+        "allocation": 0.0014706678357923858,
+        "benchmark_return": 0.058376912129417965,
+        "interaction": -0.0009377391484384911,
+        "month": "2019-10",
+        "portfolio_return": 0.05457712616384547,
+        "reconciliation_error": 6.635317295611287e-17,
+        "selection": -0.0043327146529263255
+      },
+      {
+        "active_return": 0.0020332990899451994,
+        "allocation": 0.0034877757563069834,
+        "benchmark_return": 0.039215353951746364,
+        "interaction": -0.00011472065852235817,
+        "month": "2019-11",
+        "portfolio_return": 0.04124865304169156,
+        "reconciliation_error": 2.8579569266717897e-16,
+        "selection": -0.00133975600783914
+      },
+      {
+        "active_return": 0.0023868907576583206,
+        "allocation": 0.0026484017773258737,
+        "benchmark_return": 0.05388374135689864,
+        "interaction": 1.1165097066416745e-06,
+        "month": "2019-12",
+        "portfolio_return": 0.05627063211455696,
+        "reconciliation_error": -2.1250362580715887e-17,
+        "selection": -0.00026262752937421604
+      },
+      {
+        "active_return": 0.004583003180944876,
+        "allocation": 0.003347288918698441,
+        "benchmark_return": 0.016407467474710304,
+        "interaction": 0.00044096806688553316,
+        "month": "2020-01",
+        "portfolio_return": 0.02099047065565518,
+        "reconciliation_error": 3.885780586188048e-16,
+        "selection": 0.0007947461953612896
+      },
+      {
+        "active_return": -0.002094105960568672,
+        "allocation": 0.012572991061299723,
+        "benchmark_return": -0.056995766709140326,
+        "interaction": -0.0031585501214612204,
+        "month": "2020-02",
+        "portfolio_return": -0.059089872669709,
+        "reconciliation_error": 6.231994087446679e-16,
+        "selection": -0.011508546900406551
+      },
+      {
+        "active_return": 0.01333403726695602,
+        "allocation": 0.018545840739835312,
+        "benchmark_return": -0.0918168183113167,
+        "interaction": 0.002783024253044834,
+        "month": "2020-03",
+        "portfolio_return": -0.07848278104436068,
+        "reconciliation_error": -3.5735303605122226e-16,
+        "selection": -0.007994827725924483
+      },
+      {
+        "active_return": 0.0036936718809344182,
+        "allocation": 0.002954270141739313,
+        "benchmark_return": 0.12928813633467093,
+        "interaction": 0.00027405264634306197,
+        "month": "2020-04",
+        "portfolio_return": 0.13298180821560535,
+        "reconciliation_error": 1.947227101783966e-16,
+        "selection": 0.00046534909285223794
+      },
+      {
+        "active_return": 0.0079817788905613,
+        "allocation": 0.014968958883826792,
+        "benchmark_return": 0.0646827442973049,
+        "interaction": -0.001435464061615599,
+        "month": "2020-05",
+        "portfolio_return": 0.0726645231878662,
+        "reconciliation_error": 5.100087019371813e-16,
+        "selection": -0.005551715931649384
+      },
+      {
+        "active_return": 0.030126806191276487,
+        "allocation": 0.030133488494665545,
+        "benchmark_return": 0.03671764069427376,
+        "interaction": -0.0005711348522541469,
+        "month": "2020-06",
+        "portfolio_return": 0.06684444688555025,
+        "reconciliation_error": 3.157196726277789e-16,
+        "selection": 0.0005644525488654043
+      },
+      {
+        "active_return": 0.014362507425229723,
+        "allocation": 0.013078641771781432,
+        "benchmark_return": 0.06699498081575249,
+        "interaction": 0.0005145614690615874,
+        "month": "2020-07",
+        "portfolio_return": 0.08135748824098221,
+        "reconciliation_error": -7.632783294297951e-17,
+        "selection": 0.0007693041843866281
+      },
+      {
+        "active_return": 0.035942706903511826,
+        "allocation": 0.03603920565733427,
+        "benchmark_return": 0.1105326438613468,
+        "interaction": -0.0010982970396055272,
+        "month": "2020-08",
+        "portfolio_return": 0.14647535076485863,
+        "reconciliation_error": 4.579669976578771e-16,
+        "selection": 0.0010017982857835424
+      },
+      {
+        "active_return": -0.0071006997693808735,
+        "allocation": -0.004058330251798287,
+        "benchmark_return": -0.04167057840042477,
+        "interaction": -0.0007148394811911779,
+        "month": "2020-09",
+        "portfolio_return": -0.04877127816980564,
+        "reconciliation_error": -2.3592239273284576e-16,
+        "selection": -0.0023275300363916444
+      },
+      {
+        "active_return": -0.010347314060105417,
+        "allocation": -0.00903654645557433,
+        "benchmark_return": -0.03838322215631046,
+        "interaction": -0.00026970255784431564,
+        "month": "2020-10",
+        "portfolio_return": -0.048730536216415876,
+        "reconciliation_error": 5.637851296924623e-16,
+        "selection": -0.0010410650466862082
+      },
+      {
+        "active_return": -0.012648498955417461,
+        "allocation": -0.012657290606574853,
+        "benchmark_return": 0.09173396619244216,
+        "interaction": 0.0028013404470076638,
+        "month": "2020-11",
+        "portfolio_return": 0.0790854672370247,
+        "reconciliation_error": 7.4593109467002705e-16,
+        "selection": -0.002792548795849527
+      },
+      {
+        "active_return": -0.0011383364590473594,
+        "allocation": -0.003465155151001368,
+        "benchmark_return": 0.04346953239482797,
+        "interaction": 0.001628309987829116,
+        "month": "2020-12",
+        "portfolio_return": 0.04233119593578061,
+        "reconciliation_error": 9.076940588048643e-16,
+        "selection": 0.0006985087041258003
+      },
+      {
+        "active_return": -0.006208616389711156,
+        "allocation": -0.0030819946004372887,
+        "benchmark_return": 0.013738219030566715,
+        "interaction": -0.0008408233574234945,
+        "month": "2021-01",
+        "portfolio_return": 0.007529602640855559,
+        "reconciliation_error": -2.7755575615628914e-17,
+        "selection": -0.0022857984318504
+      },
+      {
+        "active_return": -0.017861282284692734,
+        "allocation": -0.010592586504281748,
+        "benchmark_return": 0.020342315337588887,
+        "interaction": -0.00010854863131649454,
+        "month": "2021-02",
+        "portfolio_return": 0.0024810330528961533,
+        "reconciliation_error": 6.591949208711867e-16,
+        "selection": -0.007160147149093831
+      },
+      {
+        "active_return": -0.018318497174029197,
+        "allocation": -0.016729105162448337,
+        "benchmark_return": 0.044023195681514776,
+        "interaction": 0.0005140397861017493,
+        "month": "2021-03",
+        "portfolio_return": 0.02570469850748558,
+        "reconciliation_error": -2.3592239273284576e-16,
+        "selection": -0.0021034317976828453
+      },
+      {
+        "active_return": 0.016143934742703557,
+        "allocation": 0.017863936529206443,
+        "benchmark_return": 0.048326981809574766,
+        "interaction": -0.0007026417867714377,
+        "month": "2021-04",
+        "portfolio_return": 0.06447091655227832,
+        "reconciliation_error": 1.2836953722228372e-16,
+        "selection": -0.00101735999973132
+      },
+      {
+        "active_return": -0.009500788006262403,
+        "allocation": -0.007413694326343995,
+        "benchmark_return": 0.022704214365917616,
+        "interaction": -0.0001613814527193849,
+        "month": "2021-05",
+        "portfolio_return": 0.013203426359655213,
+        "reconciliation_error": -1.3357370765021415e-16,
+        "selection": -0.001925712227199157
+      },
+      {
+        "active_return": 0.0410852564707479,
+        "allocation": 0.041839029668281146,
+        "benchmark_return": 0.049813756405570175,
+        "interaction": 0.0009435444111820645,
+        "month": "2021-06",
+        "portfolio_return": 0.09089901287631807,
+        "reconciliation_error": -6.800116025829084e-16,
+        "selection": -0.0016973176087159917
+      },
+      {
+        "active_return": 0.00031576666353705374,
+        "allocation": 0.003282217839926755,
+        "benchmark_return": 0.021287967955644693,
+        "interaction": -0.0008344369377500567,
+        "month": "2021-07",
+        "portfolio_return": 0.021603734619181747,
+        "reconciliation_error": -1.6458188978329957e-16,
+        "selection": -0.002132014238639809
+      },
+      {
+        "active_return": 0.01711805872929576,
+        "allocation": 0.016297551353486345,
+        "benchmark_return": 0.04524005922498916,
+        "interaction": 0.00026905101339185037,
+        "month": "2021-08",
+        "portfolio_return": 0.06235811795428492,
+        "reconciliation_error": -3.608224830031759e-16,
+        "selection": 0.0005514563624172074
+      },
+      {
+        "active_return": -0.016733906966656956,
+        "allocation": -0.01584152025741381,
+        "benchmark_return": -0.032013338826858126,
+        "interaction": 0.00011312700087862011,
+        "month": "2021-09",
+        "portfolio_return": -0.04874724579351508,
+        "reconciliation_error": 3.3306690738754696e-16,
+        "selection": -0.001005513710121432
+      },
+      {
+        "active_return": 0.02919077601506341,
+        "allocation": 0.028949595964206397,
+        "benchmark_return": 0.09947754816259487,
+        "interaction": -0.0002946990064460291,
+        "month": "2021-10",
+        "portfolio_return": 0.12866832417765828,
+        "reconciliation_error": -2.740863092043355e-16,
+        "selection": 0.000535879057302771
+      },
+      {
+        "active_return": 0.05486425479816844,
+        "allocation": 0.044254052075974465,
+        "benchmark_return": 0.04615449347257098,
+        "interaction": 0.004753139276900073,
+        "month": "2021-11",
+        "portfolio_return": 0.10101874827073942,
+        "reconciliation_error": 1.0408340855860843e-16,
+        "selection": 0.005857063445294005
+      },
+      {
+        "active_return": -0.0279075284894278,
+        "allocation": -0.015324054855959226,
+        "benchmark_return": 0.02848664993674944,
+        "interaction": -0.0035995897339105485,
+        "month": "2021-12",
+        "portfolio_return": 0.00057912144732164,
+        "reconciliation_error": 3.0531133177191805e-16,
+        "selection": -0.008983883899557723
+      },
+      {
+        "active_return": -0.019848521687314213,
+        "allocation": -0.01090886635466263,
+        "benchmark_return": -0.052787729403063643,
+        "interaction": -0.0027837641096078486,
+        "month": "2022-01",
+        "portfolio_return": -0.07263625109037786,
+        "reconciliation_error": 9.367506770274758e-17,
+        "selection": -0.006155891223043639
+      },
+      {
+        "active_return": 0.009562737579068115,
+        "allocation": 0.00930650682832691,
+        "benchmark_return": -0.04608258708951363,
+        "interaction": 0.0010888234783264037,
+        "month": "2022-02",
+        "portfolio_return": -0.03651984951044551,
+        "reconciliation_error": -1.0408340855860843e-17,
+        "selection": -0.0008325927275852097
+      },
+      {
+        "active_return": 0.024766399660499625,
+        "allocation": 0.02107986799432013,
+        "benchmark_return": 0.028232909817369947,
+        "interaction": 0.0011326866628006487,
+        "month": "2022-03",
+        "portfolio_return": 0.05299930947786957,
+        "reconciliation_error": 5.828670879282072e-16,
+        "selection": 0.0025538450033794307
+      },
+      {
+        "active_return": -0.05157403710305279,
+        "allocation": -0.034397755148647575,
+        "benchmark_return": -0.08660233981982053,
+        "interaction": -0.005582506609721552,
+        "month": "2022-04",
+        "portfolio_return": -0.13817637692287332,
+        "reconciliation_error": -5.412337245047638e-16,
+        "selection": -0.011593775344684207
+      },
+      {
+        "active_return": -0.017255559532523723,
+        "allocation": -0.014346436777477403,
+        "benchmark_return": 0.010605779469916423,
+        "interaction": -0.0008605676267345653,
+        "month": "2022-05",
+        "portfolio_return": -0.006649780062607302,
+        "reconciliation_error": 7.28583859910259e-16,
+        "selection": -0.002048555128311025
+      },
+      {
+        "active_return": -0.008216651047393192,
+        "allocation": -0.0053558018541042685,
+        "benchmark_return": -0.09280757816986943,
+        "interaction": -0.0005793947166716814,
+        "month": "2022-06",
+        "portfolio_return": -0.10102422921726262,
+        "reconciliation_error": 1.474514954580286e-16,
+        "selection": -0.0022814544766170957
+      },
+      {
+        "active_return": 0.0358942336555757,
+        "allocation": 0.03470438635431698,
+        "benchmark_return": 0.08784692265985189,
+        "interaction": 0.00040595654650053424,
+        "month": "2022-07",
+        "portfolio_return": 0.12374115631542759,
+        "reconciliation_error": 2.7755575615628914e-17,
+        "selection": 0.0007838907547582145
+      },
+      {
+        "active_return": -0.01153523738954413,
+        "allocation": -0.01303021319462122,
+        "benchmark_return": -0.05589074577296734,
+        "interaction": 0.0009221073681222648,
+        "month": "2022-08",
+        "portfolio_return": -0.06742598316251147,
+        "reconciliation_error": 1.8388068845354155e-16,
+        "selection": 0.0005728684369550086
+      },
+      {
+        "active_return": -0.02426246072124169,
+        "allocation": -0.024240175103047983,
+        "benchmark_return": -0.08939064165600255,
+        "interaction": -0.00027269309191121325,
+        "month": "2022-09",
+        "portfolio_return": -0.11365310237724424,
+        "reconciliation_error": -1.457167719820518e-16,
+        "selection": 0.0002504074737173593
+      },
+      {
+        "active_return": -0.006178413281305653,
+        "allocation": -0.007138964105382623,
+        "benchmark_return": 0.10537172987523415,
+        "interaction": 0.0007135799600021572,
+        "month": "2022-10",
+        "portfolio_return": 0.0991933165939285,
+        "reconciliation_error": 4.709774237277031e-16,
+        "selection": 0.00024697086407528366
+      },
+      {
+        "active_return": -0.010047636946816527,
+        "allocation": 0.0035882628170186455,
+        "benchmark_return": 0.09017492395018566,
+        "interaction": -0.004512384057573558,
+        "month": "2022-11",
+        "portfolio_return": 0.08012728700336913,
+        "reconciliation_error": 6.245004513516506e-17,
+        "selection": -0.009123515706261551
+      },
+      {
+        "active_return": -0.02085284299442417,
+        "allocation": -0.01741809047439891,
+        "benchmark_return": -0.05435804641065808,
+        "interaction": -0.0014591255459611748,
+        "month": "2022-12",
+        "portfolio_return": -0.07521088940508225,
+        "reconciliation_error": 2.42861286636753e-16,
+        "selection": -0.0019756269740638438
+      },
+      {
+        "active_return": 0.033114259016992276,
+        "allocation": 0.03490854418229182,
+        "benchmark_return": 0.06849351617401889,
+        "interaction": -0.00020314354516428787,
+        "month": "2023-01",
+        "portfolio_return": 0.10160777519101116,
+        "reconciliation_error": -9.71445146547012e-17,
+        "selection": -0.0015911416201353603
+      },
+      {
+        "active_return": 0.02688274598390194,
+        "allocation": 0.02418213735951585,
+        "benchmark_return": 0.012515589699447225,
+        "interaction": 0.001513540521616772,
+        "month": "2023-02",
+        "portfolio_return": 0.03939833568334916,
+        "reconciliation_error": 1.3530843112619095e-16,
+        "selection": 0.0011870681027694521
+      },
+      {
+        "active_return": 0.04817740098920091,
+        "allocation": 0.05002561754149617,
+        "benchmark_return": 0.05892597654500227,
+        "interaction": 0.0017200395625460226,
+        "month": "2023-03",
+        "portfolio_return": 0.10710337753420318,
+        "reconciliation_error": -2.0122792321330962e-16,
+        "selection": -0.0035682561148414832
+      },
+      {
+        "active_return": -0.00981221326877417,
+        "allocation": -0.00501960013691849,
+        "benchmark_return": 0.04400079860858379,
+        "interaction": -0.0013252714279806833,
+        "month": "2023-04",
+        "portfolio_return": 0.03418858533980962,
+        "reconciliation_error": 3.434752482434078e-16,
+        "selection": -0.0034673417038746522
+      },
+      {
+        "active_return": 0.06813981677294398,
+        "allocation": 0.05670416581852605,
+        "benchmark_return": 0.040362969963457694,
+        "interaction": 0.006222821769171962,
+        "month": "2023-05",
+        "portfolio_return": 0.10850278673640168,
+        "reconciliation_error": 1.942890293094024e-16,
+        "selection": 0.005212829185246154
+      },
+      {
+        "active_return": 0.009360312412668312,
+        "allocation": 0.002135429860066596,
+        "benchmark_return": 0.07776468753189682,
+        "interaction": 0.0028609838813207027,
+        "month": "2023-06",
+        "portfolio_return": 0.08712499994456513,
+        "reconciliation_error": -4.649058915617843e-16,
+        "selection": 0.004363898671280548
+      },
+      {
+        "active_return": 0.004135972388534699,
+        "allocation": -0.008768119967095983,
+        "benchmark_return": 0.04612428531613998,
+        "interaction": 0.0061425467723259086,
+        "month": "2023-07",
+        "portfolio_return": 0.05026025770467468,
+        "reconciliation_error": 5.100087019371813e-16,
+        "selection": 0.006761545583305283
+      },
+      {
+        "active_return": 0.023920074682883694,
+        "allocation": 0.012754676193939244,
+        "benchmark_return": -0.018343443914006316,
+        "interaction": 0.005327982014555782,
+        "month": "2023-08",
+        "portfolio_return": 0.0055766307688773775,
+        "reconciliation_error": -2.498001805406602e-16,
+        "selection": 0.005837416474388419
+      },
+      {
+        "active_return": -0.02296729389145518,
+        "allocation": -0.011658990238990391,
+        "benchmark_return": -0.05481663992900005,
+        "interaction": -0.004783656765529881,
+        "month": "2023-09",
+        "portfolio_return": -0.07778393382045523,
+        "reconciliation_error": 4.163336342344337e-16,
+        "selection": -0.006524646886934495
+      },
+      {
+        "active_return": -0.0042320929327634565,
+        "allocation": 0.011845280953895776,
+        "benchmark_return": -0.020824632912986238,
+        "interaction": -0.006328321990499422,
+        "month": "2023-10",
+        "portfolio_return": -0.025056725845749694,
+        "reconciliation_error": -6.158268339717665e-16,
+        "selection": -0.009749051896160427
+      },
+      {
+        "active_return": 0.013993248001730949,
+        "allocation": 0.012241367622572493,
+        "benchmark_return": 0.09944607558852105,
+        "interaction": 0.0005958929329506615,
+        "month": "2023-11",
+        "portfolio_return": 0.113439323590252,
+        "reconciliation_error": -1.3877787807814457e-17,
+        "selection": 0.0011559874462077806
+      },
+      {
+        "active_return": -0.0052105497263369785,
+        "allocation": -0.012251194116655692,
+        "benchmark_return": 0.0366370538597686,
+        "interaction": 0.00436275061730139,
+        "month": "2023-12",
+        "portfolio_return": 0.03142650413343162,
+        "reconciliation_error": 2.47198095326695e-16,
+        "selection": 0.0026778937730175703
+      },
+      {
+        "active_return": 0.05028519091664538,
+        "allocation": 0.020040504829487316,
+        "benchmark_return": 0.054122187649062875,
+        "interaction": 0.012950863954021993,
+        "month": "2024-01",
+        "portfolio_return": 0.10440737856570825,
+        "reconciliation_error": 2.0816681711721685e-16,
+        "selection": 0.01729382213313628
+      },
+      {
+        "active_return": 0.06833940063502084,
+        "allocation": 0.01938850369300407,
+        "benchmark_return": 0.07184052143427813,
+        "interaction": 0.021633829504955408,
+        "month": "2024-02",
+        "portfolio_return": 0.14017992206929897,
+        "reconciliation_error": -8.187894806610529e-16,
+        "selection": 0.027317067437060544
+      },
+      {
+        "active_return": 0.04062001885425911,
+        "allocation": 0.0036905777887456235,
+        "benchmark_return": 0.034316207737417094,
+        "interaction": 0.01727299324166611,
+        "month": "2024-03",
+        "portfolio_return": 0.0749362265916762,
+        "reconciliation_error": -4.579669976578771e-16,
+        "selection": 0.019656447823846915
+      },
+      {
+        "active_return": 0.009109019983444176,
+        "allocation": 0.010361116894786405,
+        "benchmark_return": -0.05197995683745873,
+        "interaction": -0.0005458617435467399,
+        "month": "2024-04",
+        "portfolio_return": -0.04287093685401455,
+        "reconciliation_error": 4.215378046623641e-16,
+        "selection": -0.0007062351677950666
+      },
+      {
+        "active_return": 0.09245697066967781,
+        "allocation": 0.048983449435323956,
+        "benchmark_return": 0.08208590911513672,
+        "interaction": 0.019198561499653124,
+        "month": "2024-05",
+        "portfolio_return": 0.17454287978481453,
+        "reconciliation_error": 1.942890293094024e-16,
+        "selection": 0.02427495973470093
+      },
+      {
+        "active_return": 0.05032957441734315,
+        "allocation": 0.03957588158286899,
+        "benchmark_return": 0.045009265781452645,
+        "interaction": 0.0062202937680432835,
+        "month": "2024-06",
+        "portfolio_return": 0.0953388401987958,
+        "reconciliation_error": -2.8353828313010254e-10,
+        "selection": 0.004533398782892593
+      },
+      {
+        "active_return": -0.04641819085507666,
+        "allocation": -0.032421466556656085,
+        "benchmark_return": 0.02174251396269485,
+        "interaction": -0.004923961583216081,
+        "month": "2024-07",
+        "portfolio_return": -0.024675676892381815,
+        "reconciliation_error": -4.0245584642661925e-16,
+        "selection": -0.009072762715204893
+      },
+      {
+        "active_return": -0.009922761392528671,
+        "allocation": -0.011728612357404012,
+        "benchmark_return": 0.032208889034038506,
+        "interaction": 0.002171513577691237,
+        "month": "2024-08",
+        "portfolio_return": 0.022286127641509834,
+        "reconciliation_error": -1.9081958235744878e-17,
+        "selection": -0.00036566261281591455
+      },
+      {
+        "active_return": 0.007835480032657303,
+        "allocation": 0.010488790185941474,
+        "benchmark_return": 0.008394635315850076,
+        "interaction": 0.0004110054997834123,
+        "month": "2024-09",
+        "portfolio_return": 0.01623011534850738,
+        "reconciliation_error": 4.527628272299467e-16,
+        "selection": -0.0030643156530671296
+      },
+      {
+        "active_return": 0.03979716537702726,
+        "allocation": -0.0008880232864444744,
+        "benchmark_return": 0.002800763627860645,
+        "interaction": 0.019985045094029062,
+        "month": "2024-10",
+        "portfolio_return": 0.0425979290048879,
+        "reconciliation_error": 2.42861286636753e-16,
+        "selection": 0.020700143569442914
+      },
+      {
+        "active_return": -0.011073847931152736,
+        "allocation": -0.008922626232217366,
+        "benchmark_return": 0.05893506528487724,
+        "interaction": 0.00045582165504412834,
+        "month": "2024-11",
+        "portfolio_return": 0.047861217353724506,
+        "reconciliation_error": -1.1275702593849246e-16,
+        "selection": -0.002607043353979611
+      },
+      {
+        "active_return": 0.013269808009702386,
+        "allocation": 0.02988618382856724,
+        "benchmark_return": -0.03435409152697726,
+        "interaction": -0.00671053502274234,
+        "month": "2024-12",
+        "portfolio_return": -0.02108428351727487,
+        "reconciliation_error": 3.0531133177191805e-16,
+        "selection": -0.00990584079612221
+      },
+      {
+        "active_return": -0.07586556477599948,
+        "allocation": -0.05247178808206009,
+        "benchmark_return": 0.010982499061277679,
+        "interaction": -0.008982847273495052,
+        "month": "2025-01",
+        "portfolio_return": -0.0648830657147218,
+        "reconciliation_error": 8.326672684688674e-17,
+        "selection": -0.01441092942044426
+      },
+      {
+        "active_return": 0.00935517174679142,
+        "allocation": -0.006135136679782715,
+        "benchmark_return": 0.015883879171273246,
+        "interaction": 0.007147637360379548,
+        "month": "2025-02",
+        "portfolio_return": 0.025239050918064665,
+        "reconciliation_error": -1.1796119636642288e-16,
+        "selection": 0.008342671066194468
+      },
+      {
+        "active_return": -0.0398870137245496,
+        "allocation": -0.019219777605497423,
+        "benchmark_return": -0.05887456658442293,
+        "interaction": -0.008761548552762758,
+        "month": "2025-03",
+        "portfolio_return": -0.09876158030897253,
+        "reconciliation_error": -1.0408340855860843e-16,
+        "selection": -0.011905687566289522
+      },
+      {
+        "active_return": 0.009486483443771909,
+        "allocation": 0.012080430507883823,
+        "benchmark_return": -0.015125508194788872,
+        "interaction": -1.2831524683356427e-05,
+        "month": "2025-04",
+        "portfolio_return": -0.005639024751016963,
+        "reconciliation_error": -3.469446951953614e-16,
+        "selection": -0.0025811155394289045
+      },
+      {
+        "active_return": 0.08080119455934502,
+        "allocation": 0.033318978862782116,
+        "benchmark_return": 0.07060907601328621,
+        "interaction": 0.022538633653948113,
+        "month": "2025-05",
+        "portfolio_return": 0.15141027057263123,
+        "reconciliation_error": 6.245004513516506e-16,
+        "selection": 0.024943582042615414
+      },
+      {
+        "active_return": 0.06665694586681986,
+        "allocation": 0.02926639044766739,
+        "benchmark_return": 0.05179707242570214,
+        "interaction": 0.018988872072108316,
+        "month": "2025-06",
+        "portfolio_return": 0.118454018292522,
+        "reconciliation_error": 6.106226635438361e-16,
+        "selection": 0.01840168334704476
+      },
+      {
+        "active_return": 0.04724008070769078,
+        "allocation": 0.018547513733495967,
+        "benchmark_return": 0.04396124384644532,
+        "interaction": 0.014105110574638625,
+        "month": "2025-07",
+        "portfolio_return": 0.0912013245541361,
+        "reconciliation_error": -2.0816681711721685e-17,
+        "selection": 0.014587456399556166
+      },
+      {
+        "active_return": -0.040317682881300415,
+        "allocation": -0.019289158506647506,
+        "benchmark_return": 0.04082948253262861,
+        "interaction": -0.009001430362296742,
+        "month": "2025-08",
+        "portfolio_return": 0.000511799651328193,
+        "reconciliation_error": -5.134781488891349e-16,
+        "selection": -0.012027094012356679
+      },
+      {
+        "active_return": 0.02089496375714628,
+        "allocation": 0.016316534918409724,
+        "benchmark_return": 0.04031904362906946,
+        "interaction": 0.002204521553400866,
+        "month": "2025-09",
+        "portfolio_return": 0.06121400738621574,
+        "reconciliation_error": 1.457167719820518e-16,
+        "selection": 0.002373907285335833
+      },
+      {
+        "active_return": 0.047174397007015235,
+        "allocation": 0.027365080994017407,
+        "benchmark_return": 0.013240364608685237,
+        "interaction": 0.010746919593703679,
+        "month": "2025-10",
+        "portfolio_return": 0.060414761615700474,
+        "reconciliation_error": -3.469446951953614e-17,
+        "selection": 0.00906239641929412
+      },
+      {
+        "active_return": -0.07021221590248511,
+        "allocation": -0.027282311667007553,
+        "benchmark_return": -0.012456300669070719,
+        "interaction": -0.020966207757033724,
+        "month": "2025-11",
+        "portfolio_return": -0.08266851657155583,
+        "reconciliation_error": 3.3306690738754696e-16,
+        "selection": -0.021963696478443494
+      },
+      {
+        "active_return": 0.027645719821600807,
+        "allocation": 0.0023050716933753733,
+        "benchmark_return": 0.0020672940562519388,
+        "interaction": 0.01302767447277728,
+        "month": "2025-12",
+        "portfolio_return": 0.029713013877852745,
+        "reconciliation_error": 2.0469737016526324e-16,
+        "selection": 0.012312973655448358
+      },
+      {
+        "active_return": -0.0026400901896627884,
+        "allocation": -0.03932971662300705,
+        "benchmark_return": 0.010376750589753144,
+        "interaction": 0.02020955249596414,
+        "month": "2026-01",
+        "portfolio_return": 0.007736660400090356,
+        "reconciliation_error": 8.500145032286355e-17,
+        "selection": 0.016480073937380206
+      },
+      {
+        "active_return": -0.05013869040098395,
+        "allocation": -0.036670294198445565,
+        "benchmark_return": 0.004343318825758548,
+        "interaction": -0.0053258391895084235,
+        "month": "2026-02",
+        "portfolio_return": -0.045795371575225396,
+        "reconciliation_error": 3.122502256758253e-16,
+        "selection": -0.00814255701302965
+      },
+      {
+        "active_return": 0.02147312453473696,
+        "allocation": 0.01007965295000004,
+        "benchmark_return": -0.04523491873593591,
+        "interaction": 0.007159463349198584,
+        "month": "2026-03",
+        "portfolio_return": -0.02376179420119895,
+        "reconciliation_error": -5.863365348801608e-16,
+        "selection": 0.004234008235537748
+      },
+      {
+        "active_return": 0.059776345155711355,
+        "allocation": 0.04153250575758922,
+        "benchmark_return": 0.047738880891391486,
+        "interaction": 0.009453999541751516,
+        "month": "2026-04",
+        "portfolio_return": 0.10751522604710284,
+        "reconciliation_error": 4.996003610813204e-16,
+        "selection": 0.008789839856371122
+      },
+      {
+        "active_return": 0.03296186513430743,
+        "allocation": 0.06011501691526938,
+        "benchmark_return": 0.026482295137081,
+        "interaction": -0.012055517564316566,
+        "month": "2026-05",
+        "portfolio_return": 0.059444160271388435,
+        "reconciliation_error": -4.3021142204224816e-16,
+        "selection": -0.015097634216645813
+      },
+      {
+        "active_return": -0.05721839427176682,
+        "allocation": -0.08456480203892705,
+        "benchmark_return": 0.007985047385420645,
+        "interaction": 0.017189662431970332,
+        "month": "2026-06",
+        "portfolio_return": -0.049233346886346174,
+        "reconciliation_error": 3.191891195797325e-16,
+        "selection": 0.010156745335190216
+      },
+      {
+        "active_return": -0.02413911686568824,
+        "allocation": 0.038995136650338616,
+        "benchmark_return": 0.05818284309329078,
+        "interaction": -0.03020428172933253,
+        "month": "2026-07",
+        "portfolio_return": 0.034043726227602544,
+        "reconciliation_error": -8.743006318923108e-16,
+        "selection": -0.0329299717866952
+      },
+      {
+        "active_return": 0.03772441810099418,
+        "allocation": 0.02574715770048027,
+        "benchmark_return": 0.040009037464631095,
+        "interaction": 0.005585748265137228,
+        "month": "2026-08",
+        "portfolio_return": 0.07773345556562528,
+        "reconciliation_error": 9.159339953157541e-16,
+        "selection": 0.006391512135377597
+      },
+      {
+        "active_return": 0.040387665291694685,
+        "allocation": 0.038227464232301486,
+        "benchmark_return": -0.015324632762143131,
+        "interaction": 0.002481198218360646,
+        "month": "2026-09",
+        "portfolio_return": 0.025063032529551554,
+        "reconciliation_error": -5.204170427930421e-16,
+        "selection": -0.00032099715896796764
+      },
+      {
+        "active_return": -0.08873301672924302,
+        "allocation": -0.040330958274847895,
+        "benchmark_return": 0.03712841095424432,
+        "interaction": -0.021370570932336293,
+        "month": "2026-10",
+        "portfolio_return": -0.0516046057749987,
+        "reconciliation_error": -4.718447854656915e-16,
+        "selection": -0.027031487522059302
+      },
+      {
+        "active_return": -0.1246898805203466,
+        "allocation": -0.045336486603511146,
+        "benchmark_return": -0.03938201546350892,
+        "interaction": -0.0352470546963158,
+        "month": "2026-11",
+        "portfolio_return": -0.16407189598385552,
+        "reconciliation_error": 1.3877787807814457e-17,
+        "selection": -0.04410633922051965
+      },
+      {
+        "active_return": -0.008253256878573645,
+        "allocation": -0.005138675781461586,
+        "benchmark_return": -0.05509343100981362,
+        "interaction": -0.000528525177251306,
+        "month": "2026-12",
+        "portfolio_return": -0.06334668788838727,
+        "reconciliation_error": -2.5673907444456745e-16,
+        "selection": -0.00258605591986101
+      }
+    ],
+    "proxy": "SPY sector weights proxy (33/14/11/10/6/3 for Technology/Financials/Healthcare/Consumer Cyclical/Consumer Defensive/Energy, renormalised) applied to equal-weight same-sector stock baskets; not actual SPY holdings or sector ETFs",
+    "proxy_sector_weights": {
+      "Consumer Cyclical": 0.12987012987012989,
+      "Consumer Defensive": 0.07792207792207792,
+      "Energy": 0.03896103896103896,
+      "Financial Services": 0.18181818181818182,
+      "Healthcare": 0.14285714285714285,
+      "Technology": 0.4285714285714286
+    },
+    "summary": {
+      "active_return_sum_of_months": 0.45438019821843956,
+      "allocation_total": 0.42044796390051287,
+      "benchmark_cumulative_return": 5.4076180765323505,
+      "interaction_total": 0.09112199747787515,
+      "portfolio_cumulative_return": 7.906664294543123,
+      "reconciliation_error_max": 2.8353828313010254e-10,
+      "selection_total": -0.05718976344347874
+    }
+  },
+  "carino_attribution": {
+    "asset": [
+      {
+        "carino_contribution": 4.313172866044038,
+        "name": "NVDA"
+      },
+      {
+        "carino_contribution": 1.4998935850938815,
+        "name": "AAPL"
+      },
+      {
+        "carino_contribution": 1.033801041879181,
+        "name": "MSFT"
+      },
+      {
+        "carino_contribution": 0.3075003146351887,
+        "name": "JPM"
+      },
+      {
+        "carino_contribution": 0.25969515487052447,
+        "name": "HD"
+      },
+      {
+        "carino_contribution": 0.20306317080524725,
+        "name": "PG"
+      },
+      {
+        "carino_contribution": 0.16611875607823426,
+        "name": "XOM"
+      },
+      {
+        "carino_contribution": 0.12340666047206855,
+        "name": "JNJ"
+      },
+      {
+        "carino_contribution": 1.274466480560025e-05,
+        "name": "CASH"
+      }
+    ],
+    "cumulative_twr": 7.906664294543155,
+    "max_reconciliation_error": 1.4210854715202004e-14,
+    "sector": [
+      {
+        "carino_contribution": 6.8468674930171005,
+        "name": "Technology"
+      },
+      {
+        "carino_contribution": 0.3075003146351887,
+        "name": "Financial Services"
+      },
+      {
+        "carino_contribution": 0.25969515487052447,
+        "name": "Consumer Cyclical"
+      },
+      {
+        "carino_contribution": 0.20306317080524725,
+        "name": "Consumer Defensive"
+      },
+      {
+        "carino_contribution": 0.16611875607823426,
+        "name": "Energy"
+      },
+      {
+        "carino_contribution": 0.12340666047206855,
+        "name": "Healthcare"
+      },
+      {
+        "carino_contribution": 1.274466480560025e-05,
+        "name": "Cash"
+      }
+    ],
+    "sum": 7.906664294543169
+  },
+  "deposit_policy": [
+    {
+      "annualised_return": 0.3166940504917666,
+      "annualised_vol": 0.2978023874593835,
+      "ending_nav": 939657.946707099,
+      "max_cash_weight": 0.04453491301387769,
+      "max_drawdown": -0.3554240650489924,
+      "policy": "Invest deposits at next close",
+      "sharpe": 0.9815406193308036
+    },
+    {
+      "annualised_return": 0.31159615196744217,
+      "annualised_vol": 0.29576479136061706,
+      "ending_nav": 911004.1146634971,
+      "max_cash_weight": 0.05887459140181207,
+      "max_drawdown": -0.3562221488295588,
+      "policy": "Retain deposits in cash",
+      "sharpe": 0.973131991397984
+    }
+  ],
+  "doc_claims": {
+    "final_nav_buy_and_hold": 939657.95,
+    "nav_decimal_tail": 657.95,
+    "nvda_shares": 3657.26,
+    "nvda_shares_decimal_tail": 657.26
+  },
+  "drawdowns": {
+    "open_episodes": 1,
+    "top5": [
+      {
+        "depth": -0.3554240650489924,
+        "duration_days": 73,
+        "peak": "2026-10-06",
+        "recovery": null,
+        "status": "open",
+        "trough": "2026-12-15"
+      },
+      {
+        "depth": -0.3444436511990365,
+        "duration_days": 514,
+        "peak": "2021-12-27",
+        "recovery": "2023-05-25",
+        "status": "recovered",
+        "trough": "2022-10-12"
+      },
+      {
+        "depth": -0.31514509330360807,
+        "duration_days": 107,
+        "peak": "2020-02-19",
+        "recovery": "2020-06-05",
+        "status": "recovered",
+        "trough": "2020-03-23"
+      },
+      {
+        "depth": -0.2870330092330362,
+        "duration_days": 170,
+        "peak": "2025-01-06",
+        "recovery": "2025-06-25",
+        "status": "recovered",
+        "trough": "2025-04-08"
+      },
+      {
+        "depth": -0.1894912382360262,
+        "duration_days": 96,
+        "peak": "2024-07-10",
+        "recovery": "2024-10-14",
+        "status": "recovered",
+        "trough": "2024-08-07"
+      }
+    ],
+    "total_episodes": 137,
+    "worst_asset": [
+      {
+        "log_contribution": -0.4026660089258105,
+        "name": "NVDA",
+        "share_of_log_loss": 0.9168949472151584,
+        "simple_contribution": -0.37753511808255014
+      },
+      {
+        "log_contribution": -0.022614448725286784,
+        "name": "MSFT",
+        "share_of_log_loss": 0.051494472616614835,
+        "simple_contribution": -0.02193052020839588
+      },
+      {
+        "log_contribution": -0.007685276638267678,
+        "name": "JPM",
+        "share_of_log_loss": 0.017499841460113505,
+        "simple_contribution": -0.007347748410220672
+      },
+      {
+        "log_contribution": -0.006164566492277831,
+        "name": "AAPL",
+        "share_of_log_loss": 0.014037092139015939,
+        "simple_contribution": -0.005480982557540891
+      },
+      {
+        "log_contribution": -0.004802888712786906,
+        "name": "XOM",
+        "share_of_log_loss": 0.010936469170911324,
+        "simple_contribution": -0.004817632457590299
+      },
+      {
+        "log_contribution": -0.0004115192920976369,
+        "name": "JNJ",
+        "share_of_log_loss": 0.0009370544104590704,
+        "simple_contribution": -0.00041739860568960896
+      },
+      {
+        "log_contribution": 0.0,
+        "name": "CASH",
+        "share_of_log_loss": -0.0,
+        "simple_contribution": 0.0
+      },
+      {
+        "log_contribution": 0.00231819889781504,
+        "name": "HD",
+        "share_of_log_loss": -0.005278679622639769,
+        "simple_contribution": 0.002352035457844881
+      },
+      {
+        "log_contribution": 0.0028638662850923994,
+        "name": "PG",
+        "share_of_log_loss": -0.006521197389633332,
+        "simple_contribution": 0.0028149386910343377
+      }
+    ],
+    "worst_sector": [
+      {
+        "log_contribution": -0.4314450241433751,
+        "name": "Technology",
+        "share_of_log_loss": 0.9824265119707891,
+        "simple_contribution": -0.4049466208484869
+      },
+      {
+        "log_contribution": -0.007685276638267678,
+        "name": "Financial Services",
+        "share_of_log_loss": 0.017499841460113505,
+        "simple_contribution": -0.007347748410220672
+      },
+      {
+        "log_contribution": -0.004802888712786906,
+        "name": "Energy",
+        "share_of_log_loss": 0.010936469170911324,
+        "simple_contribution": -0.004817632457590299
+      },
+      {
+        "log_contribution": -0.0004115192920976369,
+        "name": "Healthcare",
+        "share_of_log_loss": 0.0009370544104590704,
+        "simple_contribution": -0.00041739860568960896
+      },
+      {
+        "log_contribution": 0.0,
+        "name": "Cash",
+        "share_of_log_loss": -0.0,
+        "simple_contribution": 0.0
+      },
+      {
+        "log_contribution": 0.00231819889781504,
+        "name": "Consumer Cyclical",
+        "share_of_log_loss": -0.005278679622639769,
+        "simple_contribution": 0.002352035457844881
+      },
+      {
+        "log_contribution": 0.0028638662850923994,
+        "name": "Consumer Defensive",
+        "share_of_log_loss": -0.006521197389633332,
+        "simple_contribution": 0.0028149386910343377
+      }
+    ],
+    "worst_total": -0.3554240650489924
+  },
+  "factor_attribution": {
+    "alpha_annualised": 0.08869129557468669,
+    "factors": [
+      {
+        "annualised_contribution": 0.14609918927560173,
+        "annualised_factor_mean": 0.14082786890816326,
+        "beta": 1.0374309460784072,
+        "factor": "MKT",
+        "p_value": 0.0,
+        "t_stat": 58.7178156813252
+      },
+      {
+        "annualised_contribution": 0.0057141392688939115,
+        "annualised_factor_mean": -0.03785278288253803,
+        "beta": -0.15095691343554865,
+        "factor": "SMB",
+        "p_value": 8.773918877105999e-10,
+        "t_stat": -6.159984128134796
+      },
+      {
+        "annualised_contribution": 0.025863197372812702,
+        "annualised_factor_mean": -0.04941488308537525,
+        "beta": -0.5233888204921633,
+        "factor": "HML",
+        "p_value": 2.1377489234096992e-83,
+        "t_stat": -20.29336192375866
+      },
+      {
+        "annualised_contribution": -0.0017599893692476082,
+        "annualised_factor_mean": -0.006025402997809794,
+        "beta": 0.29209488060588745,
+        "factor": "RMW",
+        "p_value": 9.315086527125005e-05,
+        "t_stat": 3.915746884222181
+      },
+      {
+        "annualised_contribution": 0.027688438010045446,
+        "annualised_factor_mean": -0.05565005926241862,
+        "beta": -0.49754552604302243,
+        "factor": "CMA",
+        "p_value": 2.216912862120416e-26,
+        "t_stat": -10.781059394188656
+      }
+    ],
+    "model": "daily excess return = alpha + sum(beta_k * ETF factor proxy_k) + residual",
+    "n_observations": 2003,
+    "portfolio_excess_annualised": 0.2922962701315896,
+    "proxy_note": "ETF proxies from Phase 6: MKT=SPY-rf, SMB=IWM-SPY, HML=IWD-IWF, RMW=QUAL-SPY, CMA=USMV-SPY; in-sample descriptive, not official Fama-French",
+    "r_squared": 0.8400166690403128,
+    "reconciliation_error": 0.0,
+    "residual_annualised": -1.2032786150398877e-12,
+    "sum_factor_contributions_annualised": 0.20360497455810617
+  },
+  "inputs": {
+    "flows": [
+      {
+        "amount": 10000.0,
+        "date": "2021-01-04"
+      },
+      {
+        "amount": 5000.0,
+        "date": "2023-01-03"
+      },
+      {
+        "amount": -8000.0,
+        "date": "2024-06-03"
+      }
+    ],
+    "initial_capital": 100000.0,
+    "invest_deposits_canonical": true,
+    "sample_weights": {
+      "AAPL": 0.18,
+      "HD": 0.1,
+      "JNJ": 0.1,
+      "JPM": 0.12,
+      "MSFT": 0.18,
+      "NVDA": 0.12,
+      "PG": 0.1,
+      "XOM": 0.1
+    }
+  },
+  "latest_allocation": [
+    {
+      "market_value": 516478.4023072611,
+      "price": 141.22000122070312,
+      "shares": 3657.260995912981,
+      "ticker": "NVDA",
+      "weight": 0.5496451172654774
+    },
+    {
+      "market_value": 167872.4119716017,
+      "price": 337.760009765625,
+      "shares": 497.01683774846526,
+      "ticker": "AAPL",
+      "weight": 0.17865268160599002
+    },
+    {
+      "market_value": 91466.7623209635,
+      "price": 452.1499938964844,
+      "shares": 202.29296374137294,
+      "ticker": "MSFT",
+      "weight": 0.0973404871863172
+    },
+    {
+      "market_value": 49849.50676974761,
+      "price": 304.2300109863281,
+      "shares": 163.85466577782103,
+      "ticker": "JPM",
+      "weight": 0.05305069461120219
+    },
+    {
+      "market_value": 36338.54091525535,
+      "price": 154.30999755859375,
+      "shares": 235.4905157811118,
+      "ticker": "XOM",
+      "weight": 0.03867209450268444
+    },
+    {
+      "market_value": 27100.235733868514,
+      "price": 254.11000061035156,
+      "shares": 106.64765522323384,
+      "ticker": "JNJ",
+      "weight": 0.02884053269472954
+    },
+    {
+      "market_value": 25278.07214791586,
+      "price": 332.20001220703125,
+      "shares": 76.09292961784193,
+      "ticker": "HD",
+      "weight": 0.02690135515428711
+    },
+    {
+      "market_value": 25274.014540485252,
+      "price": 174.27999877929688,
+      "shares": 145.01959328386002,
+      "ticker": "PG",
+      "weight": 0.026897036979312026
+    }
+  ],
+  "main": {
+    "annualised_return": 0.3166940504917666,
+    "annualised_vol": 0.2978023874593835,
+    "ending_nav": 939657.946707099,
+    "max_drawdown": -0.3554240650489924,
+    "mwr_xirr": 0.31602503495271184,
+    "net_external_flows": 7000.0,
+    "sharpe": 0.9815406193308036,
+    "spy_annualised_return": 0.1606883345083987,
+    "spy_annualised_vol": 0.19357982696892226,
+    "spy_max_drawdown": -0.3371726155287853,
+    "spy_sharpe": 0.7268132541062292,
+    "twr": 7.906664294543155
+  },
+  "relative_metrics": {
+    "beta": 1.2436121457272562,
+    "down_capture": 1.1335357300465296,
+    "hit_rate": 0.625,
+    "information_ratio": 0.9726815279481611,
+    "n_months": 96.0,
+    "tracking_error": 0.14875627091364332,
+    "up_capture": 1.5230494986171286
+  },
+  "risk_free": {
+    "latest_annual_rate": 0.04289999961853028,
+    "latest_observation_date": "2026-12-18"
+  },
+  "snapshot": {
+    "date": "2026-12-19",
+    "trading_days": 2003,
+    "window_end": "2026-12-18",
+    "window_start": "2019-01-02"
+  },
+  "start_date_sensitivity": [
+    {
+      "annualised_return": 0.3168750091042105,
+      "annualised_vol": 0.297876451718749,
+      "cumulative_twr": 7.906664294543155,
+      "end_date": "2026-12-18",
+      "row": 0,
+      "sharpe": 0.9818258994979471,
+      "start_date": "2019-01-02",
+      "trading_days": 2002
+    },
+    {
+      "annualised_return": 0.29000381209568693,
+      "annualised_vol": 0.3127116145975463,
+      "cumulative_twr": 4.861287329664314,
+      "end_date": "2026-12-18",
+      "row": 1,
+      "sharpe": 0.8804214635612008,
+      "start_date": "2020-01-02",
+      "trading_days": 1750
+    },
+    {
+      "annualised_return": 0.2707668522840483,
+      "annualised_vol": 0.29601521779546586,
+      "cumulative_twr": 3.151460110933952,
+      "end_date": "2026-12-18",
+      "row": 2,
+      "sharpe": 0.8475552928565563,
+      "start_date": "2021-01-04",
+      "trading_days": 1497
+    },
+    {
+      "annualised_return": 0.21199932999048965,
+      "annualised_vol": 0.31191371477054847,
+      "cumulative_twr": 1.5854820024062821,
+      "end_date": "2026-12-18",
+      "row": 3,
+      "sharpe": 0.6469506591148806,
+      "start_date": "2022-01-03",
+      "trading_days": 1245
+    },
+    {
+      "annualised_return": 0.38405698028225976,
+      "annualised_vol": 0.3075501836650392,
+      "cumulative_twr": 2.603910463074729,
+      "end_date": "2026-12-18",
+      "row": 4,
+      "sharpe": 1.0678612310790152,
+      "start_date": "2023-01-03",
+      "trading_days": 994
+    }
+  ]
+}

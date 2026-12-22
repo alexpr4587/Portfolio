@@ -1,0 +1,30 @@
+{
+  "stage": 2,
+  "checks": {
+    "pytest": "PASS (4 passed)",
+    "offline_execution_all_7_notebooks_zero_errors": "PASS",
+    "deterministic_rerun_p2_p6_master_differing_cells": 0,
+    "cornish_fisher_21d_fix": {
+      "scaling": "skew / sqrt(21), excess_kurtosis / 21",
+      "21D_95_VaR": 0.0799,
+      "21D_99_VaR": 0.1285,
+      "combined_scenario_removed": true
+    },
+    "phase4_pe_source": "market_cap / latest_fiscal_net_income",
+    "phase4_jpm": {
+      "bank_template_flag": true,
+      "bank_sensitive_score_metrics_masked": 7,
+      "excluded_from_factor_zscore_universe": true,
+      "factor_features": "NaN"
+    },
+    "phase5_backtest": {
+      "estimation_window": "trailing 252 days ending prior day",
+      "initial_one_way_cost_turnover": 1.0,
+      "cost_bps": 10.0,
+      "equal_weight_monthly_CAGR": 0.2506,
+      "reference_rebalanced_daily_CAGR": 0.2683
+    },
+    "phase6_plot_label": "Daily return std (%)",
+    "phase6_scorecard": "computed verdict rules from realized metrics"
+  }
+}

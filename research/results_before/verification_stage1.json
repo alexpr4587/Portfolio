@@ -1,0 +1,66 @@
+{
+  "stage": 1,
+  "checks": {
+    "pytest": "PASS (4 passed)",
+    "offline_execution_all_7_notebooks_zero_errors": "PASS",
+    "deterministic_two_run_key_outputs": "PASS",
+    "frozen_snapshot_manifest": {
+      "date": "2026-12-19",
+      "files": 35,
+      "yfinance_version": "1.7.0"
+    },
+    "canonical_exports": [
+      "buy_and_hold",
+      "rebalanced_daily",
+      "rebalanced_monthly"
+    ],
+    "rf_functions": [
+      "rf_annual_series",
+      "rf_daily_series"
+    ]
+  },
+  "execution": {
+    "01_portfolio_overview_lab.ipynb": {
+      "code_cells": 8,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    },
+    "02_analytics_lab.ipynb": {
+      "code_cells": 8,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    },
+    "03_risk_lab.ipynb": {
+      "code_cells": 10,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    },
+    "04_fundamentals_lab.ipynb": {
+      "code_cells": 7,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    },
+    "05_construction_lab.ipynb": {
+      "code_cells": 10,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    },
+    "06_advanced_lab.ipynb": {
+      "code_cells": 12,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    },
+    "Quant-Research-Stack.ipynb": {
+      "code_cells": 6,
+      "error_outputs": 0,
+      "all_executed": true,
+      "all_have_execution_count": true
+    }
+  }
+}

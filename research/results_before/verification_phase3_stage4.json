@@ -1,0 +1,48 @@
+{
+  "stage": "phase3_stage4",
+  "checks": {
+    "pytest": "PASS (4 passed)",
+    "ruff_check_build_numbers_phase3": "PASS (All checks passed)",
+    "phase3_notebook_offline_execution": "PASS (26 cells: 12 code, 14 markdown; 0 error outputs; all code cells executed; 694s < 900s)",
+    "results_json_deterministic_rerun": "PASS (byte-identical)",
+    "docs_build_numbers_checks": "PASS (Phase 1, Phase 2, and Phase 3 --check empty diffs, 0 bytes each)",
+    "stale_phrase_scan": "PASS (no deprecated factor labels or old tail co-exceedance/bootstrap/static-rolling/planned claims in Phase 3 notebook or companion)",
+    "cornish_fisher_validity": "PASS (1D 99% flagged CF invalid; |z_CF|=4.957 > 4.0; 21D i.i.d.-scaled and direct overlapping reported; monotonicity checked)",
+    "rolling_var_backtest": "PASS (10 method/confidence rows; 5,275 observations; 0 fit fallbacks)",
+    "pot_sensitivity_and_conditional_evt": "PASS (13 thresholds from 85% to 97%; conditional EVT on GARCH-standardised residuals)",
+    "tail_dependence": "PASS (36 pairs; no Portfolio pairs; t-copula nu > 2)",
+    "liquidity_position_model": "PASS (8 positions; snapshot ADV and bid/ask with config fallback for crossed/wide quotes)",
+    "book_definition": "PASS (rebalanced_daily constant-weight hindsight book; no flows; target weights asserted)"
+  },
+  "phase3_highlights": {
+    "cf_1d_99_valid": false,
+    "cf_1d_99_reason": "|z_CF|=4.957 exceeds 4.0",
+    "cf_1d_99_excess_kurtosis": 11.523189260688131,
+    "cf_21d_99_iid_scaled": 0.128513259109434,
+    "cf_21d_99_direct_overlapping": 0.15149582246986576,
+    "student_t_nu": 2.7571508861644456,
+    "garch_t_nu": 6.041923163031962,
+    "pot_xi": 0.12641221164918698,
+    "pot_exceedances": 553,
+    "backtest_rows": 10,
+    "backtest_observations": 5275,
+    "pot_threshold_rows": 13,
+    "tail_dependence_pairs": 36,
+    "component_var_rows": 16,
+    "liquidity_total_exit_cost": 7272.729788198834,
+    "liquidity_total_exit_cost_pct": 0.0007272729788198834,
+    "liquidity_adjusted_VaR_99": 0.03658079080096765,
+    "liquidity_adjusted_ES_99": 0.05207247554929799,
+    "beta_vs_spy": 1.0120665743240087,
+    "factor_alpha_annual_excess": 0.08412209096439294,
+    "factor_names": [
+      "MKT",
+      "HML",
+      "LOW_VOL_PROXY",
+      "QUALITY_PROXY",
+      "SMB"
+    ],
+    "ewma_corr_latest": 0.3648167007302558,
+    "joint_scenario_return": -0.19639795920578124
+  }
+}

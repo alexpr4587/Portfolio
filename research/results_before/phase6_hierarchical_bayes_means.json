@@ -1,0 +1,114 @@
+{
+  "frequency": "monthly",
+  "grand_mean_ann": 0.24169577636807932,
+  "mean_se2_monthly": 5.952746599852031e-05,
+  "method": "empirical Bayes normal means (MoM positive-part tau^2)",
+  "min_sector_size": 3,
+  "n_obs_months": 84,
+  "rows": [
+    {
+      "group_n": 3,
+      "pooling_group": "Technology",
+      "posterior_mean_ann": 0.357749168712304,
+      "sample_mean_ann": 0.3236705193961153,
+      "se2_monthly": 7.873689773893355e-05,
+      "sector": "Technology",
+      "sector_prior_ann": 0.44531617539641877,
+      "shrink_weight_sample": 0.7198531337929264,
+      "ticker": "AAPL"
+    },
+    {
+      "group_n": 3,
+      "pooling_group": "Technology",
+      "posterior_mean_ann": 0.34815028107707735,
+      "sample_mean_ann": 0.3260411711475365,
+      "se2_monthly": 4.603560310526357e-05,
+      "sector": "Technology",
+      "sector_prior_ann": 0.44531617539641877,
+      "shrink_weight_sample": 0.8146375255337879,
+      "ticker": "MSFT"
+    },
+    {
+      "group_n": 3,
+      "pooling_group": "Technology",
+      "posterior_mean_ann": 0.5738148245732376,
+      "sample_mean_ann": 0.6862368356456047,
+      "se2_monthly": 0.00017700650136550104,
+      "sector": "Technology",
+      "sector_prior_ann": 0.44531617539641877,
+      "shrink_weight_sample": 0.533365005076409,
+      "ticker": "NVDA"
+    },
+    {
+      "group_n": 1,
+      "pooling_group": "Grand mean",
+      "posterior_mean_ann": 0.19986897197141695,
+      "sample_mean_ann": 0.18836968520987782,
+      "se2_monthly": 5.5622774665203516e-05,
+      "sector": "Financial Services",
+      "sector_prior_ann": 0.24169577636807932,
+      "shrink_weight_sample": 0.7843590911731289,
+      "ticker": "JPM"
+    },
+    {
+      "group_n": 1,
+      "pooling_group": "Grand mean",
+      "posterior_mean_ann": 0.07777313102079401,
+      "sample_mean_ann": 0.02211680078426037,
+      "se2_monthly": 6.869293041569472e-05,
+      "sector": "Energy",
+      "sector_prior_ann": 0.24169577636807932,
+      "shrink_weight_sample": 0.7465316062771766,
+      "ticker": "XOM"
+    },
+    {
+      "group_n": 1,
+      "pooling_group": "Grand mean",
+      "posterior_mean_ann": 0.12468650889424673,
+      "sample_mean_ann": 0.11019621292312565,
+      "se2_monthly": 2.5054943406908723e-05,
+      "sector": "Healthcare",
+      "sector_prior_ann": 0.24169577636807932,
+      "shrink_weight_sample": 0.8898072693816449,
+      "ticker": "JNJ"
+    },
+    {
+      "group_n": 1,
+      "pooling_group": "Grand mean",
+      "posterior_mean_ann": 0.13809270365927862,
+      "sample_mean_ann": 0.12622335315997713,
+      "se2_monthly": 2.3178789366238363e-05,
+      "sector": "Consumer Defensive",
+      "sector_prior_ann": 0.24169577636807932,
+      "shrink_weight_sample": 0.8972105185849371,
+      "ticker": "PG"
+    },
+    {
+      "group_n": 1,
+      "pooling_group": "Grand mean",
+      "posterior_mean_ann": 0.24274920208847872,
+      "sample_mean_ann": 0.24296143883582538,
+      "se2_monthly": 4.076177559227369e-05,
+      "sector": "Consumer Cyclical",
+      "sector_prior_ann": 0.24169577636807932,
+      "shrink_weight_sample": 0.8323117317963461,
+      "ticker": "HD"
+    },
+    {
+      "group_n": 1,
+      "pooling_group": "Grand mean",
+      "posterior_mean_ann": 0.1579921966431169,
+      "sample_mean_ann": 0.14944597021039102,
+      "se2_monthly": 2.0656978330665558e-05,
+      "sector": "Unknown",
+      "sector_prior_ann": 0.24169577636807932,
+      "shrink_weight_sample": 0.9073577843825787,
+      "ticker": "SPY"
+    }
+  ],
+  "stage": "phase6_empirical_bayes_means",
+  "tau2_ann": 0.02913391994129173,
+  "tau2_monthly": 0.00020231888848119256,
+  "total_var_monthly": 0.0002618463544797129,
+  "train_end": "2021-12-31"
+}
