@@ -8,7 +8,7 @@ yourself in ``research/`` as a learning exercise.
 from __future__ import annotations
 
 import sqlite3
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from .benchmarks import get_benchmark_series
@@ -63,22 +63,29 @@ def _snapshot_series(conn: sqlite3.Connection, account_id: str, cutoff: str | No
 
 def _flows(conn: sqlite3.Connection, account_id: str):
     rows = conn.execute(
-        """SELECT flow_date, kind, amount FROM cash_flows
+        """SELECT flow_date, kind, amount, currency FROM cash_flows
            WHERE account_id=? AND kind IN ('deposit','withdrawal')
            ORDER BY flow_date""",
         (account_id,),
     ).fetchall()
     return [
-        {"date": r["flow_date"], "kind": r["kind"], "amount": float(r["amount"] or 0.0)}
+        {
+            "date": r["flow_date"],
+            "kind": r["kind"],
+            "amount": float(r["amount"] or 0.0),
+            "currency": r["currency"],
+        }
         for r in rows
     ]
 
 
 def _net_flow_between(flows, start_exclusive: str, end_inclusive: str) -> float:
+    # cash_flows.amount is already the signed cash impact (deposit > 0,
+    # withdrawal < 0), so no kind-based sign flip is needed here.
     total = 0.0
     for f in flows:
         if start_exclusive < f["date"] <= end_inclusive:
-            total += f["amount"] if f["kind"] == "deposit" else -f["amount"]
+            total += f["amount"]
     return total
 
 
@@ -99,18 +106,58 @@ def _twr_index(series, flows):
     return index
 
 
+def book_index(
+    conn: sqlite3.Connection, account_id: str, period: str = "ALL"
+) -> dict[str, Any]:
+    """Flow-adjusted TWR index for one account.
+
+    Public helper shared with the Phase 2/3 analytics modules so every view
+    measures the book the same way.
+    """
+    all_series = _snapshot_series(conn, account_id, None)
+    if not all_series:
+        return {"series": [], "flows": [], "index": []}
+    cutoff = _period_cutoff(period, all_series[-1][0])
+    series = [p for p in all_series if (not cutoff or p[0] >= cutoff)]
+    flows = _flows(conn, account_id)
+    return {"series": series, "flows": flows, "index": _twr_index(series, flows)}
+
+
 def _periodic(index, key_len: int):
-    if not index:
+    """Return per period from the last index value of each period.
+
+    The first period has no starting value and is not reported (it would be a
+    since-inception figure mislabelled as a period return). The final period is
+    flagged ``partial`` unless the series ends on its last day.
+    """
+    if len(index) < 2:
         return []
     buckets: dict[str, float] = {}
     for d, value in index:
         buckets[d[:key_len]] = value
     periods = sorted(buckets)
     out = []
-    previous = 1.0
-    for p in periods:
-        value = buckets[p]
-        out.append({"period": p, "return": value / previous - 1.0 if previous else None})
+    previous = None
+    for position, period in enumerate(periods):
+        value = buckets[period]
+        if previous is None:
+            previous = value
+            continue
+        last_day = position == len(periods) - 1
+        partial = False
+        if last_day:
+            try:
+                end = date.fromisoformat(index[-1][0][:10])
+                partial = (end + timedelta(days=1)).isoformat()[:key_len] == end.isoformat()[:key_len]
+            except ValueError:
+                partial = True
+        out.append(
+            {
+                "period": period,
+                "return": value / previous - 1.0 if previous else None,
+                "partial": partial,
+            }
+        )
         previous = value
     return out
 
@@ -162,8 +209,10 @@ def _mwr(series, flows) -> float | None:
     cashflows = [(date.fromisoformat(start_date), -start_value)]
     for f in flows:
         if start_date < f["date"] <= end_date:
-            signed = -f["amount"] if f["kind"] == "deposit" else f["amount"]
-            cashflows.append((date.fromisoformat(f["date"]), signed))
+            # Investor perspective: a deposit is money paid in (negative), a
+            # withdrawal is money received (positive). Signed account impact
+            # (deposit > 0, withdrawal < 0) is simply negated.
+            cashflows.append((date.fromisoformat(f["date"]), -f["amount"]))
     cashflows.append((date.fromisoformat(end_date), end_value))
     return _xirr(cashflows)
 
@@ -222,17 +271,29 @@ def build_performance(
 
     start_date, start_value = series[0]
     end_date, end_value = series[-1]
-    simple_return = (end_value / start_value - 1.0) if start_value else None
+    simple_return = (
+        (end_value / start_value - 1.0) if start_value and len(series) >= 2 else None
+    )
 
+    period_flows = [f for f in flows if start_date < f["date"] <= end_date]
     total_contributed = None
     if flows:
-        total_contributed = sum(
-            f["amount"] if f["kind"] == "deposit" else -f["amount"] for f in flows
-        )
+        # Net capital contributed = signed account impact (deposit > 0,
+        # withdrawal < 0) summed over the period.
+        total_contributed = sum(f["amount"] for f in period_flows)
     else:
         notes.append(
             "No deposits/withdrawals imported: TWR collapses to simple change and "
             "MWR is unavailable. Import an IBKR Activity Statement for accurate flows."
+        )
+
+    foreign = sorted(
+        {f["currency"] for f in flows if f["currency"] and f["currency"] != account["currency"]}
+    )
+    if foreign:
+        notes.append(
+            f"Cash flows in {', '.join(foreign)} are summed with {account['currency']} "
+            "without FX conversion: TWR/MWR are approximate."
         )
 
     if len(series) < 2:
@@ -241,22 +302,46 @@ def build_performance(
             "a statement that includes NAV history."
         )
 
-    # Benchmark over the same window.
+    # Benchmark over the same window. The series is clipped to [start, end]:
+    # comparing returns measured over different windows is not valid.
     bench = get_benchmark_series(conn, settings.databank_dir, benchmark, start_date, end_date)
     warning = bench.get("warning")
     bench_series_out: list[dict[str, Any]] = []
     benchmark_return = None
+    bench_start = bench_end = None
     if len(bench["series"]) >= 2:
-        base = bench["series"][0]["close"]
-        for point in bench["series"]:
-            bench_series_out.append(
-                {
-                    "date": point["date"],
-                    "value": point["close"],
-                    "index": (point["close"] / base * 100.0) if base else None,
-                }
-            )
-        benchmark_return = bench["series"][-1]["close"] / base - 1.0
+        points = [p for p in bench["series"] if start_date <= p["date"] <= end_date]
+        if len(points) >= 2:
+            base = points[0]["close"]
+            bench_start, bench_end = points[0]["date"], points[-1]["date"]
+            for point in points:
+                bench_series_out.append(
+                    {
+                        "date": point["date"],
+                        "value": point["close"],
+                        "index": (point["close"] / base * 100.0) if base else None,
+                    }
+                )
+            benchmark_return = points[-1]["close"] / base - 1.0
+
+    def _near(a: str | None, b: str, days: int) -> bool:
+        if not a:
+            return False
+        try:
+            return abs((date.fromisoformat(a) - date.fromisoformat(b)).days) <= days
+        except ValueError:
+            return False
+
+    benchmark_aligned = bool(
+        benchmark_return is not None
+        and _near(bench_start, start_date, 7)
+        and _near(bench_end, end_date, 7)
+    )
+    if benchmark_return is not None and not benchmark_aligned:
+        notes.append(
+            f"Benchmark covers {bench_start} → {bench_end}, portfolio "
+            f"{start_date} → {end_date}: excess return is not shown."
+        )
 
     portfolio_series = [
         {
@@ -274,8 +359,11 @@ def build_performance(
         "start_value": start_value,
         "end_value": end_value,
         "benchmark_return": benchmark_return,
+        "benchmark_start": bench_start,
+        "benchmark_end": bench_end,
+        "benchmark_aligned": benchmark_aligned,
         "excess_return": (twr - benchmark_return)
-        if (twr is not None and benchmark_return is not None)
+        if (twr is not None and benchmark_return is not None and benchmark_aligned)
         else None,
         "capital_contributed": total_contributed,
         "snapshots": len(series),

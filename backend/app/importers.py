@@ -10,9 +10,16 @@ It also accepts a tiny canonical cash-flow CSV:
     date,kind,symbol,amount,currency,description
     2026-01-02,deposit,,10000,USD,Initial funding
 
-Sign convention for cash_flows: every amount is stored as a positive magnitude;
-``kind`` carries the direction (deposit / withdrawal / dividend / interest /
-fee / tax / other). The only exception is ``other``, which keeps its sign.
+Sign convention for cash_flows (signed cash impact on the account):
+
+- ``deposit``: positive; ``withdrawal``: negative.
+- ``dividend`` / ``interest`` / ``other``: signed (positive = cash in).
+- ``fee`` / ``tax``: negative (cash out).
+
+Legacy rows that still store withdrawals or fees as positive magnitudes are
+fixed by ``backend.app.db.normalize_cash_flow_signs`` (run by the schema
+migration). External ids hash magnitudes for these kinds, so re-importing an old
+statement does not duplicate rows.
 """
 
 from __future__ import annotations
@@ -43,13 +50,16 @@ def _to_float(value: Any) -> float | None:
     text = str(value).strip().replace(",", "")
     if not text:
         return None
+    # Accounting notation: "(1,234.56)" means -1234.56.
+    negative = text.startswith("(") and text.endswith(")")
     match = re.search(r"-?\d+(?:\.\d+)?", text)
     if not match:
         return None
     try:
-        return float(match.group())
+        number = float(match.group())
     except ValueError:
         return None
+    return -abs(number) if negative else number
 
 
 _DATE_RE = re.compile(
@@ -274,6 +284,27 @@ def _infer_kind(text: str) -> str:
     return "other"
 
 
+def _signed_amount(kind: str, amount: float) -> float:
+    """Cash-impact sign: deposit > 0, withdrawal/fee/tax < 0, others signed."""
+    if kind == "deposit":
+        return abs(amount)
+    if kind in {"withdrawal", "fee", "tax"}:
+        return -abs(amount)
+    return amount
+
+
+def _flow_external_id_amount(kind: str, amount: float) -> float:
+    """Sign-stable id input so re-imports survive a convention change.
+
+    The legacy importer hashed positive magnitudes for every kind except
+    ``other`` (withdrawals, fees, debit interest and negative dividends all lost
+    their sign). Hashing the same magnitude keeps the external id unchanged, so
+    re-importing an old statement neither duplicates the row nor inserts it again
+    with the new sign. ``other`` was always signed and keeps its sign.
+    """
+    return amount if kind == "other" else abs(amount)
+
+
 def _cash_records(records: dict[str, list[Record]]) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for section, default_kind in _CASH_SECTIONS.items():
@@ -285,8 +316,6 @@ def _cash_records(records: dict[str, list[Record]]) -> list[dict[str, Any]]:
                 record.pick("description", "type", "transaction type", default="")
             )
             kind = default_kind or _infer_kind(description)
-            if kind == "deposit" and "withdraw" in _norm(description):
-                kind = "withdrawal"
             flow_date = _date_only(
                 record.pick("date time", "date", "report date", "settle date")
             )
@@ -294,17 +323,21 @@ def _cash_records(records: dict[str, list[Record]]) -> list[dict[str, Any]]:
                 continue
             symbol = record.pick("symbol", default="")
             currency = (record.pick("currency", default="USD") or "USD").upper()
+            type_text = _norm(str(record.pick("type", "transaction type", default="")))
             signed_description = f"{description} {record.pick('type', default='')}".strip()
-            if kind == "other":
-                stored_amount = amount
-            else:
-                stored_amount = abs(amount)
-                if kind == "withdrawal" and amount > 0 and "withdraw" not in _norm(
-                    signed_description
-                ):
-                    # Some exports mark withdrawals with a positive sign in a
-                    # dedicated section; the kind already tells us the direction.
-                    stored_amount = abs(amount)
+            if kind in {"deposit", "withdrawal"}:
+                # Explicit "withdrawal" text wins; otherwise a negative amount
+                # is an outflow even inside a "Deposits" section (reversals,
+                # fees booked there); the section text is the last resort.
+                text = f"{type_text} {_norm(description)}"
+                if "withdraw" in text:
+                    kind = "withdrawal"
+                elif amount < 0:
+                    kind = "withdrawal"
+                elif "deposit" in text:
+                    kind = "deposit"
+            # Store the signed cash impact for every kind, not a magnitude.
+            stored_amount = _signed_amount(kind, amount)
             out.append(
                 {
                     "flow_date": flow_date,
@@ -314,7 +347,13 @@ def _cash_records(records: dict[str, list[Record]]) -> list[dict[str, Any]]:
                     "currency": currency,
                     "description": signed_description or kind,
                     "external_id": _synthetic_id(
-                        "cash", section, flow_date, kind, stored_amount, symbol, description
+                        "cash",
+                        section,
+                        flow_date,
+                        kind,
+                        _flow_external_id_amount(kind, stored_amount),
+                        symbol,
+                        description,
                     ),
                 }
             )
@@ -342,7 +381,13 @@ def _snapshot_records(records: dict[str, list[Record]]) -> list[dict[str, Any]]:
                     "as_of": as_of,
                     "net_liquidation": netliq,
                     "cash": _to_float(
-                        record.pick("cash", "cash balance", "total cash value", "cash value")
+                        record.pick(
+                            "ending cash",
+                            "cash",
+                            "cash balance",
+                            "total cash value",
+                            "cash value",
+                        )
                     ),
                     "gross_position_value": _to_float(
                         record.pick(
@@ -430,6 +475,8 @@ def _parse_simple_cashflows(rows: list[list[str]]) -> tuple[list[dict[str, Any]]
         kind = kind or "other"
         if kind not in {"deposit", "withdrawal", "dividend", "interest", "fee", "tax", "other"}:
             kind = _infer_kind(kind)
+        if kind == "deposit" and amount < 0:
+            kind = "withdrawal"
         symbol = row[symbol_idx] if symbol_idx is not None and symbol_idx < len(row) else ""
         currency = (
             row[currency_idx]
@@ -439,7 +486,7 @@ def _parse_simple_cashflows(rows: list[list[str]]) -> tuple[list[dict[str, Any]]
         description = (
             row[desc_idx] if desc_idx is not None and desc_idx < len(row) else kind
         )
-        stored = amount if kind == "other" else abs(amount)
+        stored = _signed_amount(kind, amount)
         out.append(
             {
                 "flow_date": flow_date,
@@ -449,7 +496,12 @@ def _parse_simple_cashflows(rows: list[list[str]]) -> tuple[list[dict[str, Any]]
                 "currency": currency.upper(),
                 "description": description,
                 "external_id": _synthetic_id(
-                    "simple", flow_date, kind, stored, symbol, description
+                    "simple",
+                    flow_date,
+                    kind,
+                    _flow_external_id_amount(kind, stored),
+                    symbol,
+                    description,
                 ),
             }
         )
@@ -540,14 +592,17 @@ def apply_import(
     parsed: dict[str, Any],
     requested_account: str | None = None,
 ) -> dict[str, Any]:
-    account_id = (
-        requested_account
-        or parsed.get("account_id")
-        or conn.execute("SELECT account_id FROM accounts ORDER BY created_at DESC LIMIT 1")
-        .fetchone()
-    )
-    if isinstance(account_id, sqlite3.Row):
-        account_id = account_id[0]
+    account_id = requested_account or parsed.get("account_id")
+    if not account_id:
+        known = conn.execute("SELECT account_id FROM accounts ORDER BY created_at").fetchall()
+        if len(known) > 1:
+            raise ValueError(
+                "The statement does not identify an account and several exist in the "
+                "database ("
+                + ", ".join(row[0] for row in known)
+                + "). Pass account_id explicitly to avoid writing into the wrong book."
+            )
+        account_id = known[0][0] if known else None
     if not account_id:
         raise ValueError(
             "No account id found in the statement and none exists in the database. "
@@ -598,7 +653,7 @@ def apply_import(
                 position, avg_cost, market_price, market_value, unrealized_pnl,
                 realized_pnl, multiplier, asset_class, source, ingested_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'statement_import', ?)
-            ON CONFLICT(account_id, as_of, symbol, sec_type, currency) DO UPDATE SET
+            ON CONFLICT(account_id, as_of, symbol, sec_type, currency, con_id) DO UPDATE SET
                 position = excluded.position,
                 avg_cost = excluded.avg_cost,
                 market_price = excluded.market_price,
@@ -615,7 +670,7 @@ def apply_import(
                 pos["sec_type"],
                 pos["currency"],
                 pos.get("exchange"),
-                pos.get("con_id"),
+                pos.get("con_id") or 0,
                 pos.get("position"),
                 pos.get("avg_cost"),
                 pos.get("market_price"),

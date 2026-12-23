@@ -13,20 +13,27 @@ from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from typing import Any
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from .advanced import build_advanced
+from .analytics import build_analytics
 from .benchmarks import get_benchmark_series
 from .config import SETTINGS
-from .db import connect, init_db, table_counts
+from .db import connect, init_db, table_counts, utcnow_iso
+from .fundamentals import build_fundamentals
 from .ibkr import IBKRError, fetch_snapshot
 from .importers import apply_import, parse_statement
 from .ingest import sync_from_ibkr
+from .journal import create_entry, delete_entry, list_entries
+from .optimizer import build_construction
 from .performance import build_performance
+from .risk import build_risk
 from .queries import (
     cashflows_view,
     get_account,
+    last_successful_sync,
     last_sync,
     overview,
     positions_view,
@@ -44,6 +51,14 @@ MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db(SETTINGS.db_path)
+    with connect(SETTINGS.db_path) as conn:
+        # A run left "running" by a crash would otherwise show as active forever.
+        conn.execute(
+            """UPDATE sync_runs SET status='error', finished_at=?,
+                      message=COALESCE(message, 'interrupted by restart')
+               WHERE status='running'""",
+            (utcnow_iso(),),
+        )
     log.info("Portfolio OS ready. DB=%s IB=%s:%s", SETTINGS.db_path, SETTINGS.ib_host, SETTINGS.ib_port)
     yield
 
@@ -64,13 +79,22 @@ async def status(probe: bool = Query(False)) -> dict[str, Any]:
     with connect(SETTINGS.db_path) as conn:
         account = get_account(conn)
         sync = last_sync(conn)
+        last_ok = last_successful_sync(conn)
         counts = table_counts(conn)
+        accounts = [
+            dict(row)
+            for row in conn.execute(
+                "SELECT account_id, label, currency, is_paper FROM accounts ORDER BY created_at"
+            ).fetchall()
+        ]
 
     payload: dict[str, Any] = {
         "ok": True,
         "phase": 1,
         "account": account,
+        "accounts": accounts,
         "last_sync": sync,
+        "last_successful_sync": last_ok,
         "counts": counts,
         "ibkr": {
             "host": SETTINGS.ib_host,
@@ -123,11 +147,11 @@ def meta() -> dict[str, Any]:
         "sync_history": history,
         "modules": [
             {"id": "overview", "number": "01", "title": "Portfolio Overview", "phase": 1, "status": "live"},
-            {"id": "analytics", "number": "02", "title": "Portfolio Analytics", "phase": 2, "status": "scaffold"},
-            {"id": "risk", "number": "03", "title": "Risk Management", "phase": 3, "status": "scaffold"},
-            {"id": "research", "number": "04", "title": "Quality Compounder Research", "phase": 4, "status": "scaffold"},
-            {"id": "construction", "number": "05", "title": "Portfolio Construction", "phase": 5, "status": "scaffold"},
-            {"id": "journal", "number": "06", "title": "Investment Journal", "phase": 6, "status": "scaffold"},
+            {"id": "analytics", "number": "02", "title": "Portfolio Analytics", "phase": 2, "status": "live"},
+            {"id": "risk", "number": "03", "title": "Risk Management", "phase": 3, "status": "live"},
+            {"id": "research", "number": "04", "title": "Quality Compounder Research", "phase": 4, "status": "partial"},
+            {"id": "construction", "number": "05", "title": "Portfolio Construction", "phase": 5, "status": "live"},
+            {"id": "journal", "number": "06", "title": "Investment Journal", "phase": 6, "status": "live"},
         ],
     }
 
@@ -179,6 +203,85 @@ def api_performance(
 ) -> dict[str, Any]:
     with connect(SETTINGS.db_path) as conn:
         return build_performance(conn, SETTINGS, benchmark=benchmark, period=period)
+
+
+# --------------------------------------------------------------------------- #
+# Phase 2/3 analytics on the book + Phase 1-6 research artifacts
+# --------------------------------------------------------------------------- #
+@app.get("/api/analytics")
+def api_analytics(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=30, le=3650),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_analytics(conn, SETTINGS, benchmark=benchmark, window_days=window_days)
+
+
+@app.get("/api/risk")
+def api_risk(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    period: str = Query(default="ALL"),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_risk(conn, SETTINGS, benchmark=benchmark, period=period)
+
+
+@app.get("/api/fundamentals")
+def api_fundamentals() -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_fundamentals(conn, SETTINGS)
+
+
+@app.get("/api/construction")
+def api_construction(
+    window_days: int = Query(default=365, ge=60, le=3650),
+    max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
+    allow_price_sync: bool = Query(default=False),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_construction(
+            conn,
+            SETTINGS,
+            window_days=window_days,
+            max_weight=max_weight,
+            allow_price_sync=allow_price_sync,
+        )
+
+
+@app.get("/api/advanced")
+def api_advanced(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_advanced(conn, SETTINGS, benchmark=benchmark, window_days=window_days)
+
+
+# --------------------------------------------------------------------------- #
+# Investment journal (the only user-authored writes in the app)
+# --------------------------------------------------------------------------- #
+@app.get("/api/journal")
+def api_journal(limit: int = Query(default=100, ge=1, le=500)) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return {"entries": list_entries(conn, limit=limit)}
+
+
+@app.post("/api/journal")
+def api_journal_create(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        try:
+            return create_entry(conn, payload)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.delete("/api/journal/{entry_id}")
+def api_journal_delete(entry_id: int) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        deleted = delete_entry(conn, entry_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail=f"Journal entry {entry_id} not found.")
+    return {"deleted": entry_id}
 
 
 # --------------------------------------------------------------------------- #

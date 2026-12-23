@@ -83,3 +83,21 @@ This file maps every implemented formula to its location: `file`, `function/clas
 | Autoencoder vs 3-component PCA; DM vs PCA | `06_advanced_lab.ipynb` cell 9 |
 | Isolation Forest/Mahalanobis/autoencoder anomaly detection; Mann–Whitney stress separation | `06_advanced_lab.ipynb` cell 10 |
 | Hierarchical/spectral clustering; gap/silhouette K selection; rolling ARI stability | `06_advanced_lab.ipynb` cell 11 |
+
+## Dashboard backend (`backend/app`) — separate from the research stack
+
+| Formula | Location |
+|---|---|
+| TWR `r_t = (NAV_t - F_t) / NAV_{t-1} - 1`, `I_t = ∏(1+r_t)` | `performance.py` `_twr_index`, `book_index` |
+| MWR/XIRR `∑ C_t (1+r)^{-Δt/365} = 0` by bisection | `performance.py` `_xirr`, `_mwr` |
+| Period returns from last index value per period; first bucket skipped, last flagged partial | `performance.py` `_periodic` |
+| Annualisation from elapsed calendar time: `(V_T/V_0)^{1/years} - 1`, `σ·√(n_returns/years)` | `risk.py` `build_risk` |
+| Historical VaR/ES, Gaussian VaR/ES, Cornish-Fisher with `|z_CF| > 4` rejection | `risk.py` `historical_var_es`, `normal_var_es`, `cornish_fisher_var` |
+| EWMA variance, λ = 0.94 | `risk.py` `ewma_volatility` |
+| Beta/R²/alpha on common dates | `risk.py` `beta_alpha` |
+| HHI and effective N | `analytics.py` `concentration` |
+| Price-first aligned returns over common dates | `analytics.py` `aligned_returns`, `live_return_matrix` |
+| Benchmark return over the portfolio's own intervals | `analytics.py` `benchmark_return_on_dates` |
+| OAS shrinkage, capped-simplex projection, min variance (PGD), risk parity (CCD), HRP | `optimizer.py` |
+
+Reference checks for these are in `tests/test_backend_*.py` (VaR/ES vs NumPy, XIRR vs SciPy, min variance vs cvxpy, risk parity vs ERC, OAS vs sklearn).

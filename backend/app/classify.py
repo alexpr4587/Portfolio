@@ -18,7 +18,7 @@ KNOWN_ETFS: frozenset[str] = frozenset(
         "ARKG", "ARKW", "BOTZ", "ROBO", "ICLN", "TAN", "LIT", "REMX", "GDX",
         "GDXJ", "SLV", "GLD", "IAU", "USO", "TLT", "IEF", "SHY", "BND", "AGG",
         "LQD", "HYG", "JNK", "EMB", "TIP", "VNQ", "SCHH", "VXUS", "VBR",
-        "VBK", "VSS", "AVUV", "AVDV", "DFAC", "DFAI", "DFAE", "DFEM",
+        "VBK", "VSS", "AVUV", "AVDV", "DFAC", "DFAI", "DFAE", "DFEM", "SPMO",
     }
 )
 

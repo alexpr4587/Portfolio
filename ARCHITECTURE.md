@@ -89,7 +89,8 @@ Portfolio/
 │       ├── preferences.js        localStorage theme/density/defaults
 │       ├── actions.js            sync / refresh / import actions
 │       ├── components/           panel, table, chart, status, filters, modal, toast
-│       └── views/                overview, portfolio, data, settings, placeholder
+│       └── views/                overview, portfolio, analytics, risk, research,
+│                                 construction, journal, data, settings
 │
 ├── data/                         (gitignored) portfolio.db, exports
 │   └── .gitkeep
@@ -180,10 +181,11 @@ DATABANK's medallion workflow.
 | `instrument_meta` | one row per symbol | `asset_class`, `sector` | manual overrides |
 | `benchmark_prices` | symbol/date | `close`, `source` | offline, reproducible benchmark cache |
 
-**Sign convention for `cash_flows`:** all amounts are positive magnitudes except
-`other`; `kind` carries direction. So `deposit + withdrawal` are both stored
-positive, and `capital_contributed = Σdeposits − Σwithdrawals`. This makes TWR
-flow adjustment and XIRR unambiguous.
+**Sign convention for `cash_flows`:** `amount` is the signed cash impact on the
+account: `deposit > 0`, `withdrawal < 0`, `dividend`/`interest`/`other` signed,
+`fee`/`tax < 0`. So `capital_contributed = Σamount` over deposit/withdrawal rows
+and TWR/XIRR read the sign directly. A schema migration normalises legacy rows
+that stored withdrawals as positive magnitudes.
 
 ### Why SQLite and not Postgres?
 A single user, a few thousand rows, zero operations. SQLite is a file you can
@@ -224,7 +226,7 @@ These formulas are explained again, with worked examples and exercises, in
 
 ## 6. Where Phases 2–6 plug in
 
-The placeholders in the UI name the target files. The intended graduation path:
+All six modules now run their own backend pipeline from the book of record: `analytics.py` (P2), `risk.py` (P3), `fundamentals.py` (P4), `optimizer.py` (P5), `advanced.py` + `journal.py` (P6). The graduation pattern, for extending them:
 
 ```
 research/notebooks/02_analytics_lab.ipynb
@@ -236,7 +238,7 @@ backend/app/analytics.py         new read module: allocation, exposure, correlat
 GET /api/analytics                new route in main.py
         │
         ▼
-frontend/js/views/<module>.js     replace the module-02 placeholder with a real view
+frontend/js/views/<module>.js     wire the real view to the new route
 ```
 
 Same pattern for:

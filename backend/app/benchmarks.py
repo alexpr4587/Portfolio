@@ -18,6 +18,21 @@ from typing import Any
 from .db import utcnow_iso
 
 
+def _dense_enough(dates: list[str]) -> bool:
+    """Reject caches that cover a range only nominally (few points / big holes)."""
+    try:
+        parsed = [date.fromisoformat(d) for d in dates]
+    except ValueError:
+        return False
+    if len(parsed) < 2:
+        return False
+    if any((b - a).days > 10 for a, b in zip(parsed, parsed[1:])):
+        return False
+    span = (parsed[-1] - parsed[0]).days
+    expected_business_days = max(2.0, span * 5.0 / 7.0)
+    return len(parsed) >= 0.5 * expected_business_days
+
+
 def _cache_covers(
     conn: sqlite3.Connection, symbol: str, start: str, end: str
 ) -> list[dict[str, Any]] | None:
@@ -34,7 +49,7 @@ def _cache_covers(
             "SELECT date, close FROM benchmark_prices WHERE symbol=? AND date BETWEEN ? AND ? ORDER BY date",
             (symbol, start, end),
         ).fetchall()
-        if len(rows) >= 2:
+        if len(rows) >= 2 and _dense_enough([r["date"] for r in rows]):
             return [{"date": r["date"], "close": float(r["close"])} for r in rows]
     return None
 
@@ -140,6 +155,7 @@ def get_benchmark_series(
     symbol: str,
     start: str,
     end: str,
+    allow_network: bool = True,
 ) -> dict[str, Any]:
     symbol = (symbol or "SPY").upper()
     warning: str | None = None
@@ -150,7 +166,7 @@ def get_benchmark_series(
 
     series = _from_databank(databank_dir, symbol, start, end)
     source = "databank"
-    if len(series) < 2:
+    if len(series) < 2 and allow_network:
         series = _from_yfinance(symbol, start, end)
         source = "yfinance"
     if len(series) < 2:

@@ -606,7 +606,8 @@ date,kind,symbol,amount,currency,description
 2026-03-01,fee,,−4.50,USD,Market data
 ```
 `kind ∈ {deposit, withdrawal, dividend, interest, fee, tax, other}`. Amounts are
-positive magnitudes except `other`.
+signed cash impacts: `deposit` > 0, `withdrawal`/`fee`/`tax` < 0, and
+`dividend`/`interest`/`other` keep their sign (positive = cash in).
 
 ### 7.5 IBKR pitfalls
 

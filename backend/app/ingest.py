@@ -70,6 +70,15 @@ def _upsert_snapshot(conn, account_id: str, as_of: str, snap: dict[str, Any], no
     )
 
 
+def _position_key(row) -> tuple:
+    return (
+        row["symbol"],
+        row["sec_type"],
+        row["currency"],
+        row["con_id"] or 0,
+    )
+
+
 def _upsert_positions(conn, account_id: str, as_of: str, positions, now: str) -> int:
     count = 0
     for p in positions:
@@ -80,9 +89,8 @@ def _upsert_positions(conn, account_id: str, as_of: str, positions, now: str) ->
                 position, avg_cost, market_price, market_value, unrealized_pnl,
                 realized_pnl, multiplier, asset_class, source, ingested_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ibkr_sync', ?)
-            ON CONFLICT(account_id, as_of, symbol, sec_type, currency) DO UPDATE SET
+            ON CONFLICT(account_id, as_of, symbol, sec_type, currency, con_id) DO UPDATE SET
                 exchange = excluded.exchange,
-                con_id = excluded.con_id,
                 position = excluded.position,
                 avg_cost = excluded.avg_cost,
                 market_price = excluded.market_price,
@@ -101,7 +109,7 @@ def _upsert_positions(conn, account_id: str, as_of: str, positions, now: str) ->
                 p["sec_type"],
                 p["currency"],
                 p.get("exchange"),
-                p.get("con_id"),
+                p.get("con_id") or 0,
                 p.get("position"),
                 p.get("avg_cost"),
                 p.get("market_price"),
@@ -114,6 +122,18 @@ def _upsert_positions(conn, account_id: str, as_of: str, positions, now: str) ->
             ),
         )
         count += 1
+
+    # The broker snapshot is authoritative for this date: remove synced rows
+    # that are no longer held (e.g. a position closed before a same-day resync).
+    incoming = {_position_key(p) for p in positions}
+    existing = conn.execute(
+        """SELECT id, symbol, sec_type, currency, con_id FROM positions
+           WHERE account_id=? AND as_of=? AND COALESCE(source, 'ibkr_sync')='ibkr_sync'""",
+        (account_id, as_of),
+    ).fetchall()
+    stale = [row["id"] for row in existing if _position_key(row) not in incoming]
+    if stale:
+        conn.executemany("DELETE FROM positions WHERE id=?", [(row_id,) for row_id in stale])
     return count
 
 
@@ -126,7 +146,9 @@ def _insert_transactions(conn, account_id: str, executions, now: str) -> int:
         mult = e.get("multiplier") or 1.0
         price = e.get("price") or 0.0
         gross = qty * price * mult
-        net = -gross if e.get("side") == "BUY" else gross
+        # Cash impact includes commission (IBKR reports it as a negative number
+        # for both sides), so BUY = -gross + commission, SELL = +gross + commission.
+        net = (-gross if e.get("side") == "BUY" else gross) + (e.get("commission") or 0.0)
         cursor = conn.execute(
             """
             INSERT OR IGNORE INTO transactions(

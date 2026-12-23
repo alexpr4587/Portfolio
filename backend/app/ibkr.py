@@ -172,9 +172,13 @@ async def fetch_snapshot(settings: Settings) -> dict[str, Any]:
             readonly=True,
         )
     except Exception as exc:  # noqa: BLE001
+        # str(TimeoutError()) is empty; never surface a blank reason.
+        name = type(exc).__name__
+        reason = str(exc).strip()
+        detail = f"{name}: {reason}" if reason and reason != name else name
         raise IBKRError(
             f"Could not connect to IB Gateway at {settings.ib_host}:{settings.ib_port} "
-            f"(client id {settings.ib_client_id}): {exc}"
+            f"(client id {settings.ib_client_id}): {detail}"
         ) from exc
 
     try:
