@@ -25,4 +25,12 @@ This research stack is exploratory and subject to the following limitations. The
 ## Scope
 - Not a trading system: no order endpoints; nothing is wired to IBKR or a brokerage account.
 - Not a buy list or price target: Phase 4 implied-growth figures are expectations embedded in prices under stated assumptions.
-- Phases 2–6 in `backend/app/` are placeholders; research notebooks are not connected to the UI/backend.
+- The dashboard's Phase 2–6 pipeline runs on the book of record and local price data: it computes what the data supports and shows explicit coverage warnings otherwise (e.g. no fundamentals source yet, short NAV history). The research notebooks are separate and not wired into the app.
+
+## Dashboard (backend/app)
+- Returns are snapshot-to-snapshot: TWR assumes cash flows occur at the end of their date and chains across missing days. With sparse snapshots this approximates true time-weighted return.
+- Annualised return/volatility use elapsed calendar time and the observed snapshot frequency; VaR/ES are per snapshot interval, not necessarily one day.
+- No FX conversion is performed. Positions and cash flows in non-base currencies are summed with an explicit warning, not converted.
+- Construction weights and turnover cover only symbols with local price history; they are renormalised over that subset and `book_coverage` reports how much of the book is included.
+- Component risk, correlations and benchmark-relative statistics use local price sources (position history, benchmark cache, DATABANK) and are unavailable when those are missing.
+- The account shown is the one with the newest snapshot; there is no account switcher.

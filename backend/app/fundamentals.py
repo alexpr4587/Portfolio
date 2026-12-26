@@ -51,17 +51,43 @@ def _count_parquet(path: Path, limit: int = 5000) -> int:
     return count
 
 
+DISABLED_STATEMENT_FIELDS = [
+    "ROIC",
+    "Operating margin",
+    "Net margin",
+    "Free cash flow",
+    "Reverse DCF",
+]
+
+
 def fundamentals_sources(settings: Settings) -> dict[str, Any]:
-    """Where statement data could come from, and whether it does today."""
+    """Where statement data could come from, and whether it does today.
+
+    Degradation is explicit, never silent: silver fundamentals parquet is
+    the only wired-ready source. Bronze SEC facts may exist in the lake
+    without a ticker mapping, in which case the reason says so instead of
+    pretending the metrics were computed.
+    """
     lake_files = _count_parquet(settings.databank_dir / "silver" / "fundamentals")
+    bronze_files = _count_parquet(
+        settings.databank_dir / "bronze" / "fundamentals" / "sec" / "sec_facts"
+    )
+    if lake_files:
+        databank_reason = None
+    elif bronze_files:
+        databank_reason = (
+            f"Bronze SEC facts present ({bronze_files} parquet file(s)) but no "
+            "silver fundamentals parquet and no ticker-to-CIK mapping is wired."
+        )
+    else:
+        databank_reason = "No fundamentals parquet in the lake yet."
     return {
         "databank_fundamentals": {
             "available": lake_files > 0,
             "path": str(settings.databank_dir / "silver" / "fundamentals"),
             "parquet_files": lake_files,
-            "reason": None
-            if lake_files
-            else "No fundamentals parquet in the lake yet.",
+            "bronze_sec_facts_files": bronze_files,
+            "reason": databank_reason,
         },
         "ibkr_fundamentals": {
             "available": False,
@@ -69,7 +95,9 @@ def fundamentals_sources(settings: Settings) -> dict[str, Any]:
         },
         "statement_metrics": {
             "available": False,
-            "reason": "ROIC / margins / FCF / reverse-DCF need one of the sources above.",
+            "disabled_fields": list(DISABLED_STATEMENT_FIELDS),
+            "reason": "ROIC / margins / FCF / reverse-DCF need one of the sources above; "
+            "these fields stay disabled (no score is invented) until one is wired.",
         },
     }
 
@@ -107,10 +135,14 @@ def build_fundamentals(conn: sqlite3.Connection, settings: Settings) -> dict[str
     if symbols:
         placeholders = ",".join("?" for _ in symbols)
         for row in conn.execute(
-            f"SELECT symbol, name, sector FROM instrument_meta WHERE symbol IN ({placeholders})",
+            f"SELECT symbol, name, sector, subsector FROM instrument_meta WHERE symbol IN ({placeholders})",
             symbols,
         ):
-            meta[row["symbol"]] = {"name": row["name"], "sector": row["sector"]}
+            meta[row["symbol"]] = {
+                "name": row["name"],
+                "sector": row["sector"],
+                "subsector": row["subsector"],
+            }
 
     dividends = _dividends_by_symbol(conn, account_id)
 
@@ -127,6 +159,7 @@ def build_fundamentals(conn: sqlite3.Connection, settings: Settings) -> dict[str
                 "symbol": p["symbol"],
                 "name": p["name"] or meta.get(p["symbol"], {}).get("name"),
                 "sector": meta.get(p["symbol"], {}).get("sector"),
+                "subsector": meta.get(p["symbol"], {}).get("subsector"),
                 "asset_class": p["asset_class"],
                 "currency": p["currency"] or currency,
                 "quantity": p["quantity"],
@@ -200,8 +233,13 @@ def build_fundamentals(conn: sqlite3.Connection, settings: Settings) -> dict[str
         "exposures": {"sector": sector_rows},
         "concentration": concentration(weights),
         "sources": sources,
+        "statement_metrics": {
+            **sources["statement_metrics"],
+            "per_holding": "disabled",
+        },
         "coverage": {
             "sector_known": sector_known,
+            "meta_known": sum(1 for row in holdings if row.get("name")),
             "positions": len(holdings),
             "warnings": warnings,
         },

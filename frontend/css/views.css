@@ -107,7 +107,7 @@
   height: 100%;
   background: var(--accent);
   border-radius: 8px;
-  box-shadow: 0 0 14px rgba(74, 134, 184, 0.45);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
   transition: width var(--dur) var(--ease);
 }
 
@@ -197,7 +197,7 @@
   height: 100%;
   background: var(--accent);
   border-radius: 8px;
-  box-shadow: 0 0 14px rgba(74, 134, 184, 0.45);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .table-note {
@@ -710,4 +710,324 @@ body[data-density="compact"] .health-item {
   .chart-empty {
     min-height: 140px;
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Phase 2–6 views: exposures, research snapshots, artifacts, JSON, heatmaps   */
+/* -------------------------------------------------------------------------- */
+
+.exposure-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.exposure-donut {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exposure-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exposure-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.exposure-title {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.exposure-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 48px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.exposure-row .weight-bar {
+  margin-top: 0;
+}
+
+.exposure-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.exposure-val {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.heatmap-wrap {
+  overflow-x: auto;
+}
+
+.heatmap-svg {
+  display: block;
+  margin: 0 auto;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--muted);
+}
+
+.heat-cell {
+  stroke: var(--bg-elev);
+  stroke-width: 1;
+}
+
+.heat-pos {
+  fill: var(--pos);
+}
+
+.heat-neg {
+  fill: var(--neg);
+}
+
+.heat-na {
+  fill: var(--surface-3);
+}
+
+.heat-label {
+  fill: var(--text);
+  font-size: 8.5px;
+  pointer-events: none;
+}
+
+.weight-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.weight-cell .weight-bar {
+  width: 90px;
+  margin-top: 0;
+}
+
+.cluster-list,
+.journal-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cluster-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12px;
+}
+
+.cluster-row:last-child {
+  border-bottom: 0;
+}
+
+.journal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.journal-form-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.journal-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.journal-entry {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.journal-entry:last-child {
+  border-bottom: 0;
+}
+
+.journal-entry-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.journal-date {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.journal-entry-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.journal-body {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+
+/* Quant Lab */
+.quant-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.quant-controls .field {
+  min-width: 132px;
+}
+
+.quant-controls .field > span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.quant-controls .select {
+  width: 100%;
+}
+
+.quant-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.cluster-strip {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+}
+
+.cluster-chip {
+  flex: 1 1 0;
+  min-width: 34px;
+  padding: 7px 3px;
+  border-radius: var(--radius-xs);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: #fbf7ef;
+  text-shadow: 0 1px 2px rgba(16, 18, 24, 0.5);
+}
+
+.cluster-chip span {
+  white-space: nowrap;
+}
+
+.quant-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.quant-link:hover {
+  text-decoration: underline;
+}
+
+/* Monthly heatmap */
+.month-heat table.data td,
+.month-heat table.data th {
+  text-align: center;
+  padding: 7px 6px;
+}
+
+.month-heat table.data td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.month-heat table.data th.num {
+  text-align: center;
+}
+
+.heat-na-cell {
+  color: var(--faint);
+  background: var(--surface-2);
+}
+
+/* Long Analytics / Quant Lab pages: keep page scroll on the document and
+   let wide tables/charts scroll inside their own panel, never blow out
+   the grid track or clip the next card. */
+html {
+  scrollbar-gutter: stable;
+}
+
+.content {
+  min-width: 0;
+}
+
+.grid > *,
+.metric-grid > * {
+  min-width: 0;
+}
+
+.grid .panel,
+.grid .table-wrap,
+.grid .chart-shell {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.table-wrap {
+  min-width: 0;
+}
+
+.panel-body .table-wrap {
+  overflow-x: auto;
 }

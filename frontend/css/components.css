@@ -52,12 +52,16 @@
   box-shadow: var(--shadow-glow);
 }
 
+:root[data-theme="light"] .btn-primary {
+  color: var(--q-ivory);
+}
+
 .btn-primary:hover {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
   color: #0f0e0d;
   transform: translateY(-1px);
-  box-shadow: 0 0 24px rgba(74, 134, 184, 0.35);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .btn-ghost {
@@ -216,19 +220,19 @@
 
 .chip-pos {
   color: var(--pos);
-  border-color: rgba(167, 215, 165, 0.4);
+  border-color: color-mix(in srgb, var(--pos) 45%, transparent);
   background: var(--pos-soft);
 }
 
 .chip-neg {
   color: var(--neg);
-  border-color: rgba(232, 164, 164, 0.4);
+  border-color: color-mix(in srgb, var(--neg) 45%, transparent);
   background: var(--neg-soft);
 }
 
 .chip-warn {
   color: var(--warn);
-  border-color: rgba(232, 194, 138, 0.4);
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
   background: var(--warn-soft);
 }
 
@@ -298,15 +302,15 @@
 
 .status-pill.ok {
   color: var(--pos);
-  border-color: rgba(167, 215, 165, 0.35);
+  border-color: color-mix(in srgb, var(--pos) 40%, transparent);
 }
 .status-pill.warn {
   color: var(--warn);
-  border-color: rgba(232, 194, 138, 0.35);
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
 }
 .status-pill.err {
   color: var(--neg);
-  border-color: rgba(232, 164, 164, 0.35);
+  border-color: color-mix(in srgb, var(--neg) 40%, transparent);
 }
 
 /* Panels */
@@ -770,7 +774,7 @@ table.data tfoot td.num {
 
 .chart-line.primary {
   stroke: var(--chart-1);
-  filter: drop-shadow(0 0 10px rgba(74, 134, 184, 0.3));
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--chart-1) 30%, transparent));
 }
 
 .chart-line.secondary {
@@ -935,6 +939,41 @@ table.data tfoot td.num {
 .chart-stat .v.neg { color: var(--neg); }
 .chart-stat .v.flat { color: var(--muted); }
 
+/* Quant chart text (SVG) — notebook palette labels */
+.q-marker-label {
+  fill: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.q-axis-small {
+  fill: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.q-legend {
+  margin-bottom: 10px;
+}
+
+.q-spark {
+  width: 100%;
+  min-width: 90px;
+}
+
+.q-spark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.q-spark-empty {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
 .chart-method {
   margin-top: 10px;
   font-family: var(--font-mono);
@@ -1091,12 +1130,12 @@ table.data tfoot td.num {
 }
 
 .error-state {
-  border-color: rgba(232, 164, 164, 0.4);
+  border-color: color-mix(in srgb, var(--neg) 45%, transparent);
 }
 
 .error-state .empty-icon {
   color: var(--neg);
-  border-color: rgba(232, 164, 164, 0.35);
+  border-color: color-mix(in srgb, var(--neg) 40%, transparent);
   background: var(--neg-soft);
 }
 

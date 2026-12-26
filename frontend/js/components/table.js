@@ -3,6 +3,8 @@
    ========================================================================== */
 
 import { el } from "../dom.js";
+import { panel } from "./panel.js";
+import { emptyState } from "./status.js";
 
 export function dataTable({
   columns,
@@ -102,4 +104,86 @@ export function dataTable({
   }
 
   return table;
+}
+
+export function cellText(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "number") {
+    if (Number.isInteger(value)) return String(value);
+    return Number(value.toPrecision(6)).toString();
+  }
+  if (typeof value === "boolean") return value ? "yes" : "no";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+
+function autoColumns(rows) {
+  const keys = [];
+  rows.forEach((row) => {
+    Object.keys(row).forEach((key) => {
+      if (key !== "index" && !keys.includes(key)) keys.push(key);
+    });
+  });
+  return keys.map((key) => ({
+    key,
+    label: key,
+    align: rows.every(
+      (row) => row[key] === null || row[key] === undefined || typeof row[key] === "number",
+    )
+      ? "right"
+      : "left",
+    render: (row) => cellText(row[key]),
+  }));
+}
+
+export function recordsTable({
+  title,
+  sub,
+  rows,
+  columns = null,
+  maxRows = 12,
+  footer,
+  emptyText = "No rows.",
+}) {
+  if (!rows || !rows.length) {
+    return panel({
+      title,
+      sub,
+      body: emptyState({ icon: "inbox", title: "Nothing to show", text: emptyText }),
+    });
+  }
+  const trimmed = rows.slice(0, maxRows);
+  return panel({
+    title,
+    sub,
+    flush: true,
+    body: el(
+      "div",
+      { class: "table-wrap" },
+      dataTable({ columns: columns || autoColumns(trimmed), rows: trimmed }),
+    ),
+    foot:
+      rows.length > maxRows
+        ? `Showing ${maxRows} of ${rows.length} rows.`
+        : footer,
+  });
+}
+
+export function kvTable({ title, sub, entries, footer }) {
+  const rows = Object.entries(entries || {}).map(([key, value]) => ({ key, value }));
+  return recordsTable({
+    title,
+    sub,
+    rows,
+    columns: [
+      { key: "key", label: "Metric" },
+      {
+        key: "value",
+        label: "Value",
+        align: "right",
+        render: (row) => cellText(row.value),
+      },
+    ],
+    footer,
+  });
 }

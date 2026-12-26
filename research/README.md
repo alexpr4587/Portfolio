@@ -65,7 +65,7 @@ A model may move into `backend/app/` when it has:
 - [ ] a short note on limitations.
 
 Then: add `<module>.py`, a route in `backend/app/main.py`, and replace the
-corresponding placeholder under `frontend/js/views/`.
+corresponding view under `frontend/js/views/`.
 
 ## Quant research map
 
@@ -84,7 +84,7 @@ corresponding placeholder under `frontend/js/views/`.
 | 5 Construction | `Phases/05_construction_lab.ipynb` | `research/models/` | `optimizer.py` |
 | 6 Advanced | `Phases/06_advanced_lab.ipynb` | `research/models/` | `research.py` |
 
-The `Phases/` notebooks are research-only and runnable end-to-end offline from dated frozen snapshots (`phase_utils.py` loads snapshot data; `book.py` exports/loads the canonical Phase 1 research books). They are not wired to the dashboard or backend. See `Phases/README.md` for details. The UI placeholders name the production backend targets.
+The `Phases/` notebooks are research-only and runnable end-to-end offline from dated frozen snapshots (`phase_utils.py` loads snapshot data; `book.py` exports/loads the canonical Phase 1 research books). They are not wired to the dashboard: the app runs its own pipeline (`backend/app/analytics.py`, `risk.py`, `fundamentals.py`, `optimizer.py`, `advanced.py`, `journal.py`) from the book of record, and the notebooks remain the place for research and experimentation. See `Phases/README.md` for details.
 
 ## Reading order
 

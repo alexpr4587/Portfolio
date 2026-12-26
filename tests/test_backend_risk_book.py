@@ -76,6 +76,47 @@ def test_single_snapshot_has_no_drawdown(tmp_path):
     conn.close()
 
 
+def _seed_price_cache(conn, symbols=("AAA", "BBB", "SPY"), points=200, seed=3):
+    """Dense daily closes ending 2026-12-24, as the yfinance backfill leaves them."""
+    rng = np.random.default_rng(seed)
+    days = []
+    day = date(2026, 12, 24)
+    while len(days) < points:
+        if day.weekday() < 5:
+            days.append(day.isoformat())
+        day -= timedelta(days=1)
+    days.reverse()
+    for symbol in symbols:
+        price = 100.0
+        for day_iso in days:
+            price *= float(1.0 + rng.normal(0.0004, 0.01))
+            conn.execute(
+                "INSERT INTO benchmark_prices(symbol, date, close, source, fetched_at)"
+                " VALUES (?, ?, ?, 'yfinance', 'x')",
+                (symbol, day_iso, price),
+            )
+    return days
+
+
+def test_risk_uses_holdings_proxy_when_nav_history_is_short(tmp_path):
+    conn = _book_conn([("2026-12-19", 1000.0), ("2026-12-24", 1010.0)])
+    _seed_price_cache(conn)
+
+    result = build_risk(conn, _settings(tmp_path))
+
+    assert result["coverage"]["basis"] == "holdings_proxy"
+    assert result["coverage"]["proxy"]["weight_covered"] == pytest.approx(1.0)
+    assert result["coverage"]["proxy"]["observations"] >= 30
+    assert result["coverage"]["periods_per_year"] == 252
+    assert result["summary"]["annualized_vol"] is not None
+    assert result["summary"]["max_drawdown"] is not None
+    assert any(row["status"] == "ok" for row in result["var"])
+    assert result["beta"]["available"] is True
+    assert result["risk_contribution"]["available"] is True
+    assert any("holdings proxy" in w for w in result["coverage"]["warnings"])
+    conn.close()
+
+
 def test_risk_contribution_aggregates_contracts_sharing_a_symbol(monkeypatch, tmp_path):
     rng = np.random.default_rng(11)
     matrix = rng.normal(0.0004, 0.01, size=(60, 2))

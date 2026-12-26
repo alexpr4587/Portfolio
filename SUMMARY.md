@@ -96,7 +96,7 @@ See `research/results/run_manifest.json` for per-notebook runtime/status and `re
 - **Not hindsight-free.** The snapshot is current-vintage yfinance data (metadata, market caps, statements, bid/ask, ADV are current-vintage unless a config documents a fallback). Moving to point-in-time, survivorship-free data is a stated prerequisite for production conclusions.
 - **Not point-in-time data.** Splits are audited against statement shares, but the underlying snapshot is not a dated DATABANK/SEC extract.
 - **Not a buy list or price target.** Phase 4 reverse-DCF implied growth figures are expectations embedded in prices under stated assumptions, not forecasts.
-- **Not a unified production backend.** `backend/app/` implements Phase 1 dashboard mechanics; Phases 2–6 in the app are placeholders. Research notebooks are not connected to the UI/backend.
+- **Not a unified production backend.** `backend/app/` implements the dashboard mechanics for all six phases with its own pipeline over the book of record and local price data; the research notebooks are separate and not wired into the app.
 
 ---
 

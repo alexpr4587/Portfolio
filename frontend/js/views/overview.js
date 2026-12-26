@@ -30,6 +30,7 @@ import {
 import { prefs, setPref } from "../preferences.js";
 import { loadPerformance } from "../data.js";
 import { state } from "../store.js";
+import { monthlyHeatPanel, quantSnapshotPanel } from "./quantlab.js";
 
 let activityTab = "transactions";
 
@@ -129,7 +130,7 @@ function performancePanel(perf, currency) {
       ariaLabel: "Performance period",
       onChange: (value) => {
         setPref("period", value);
-        loadPerformance();
+        loadPerformance({ force: true });
       },
     }),
     selectControl({
@@ -138,7 +139,7 @@ function performancePanel(perf, currency) {
       ariaLabel: "Benchmark",
       onChange: (value) => {
         setPref("benchmark", value);
-        loadPerformance();
+        loadPerformance({ force: true });
       },
     }),
   ];
@@ -180,7 +181,10 @@ function performancePanel(perf, currency) {
         icon: "activity",
         title: "One snapshot so far",
         text:
-          "Returns and the benchmark chart build as daily snapshots accumulate. Import an Activity Statement to backfill NAV history.",
+          `${number(perf.metrics?.snapshots ?? perf.series?.length ?? 1)} snapshot(s)` +
+          (perf.start ? ` (${perf.start} → ${perf.end})` : "") +
+          " — returns and the benchmark chart build as daily snapshots accumulate (need ≥ 2). " +
+          "Import an Activity Statement to backfill NAV history and cash flows for TWR/MWR.",
         actions: [
           el(
             "button",
@@ -708,9 +712,17 @@ export function renderOverview(container) {
   middle.appendChild(activityPanel(state.transactions, state.cashflows, currency));
   container.appendChild(middle);
 
+  const quantRow = el("div", { class: "grid split-main" });
+  quantRow.appendChild(quantSnapshotPanel());
+  quantRow.appendChild(monthlyHeatPanel());
+  container.appendChild(quantRow);
+
   container.appendChild(healthStrip(o, perf));
 
-  if (o?.last_sync?.message && o.last_sync.status !== "success") {
+  if (o?.last_sync?.message && o.last_sync.status !== "ok") {
     container.appendChild(notice(o.last_sync.message, "warn"));
   }
+  (o?.currency_warnings || []).forEach((warning) => {
+    container.appendChild(notice(warning, "warn"));
+  });
 }

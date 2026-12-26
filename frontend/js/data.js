@@ -2,31 +2,44 @@
    Data loaders. Each loader owns one slice of state + its loading/error flags.
    ========================================================================== */
 
-import { get, post, postForm } from "./api.js";
+import { del, get, post, postForm } from "./api.js";
 import { prefs } from "./preferences.js";
 import { mutate, setError, setLoading, state } from "./store.js";
 
 const inflight = new Map();
+const controllers = new Map();
 
 function load(key, fetcher, { silent = false, force = false } = {}) {
   if (!force && inflight.has(key)) return inflight.get(key);
+  if (force && controllers.has(key)) {
+    // A forced refresh supersedes any in-flight load for the same slice:
+    // abort it so Refresh never waits on (or returns) a stale promise.
+    controllers.get(key).abort();
+  }
+  const controller = new AbortController();
+  controllers.set(key, controller);
   if (!silent) setLoading(key, true);
   setError(key, null);
 
-  const promise = fetcher()
+  const promise = Promise.resolve()
+    .then(() => fetcher(controller.signal))
     .then((data) => {
+      if (controller.signal.aborted) return data;
       mutate((s) => {
         s[key] = data;
       });
       return data;
     })
     .catch((err) => {
-      setError(key, err?.message || String(err));
+      if (!controller.signal.aborted) setError(key, err?.message || String(err));
       throw err;
     })
     .finally(() => {
-      setLoading(key, false);
-      inflight.delete(key);
+      if (controllers.get(key) === controller) {
+        controllers.delete(key);
+        setLoading(key, false);
+      }
+      if (inflight.get(key) === promise) inflight.delete(key);
     });
 
   inflight.set(key, promise);
@@ -34,11 +47,11 @@ function load(key, fetcher, { silent = false, force = false } = {}) {
 }
 
 export function loadOverview(opts) {
-  return load("overview", () => get("/api/overview"), opts);
+  return load("overview", (signal) => get("/api/overview", { signal }), opts);
 }
 
 export function loadPositions(opts) {
-  return load("positions", () => get("/api/positions"), opts);
+  return load("positions", (signal) => get("/api/positions", { signal }), opts);
 }
 
 export function loadPerformance(opts) {
@@ -46,69 +59,215 @@ export function loadPerformance(opts) {
   const period = encodeURIComponent(prefs.period || "ALL");
   return load(
     "performance",
-    () => get(`/api/performance?benchmark=${benchmark}&period=${period}`),
+    (signal) => get(`/api/performance?benchmark=${benchmark}&period=${period}`, { signal }),
     opts,
   );
 }
 
 export function loadMeta(opts) {
-  return load("meta", () => get("/api/meta"), opts);
+  return load("meta", (signal) => get("/api/meta", { signal }), opts);
+}
+
+export function loadAnalytics(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("analytics", (signal) => get(`/api/analytics?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadRisk(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  const period = encodeURIComponent(prefs.period || "ALL");
+  return load("risk", (signal) => get(`/api/risk?benchmark=${benchmark}&period=${period}`, { signal }), opts);
+}
+
+export function loadFundamentals(opts) {
+  return load("fundamentals", (signal) => get("/api/fundamentals", { signal }), opts);
+}
+
+export function loadConstruction(opts) {
+  return load("construction", (signal) => get("/api/construction", { signal }), opts);
+}
+
+export function loadAdvanced(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("advanced", (signal) => get(`/api/advanced?benchmark=${benchmark}`, { signal }), opts);
+}
+
+const BL_DEFAULTS = {
+  risk_aversion: 2.5,
+  tau: 0.05,
+  confidence: 0.6,
+  view_spread: 0.05,
+  max_weight: 0.35,
+};
+
+export function loadMonteCarlo(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantMc", (signal) => get(`/api/quant/montecarlo?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadBlackLitterman(params = {}, opts) {
+  const merged = { ...BL_DEFAULTS, ...params };
+  const qs = new URLSearchParams(
+    Object.fromEntries(Object.entries(merged).map(([k, v]) => [k, String(v)])),
+  );
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load(
+    "quantBl",
+    (signal) => get(`/api/quant/black-litterman?benchmark=${benchmark}&${qs.toString()}`, { signal }),
+    opts,
+  );
+}
+
+export function loadFrontier(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantFrontier", (signal) => get(`/api/quant/frontier?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadFactors(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantFactors", (signal) => get(`/api/quant/factors?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadRiskCharts(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantRiskCharts", (signal) => get(`/api/quant/riskcharts?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadStress(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantStress", (signal) => get(`/api/quant/stress?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadCovariance(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantCov", (signal) => get(`/api/quant/covariance?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadTail(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantTail", (signal) => get(`/api/quant/tail?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadWalkforward(opts) {
+  const benchmark = encodeURIComponent(prefs.benchmark || "SPY");
+  return load("quantWf", (signal) => get(`/api/quant/walkforward?benchmark=${benchmark}`, { signal }), opts);
+}
+
+export function loadQuantAll(opts) {
+  return Promise.allSettled([
+    loadMonteCarlo(opts),
+    loadBlackLitterman(state.quantBlParams || {}, opts),
+    loadFrontier(opts),
+    loadFactors(opts),
+    loadRiskCharts(opts),
+    loadStress(opts),
+    loadCovariance(opts),
+    loadTail(opts),
+    loadWalkforward(opts),
+  ]);
+}
+
+export function loadJournal(opts) {
+  return load("journal", (signal) => get("/api/journal?limit=100", { signal }), opts);
+}
+
+export function createJournalEntry(payload) {
+  return post("/api/journal", payload);
+}
+
+export function deleteJournalEntry(id) {
+  return del(`/api/journal/${id}`);
 }
 
 export function loadStatus({ probe = false, ...opts } = {}) {
   return load(
     "status",
-    () => get(`/api/status${probe ? "?probe=true" : ""}`),
+    (signal) => get(`/api/status${probe ? "?probe=true" : ""}`, { signal }),
     { ...opts, force: Boolean(opts.force || probe) },
   );
 }
 
 export function loadDatabank(opts) {
-  return load("databank", () => get("/api/databank/status"), opts);
+  return load("databank", (signal) => get("/api/databank/status", { signal }), opts);
 }
 
 export function loadTransactions(opts) {
-  return load("transactions", () => get("/api/transactions?limit=50"), opts);
+  return load("transactions", (signal) => get("/api/transactions?limit=50", { signal }), opts);
 }
 
 export function loadCashflows(opts) {
-  return load("cashflows", () => get("/api/cashflows?limit=50"), opts);
+  return load("cashflows", (signal) => get("/api/cashflows?limit=50", { signal }), opts);
 }
 
-export function loadBenchmarkStatus(symbol = prefs.benchmark || "SPY", days = 30) {
-  return load("benchmarkStatus", () =>
-    get(
-      `/api/benchmarks/status?symbol=${encodeURIComponent(symbol)}&days=${days}`,
-    ),
+export function loadBenchmarkStatus(symbol = prefs.benchmark || "SPY", days = 30, opts) {
+  return load(
+    "benchmarkStatus",
+    (signal) =>
+      get(`/api/benchmarks/status?symbol=${encodeURIComponent(symbol)}&days=${days}`, { signal }),
+    opts,
   );
 }
 
-export function loadTopbar() {
-  return Promise.allSettled([loadStatus(), loadMeta()]);
+export function loadTopbar(opts) {
+  return Promise.allSettled([loadStatus(opts), loadMeta(opts)]);
 }
 
-export function loadRoute(route) {
+export function loadRoute(route, opts) {
   switch (route) {
     case "overview":
       return Promise.allSettled([
-        loadOverview(),
-        loadPositions(),
-        loadPerformance(),
-        loadTransactions(),
-        loadCashflows(),
-        loadDatabank(),
+        loadOverview(opts),
+        loadPositions(opts),
+        loadPerformance(opts),
+        loadTransactions(opts),
+        loadCashflows(opts),
+        loadDatabank(opts),
+        loadMonteCarlo(opts),
+        loadFactors(opts),
+        loadRiskCharts(opts),
       ]);
     case "portfolio":
-      return Promise.allSettled([loadOverview(), loadPositions()]);
+      return Promise.allSettled([loadOverview(opts), loadPositions(opts)]);
+    case "analytics":
+      // Main payload first: heavy quant slices below must not starve the
+      // headline metrics (concurrent CPU-bound endpoints share one GIL).
+      return Promise.allSettled([
+        loadAnalytics(opts).finally(() =>
+          Promise.allSettled([loadFactors(opts), loadCovariance(opts)]),
+        ),
+      ]);
+    case "risk":
+      return Promise.allSettled([
+        loadRisk(opts).finally(() =>
+          Promise.allSettled([loadRiskCharts(opts), loadTail(opts)]),
+        ),
+      ]);
+    case "research":
+      return Promise.allSettled([loadFundamentals(opts)]);
+    case "construction":
+      return Promise.allSettled([
+        loadConstruction(opts).finally(() =>
+          Promise.allSettled([
+            loadFrontier(opts),
+            loadBlackLitterman(state.quantBlParams || {}, opts),
+            loadCovariance(opts),
+            loadWalkforward(opts),
+          ]),
+        ),
+      ]);
+    case "journal":
+      return Promise.allSettled([loadAdvanced(opts), loadJournal(opts), loadFactors(opts)]);
+    case "quantlab":
+      return loadQuantAll(opts);
     case "data":
       return Promise.allSettled([
-        loadMeta(),
-        loadStatus(),
-        loadDatabank(),
-        loadBenchmarkStatus(),
+        loadMeta(opts),
+        loadStatus(opts),
+        loadDatabank(opts),
+        loadBenchmarkStatus(undefined, undefined, opts),
       ]);
     case "settings":
-      return Promise.allSettled([loadMeta(), loadStatus()]);
+      return Promise.allSettled([loadMeta(opts), loadStatus(opts)]);
     default:
       return Promise.resolve([]);
   }
@@ -133,6 +292,12 @@ export async function importStatement(file, accountId) {
 export function currentRouteDataLoaded(route) {
   if (route === "overview") return Boolean(state.overview);
   if (route === "portfolio") return Boolean(state.positions);
+  if (route === "analytics") return Boolean(state.analytics);
+  if (route === "risk") return Boolean(state.risk);
+  if (route === "research") return Boolean(state.fundamentals);
+  if (route === "construction") return Boolean(state.construction);
+  if (route === "journal") return Boolean(state.advanced);
+  if (route === "quantlab") return Boolean(state.quantMc);
   if (route === "data") return Boolean(state.meta);
   if (route === "settings") return Boolean(state.meta);
   return true;

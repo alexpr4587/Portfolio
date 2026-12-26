@@ -1,59 +1,81 @@
 /* ==========================================================================
    Portfolio OS — design tokens
-   Cozy professional. Warm clay & cream depth, big soft radii, diffused glows.
-   Gentle on the eyes for long sessions; quantitative without being clinical.
+   Palette = the research-notebook palette (research/notebooks/Phases/
+   phase_utils.py PALETTE + Portfolio.ipynb), used identically for every
+   chart, metric tone and series colour in the app:
+     ink #2b2d42 · charcoal #4a4e69 · sage #3d7068 · terracotta #d97757
+     ochre #d9a441 · slate #6c8ebf · plum #8e6c88 · rose #b56576
+     muted #8a817c · ivory #fbf7ef · sand #efe8d8 · grid #e3dccb
+   Series order (SERIES_PALETTE): sage, terracotta, slate, ochre, plum,
+   muted, ink. Diverging scale (cozy_div): sage → ivory → terracotta.
+   Light theme uses the exact notebook hexes; dark theme lightens the same
+   hues so they stay legible on deep slate surfaces.
+   Semantic mapping: book/positive = sage · benchmark = slate/muted ·
+   risk/BL/negative = terracotta · watch = ochre · CVaR = rose.
    ========================================================================== */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Depth — deep slate instead of warm charcoal */
-  --bg: #0c1016;
-  --bg-elev: #141a21;
-  --surface: #1c242e;
-  --surface-2: #242d39;
-  --surface-3: #2c3644;
-  --surface-hover: #35404f;
+  /* Depth — warm ink/charcoal scale from the notebook palette */
+  --bg: #13141d;
+  --bg-elev: #1c1d29;
+  --surface: #232433;
+  --surface-2: #2b2d42;
+  --surface-3: #383a52;
+  --surface-hover: #454761;
 
-  --line: #2c3644;
-  --line-soft: #232b36;
-  --line-strong: #3a4555;
+  --line: #3d3f57;
+  --line-soft: #2e2f44;
+  --line-strong: #5a5e7d;
 
-  /* Text — cool slate-blue, quantitative and legible */
-  --text: #c9d2dc;
-  --text-2: #9fb0c1;
-  --muted: #7c8a9a;
-  --faint: #5a6776;
+  /* Text — warm ivory paper tones on ink */
+  --text: #ede6d6;
+  --text-2: #cfc7b4;
+  --muted: #a79e8b;
+  --faint: #7e7768;
 
-  /* Accent — steel blue, institutional quant accent */
-  --accent: #4a86b8;
-  --accent-strong: #3d72a3;
-  --accent-soft: rgba(74, 134, 184, 0.13);
-  --accent-line: rgba(74, 134, 184, 0.5);
+  /* Accent — notebook sage (lightened for dark surfaces) */
+  --accent: #63ab9d;
+  --accent-strong: #4c8a7d;
+  --accent-soft: rgba(99, 171, 157, 0.13);
+  --accent-line: rgba(99, 171, 157, 0.5);
 
-  --pos: #4caf8c;
-  --pos-soft: rgba(76, 175, 140, 0.15);
-  --pos-line: rgba(76, 175, 140, 0.35);
-  --neg: #b35a5a;
-  --neg-soft: rgba(179, 90, 90, 0.15);
-  --neg-line: rgba(179, 90, 90, 0.35);
-  --warn: #c99a4c;
-  --warn-soft: rgba(201, 154, 76, 0.15);
-  --warn-line: rgba(201, 154, 76, 0.35);
-  --info: #8aa0b8;
+  --pos: #63ab9d;
+  --pos-soft: rgba(99, 171, 157, 0.15);
+  --pos-line: rgba(99, 171, 157, 0.35);
+  --neg: #e08a67;
+  --neg-soft: rgba(224, 138, 103, 0.15);
+  --neg-line: rgba(224, 138, 103, 0.35);
+  --warn: #dcb45e;
+  --warn-soft: rgba(220, 180, 94, 0.15);
+  --warn-line: rgba(220, 180, 94, 0.35);
+  --info: #87a9d4;
 
-  --chart-1: #4a86b8;
-  --chart-2: #7c8a9a;
-  --grid: rgba(201, 210, 220, 0.06);
-  --chart-area: rgba(74, 134, 184, 0.09);
+  /* Notebook series palette — SERIES_PALETTE order */
+  --q-ink: #aebdd0;
+  --q-charcoal: #9aa3b8;
+  --q-sage: #63ab9d;
+  --q-terracotta: #e08a67;
+  --q-ochre: #dcb45e;
+  --q-slate: #87a9d4;
+  --q-plum: #b294ac;
+  --q-rose: #cb8595;
+  --q-muted: #a39a90;
+  --q-ivory: #fbf7ef;
 
-  --cat-1: #4a86b8;
-  --cat-2: #4caf8c;
-  --cat-3: #b39ddb;
-  --cat-4: #8aa0b8;
-  --cat-5: #7cb342;
-  --cat-6: #c99a4c;
-  --cat-7: #b35a5a;
+  --chart-1: #63ab9d;
+  --chart-2: #87a9d4;
+  --grid: rgba(237, 230, 214, 0.07);
+  --chart-area: rgba(99, 171, 157, 0.09);
+
+  --cat-1: #63ab9d;
+  --cat-2: #e08a67;
+  --cat-3: #87a9d4;
+  --cat-4: #dcb45e;
+  --cat-5: #b294ac;
+  --cat-6: #a39a90;
+  --cat-7: #aebdd0;
 
   --sidebar-w: 250px;
   --sidebar-w-collapsed: 66px;
@@ -72,11 +94,11 @@
   --dur-slow: 240ms;
 
   /* Depth — subtle, no heavy glows */
-  --shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.35);
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 24px rgba(74, 134, 184, 0.06);
+  --shadow: 0 1px 4px rgba(6, 6, 12, 0.5), 0 0 0 1px rgba(6, 6, 12, 0.35);
+  --shadow-soft: 0 8px 24px rgba(6, 6, 12, 0.45);
+  --shadow-glow: 0 0 24px rgba(99, 171, 157, 0.06);
 
-  --ring: 0 0 0 3px rgba(74, 134, 184, 0.25);
+  --ring: 0 0 0 3px rgba(99, 171, 157, 0.25);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -87,53 +109,65 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* Depth — clean light slate */
-  --bg: #f4f2f0;
-  --bg-elev: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f0ede9;
-  --surface-3: #e8e3dc;
-  --surface-hover: #e0d9d0;
+  /* Depth — ivory paper, sand panels, notebook grid lines */
+  --bg: #fbf7ef;
+  --bg-elev: #fffdf7;
+  --surface: #fffdf7;
+  --surface-2: #f4efe1;
+  --surface-3: #ece3cd;
+  --surface-hover: #e6dcc2;
 
-  --line: #ddd6cc;
-  --line-soft: #f3f0ec;
-  --line-strong: #c9c0b7;
+  --line: #e3dccb;
+  --line-soft: #efe8d8;
+  --line-strong: #cfc3a5;
 
-  /* Text — dark ink, high legibility */
-  --text: #2a241f;
-  --text-2: #5a524a;
-  --muted: #8a7f74;
-  --faint: #b7ac9f;
+  /* Text — notebook ink on ivory */
+  --text: #2b2d42;
+  --text-2: #4a4e69;
+  --muted: #8a817c;
+  --faint: #b3a894;
 
-  /* Accent — muted steel blue */
-  --accent: #5c7a96;
-  --accent-strong: #4c667d;
-  --accent-soft: rgba(92, 122, 150, 0.11);
-  --accent-line: rgba(92, 122, 150, 0.42);
+  /* Accent — notebook sage, exact hex */
+  --accent: #3d7068;
+  --accent-strong: #2f5a53;
+  --accent-soft: rgba(61, 112, 104, 0.11);
+  --accent-line: rgba(61, 112, 104, 0.42);
 
-  --pos: #5d8a5b;
-  --pos-soft: rgba(93, 138, 91, 0.12);
-  --pos-line: rgba(93, 138, 91, 0.3);
-  --neg: #c06c6c;
-  --neg-soft: rgba(192, 108, 108, 0.12);
-  --neg-line: rgba(192, 108, 108, 0.3);
-  --warn: #b98a4a;
-  --warn-soft: rgba(185, 138, 74, 0.12);
-  --warn-line: rgba(185, 138, 74, 0.3);
-  --info: #7a8fa0;
+  --pos: #3d7068;
+  --pos-soft: rgba(61, 112, 104, 0.12);
+  --pos-line: rgba(61, 112, 104, 0.3);
+  --neg: #cf6a45;
+  --neg-soft: rgba(207, 106, 69, 0.12);
+  --neg-line: rgba(207, 106, 69, 0.3);
+  --warn: #b98a2e;
+  --warn-soft: rgba(201, 162, 39, 0.14);
+  --warn-line: rgba(201, 162, 39, 0.35);
+  --info: #6c8ebf;
 
-  --chart-1: #5c7a96;
-  --chart-2: #8a7f74;
-  --grid: rgba(42, 36, 31, 0.07);
-  --chart-area: rgba(92, 122, 150, 0.08);
+  /* Notebook series palette — exact hexes (phase_utils.py / Portfolio.ipynb) */
+  --q-ink: #2b2d42;
+  --q-charcoal: #4a4e69;
+  --q-sage: #3d7068;
+  --q-terracotta: #d97757;
+  --q-ochre: #d9a441;
+  --q-slate: #6c8ebf;
+  --q-plum: #8e6c88;
+  --q-rose: #b56576;
+  --q-muted: #8a817c;
+  --q-ivory: #fbf7ef;
 
-  --cat-1: #5c7a96;
-  --cat-2: #5d8a5b;
-  --cat-3: #b88cc8;
-  --cat-4: #7a8fa0;
-  --cat-5: #8aa0b8;
-  --cat-6: #b98a4a;
-  --cat-7: #c06c6c;
+  --chart-1: #3d7068;
+  --chart-2: #6c8ebf;
+  --grid: rgba(43, 45, 66, 0.07);
+  --chart-area: rgba(61, 112, 104, 0.08);
+
+  --cat-1: #3d7068;
+  --cat-2: #d97757;
+  --cat-3: #6c8ebf;
+  --cat-4: #d9a441;
+  --cat-5: #8e6c88;
+  --cat-6: #8a817c;
+  --cat-7: #2b2d42;
 
   --sidebar-w: 250px;
   --sidebar-w-collapsed: 66px;
@@ -144,11 +178,11 @@
   --radius-xs: 5px;
   --radius-pill: 999px;
 
-  --shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
-  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-glow: 0 0 24px rgba(92, 122, 150, 0.04);
+  --shadow: 0 1px 4px rgba(43, 45, 66, 0.1), 0 0 0 1px rgba(43, 45, 66, 0.06);
+  --shadow-soft: 0 8px 24px rgba(43, 45, 66, 0.12);
+  --shadow-glow: 0 0 24px rgba(61, 112, 104, 0.04);
 
-  --ring: 0 0 0 3px rgba(92, 122, 150, 0.2);
+  --ring: 0 0 0 3px rgba(61, 112, 104, 0.2);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;

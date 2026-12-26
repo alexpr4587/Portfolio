@@ -178,6 +178,7 @@ def price_histories(
     symbols: list[str],
     start: str,
     end: str,
+    allow_network: bool = False,
 ) -> dict[str, dict[str, float]]:
     """Merge price sources per symbol without mixing adjustment conventions.
 
@@ -186,8 +187,16 @@ def price_histories(
     two points, and falls back to position marks only when they do not -
     otherwise a single raw mark spliced into an adjusted series creates an
     artificial jump.
+
+    With ``allow_network`` symbols whose local coverage is insufficient for
+    the window are first backfilled from yfinance into the SQLite cache
+    (see ``sync_missing_prices``); the default stays fully offline.
     """
     symbols = [s for s in symbols if s][:MAX_SYMBOLS]
+    if allow_network and symbols:
+        sync_missing_prices(
+            conn, databank_dir, account_id, symbols, start, end, allow_network=True
+        )
     lake = _databank_prices(databank_dir, symbols, start, end)
     cache = _cached_prices(conn, symbols, start, end)
     book = _position_prices(conn, account_id)
@@ -214,9 +223,12 @@ def benchmark_returns(
     symbol: str,
     start: str,
     end: str,
+    allow_network: bool = False,
 ) -> dict[str, float]:
     """Daily returns for one benchmark from whatever local history exists."""
-    histories = price_histories(conn, databank_dir, account_id, [symbol], start, end)
+    histories = price_histories(
+        conn, databank_dir, account_id, [symbol], start, end, allow_network=allow_network
+    )
     returns = return_histories(histories)
     return returns.get(symbol, {})
 
@@ -224,6 +236,32 @@ def benchmark_returns(
 # Tickers the book has held without local history. The sync helper works on
 # any requested symbols; this list is a convenience for maintenance scripts.
 DEFAULT_PRICE_SYNC_SYMBOLS = ("PGY", "QQQ", "SOXX", "SPGI", "SPMO", "V", "VUG")
+
+
+def _needed_points(start: str, end: str) -> int:
+    """Local points considered sufficient coverage for a window.
+
+    Roughly half the expected business days in the window, floored at
+    ``MIN_OBS + 1`` so even short windows need a usable return sample. A
+    symbol present with only a handful of points (a short cache stub) is
+    *insufficient*, not covered: it cannot support a 20+ common-date matrix.
+    """
+    try:
+        span_days = max(0, (date.fromisoformat(end) - date.fromisoformat(start)).days)
+    except ValueError:
+        return MIN_OBS + 1
+    expected_business_days = max(2.0, span_days * 5.0 / 7.0)
+    return max(MIN_OBS + 1, int(0.5 * expected_business_days))
+
+
+def _insufficient_symbols(
+    histories: dict[str, dict[str, float]],
+    symbols: list[str],
+    start: str,
+    end: str,
+) -> list[str]:
+    needed = _needed_points(start, end)
+    return [s for s in symbols if len(histories.get(s, {})) < needed]
 
 
 def sync_missing_prices(
@@ -235,14 +273,16 @@ def sync_missing_prices(
     end: str,
     allow_network: bool = False,
 ) -> dict[str, Any]:
-    """Backfill missing price history through the controlled benchmark pipeline.
+    """Backfill missing or too-thin price history via the benchmark pipeline.
 
-    Symbols absent from the local lake/cache/book marks are fetched through
-    ``get_benchmark_series`` (DATABANK first, yfinance last) only when
-    ``allow_network`` is true. Tests and offline deployments keep the default
-    false, so nothing here touches the network; the fetcher stays monkeypatchable.
-    Fetched series land in the SQLite ``benchmark_prices`` cache, which
-    ``price_histories`` already reads.
+    Symbols absent from the local lake/cache/book marks — or present with
+    too few points for the window (see ``_needed_points``) — are fetched
+    through ``get_benchmark_series`` (DATABANK first, yfinance last) only
+    when ``allow_network`` is true. Tests and offline deployments keep the
+    default false, so nothing here touches the network; the fetcher stays
+    monkeypatchable. Fetched series land in the SQLite
+    ``benchmark_prices`` cache, which ``price_histories`` already reads, so
+    the network cost is paid once per symbol/window.
     """
     requested = [s for s in dict.fromkeys(symbols) if s][:MAX_SYMBOLS]
     if not requested:
@@ -254,7 +294,7 @@ def sync_missing_prices(
             "network_used": False,
         }
     before = price_histories(conn, databank_dir, account_id, requested, start, end)
-    missing = [s for s in requested if s not in before]
+    missing = _insufficient_symbols(before, requested, start, end)
     errors: dict[str, str] = {}
     if allow_network and missing:
         from .benchmarks import get_benchmark_series
@@ -343,6 +383,16 @@ def live_return_matrix(
     histories = price_histories(conn, databank_dir, account_id, symbols, start, end)
     available = [s for s in symbols if s in histories and len(histories[s]) >= min_obs + 1]
     excluded = [symbol for symbol in symbols if symbol not in available]
+    # Per-symbol local coverage (cache/DATABANK/book marks) so an empty state
+    # can say exactly which names lack history and since when the rest exist.
+    history_coverage = {
+        symbol: {
+            "points": len(histories.get(symbol, {})),
+            "first": min(histories[symbol]) if histories.get(symbol) else None,
+            "last": max(histories[symbol]) if histories.get(symbol) else None,
+        }
+        for symbol in symbols
+    }
     if len(available) < 2:
         return {
             "symbols": available,
@@ -350,6 +400,7 @@ def live_return_matrix(
             "dates": [],
             "matrix": np.empty((0, 0)),
             "reason": f"Need at least 2 symbols with {min_obs}+ returns.",
+            "history_coverage": history_coverage,
         }
     aligned = aligned_returns(histories, available)
     matrix = aligned["matrix"]
@@ -360,6 +411,7 @@ def live_return_matrix(
             "dates": aligned["dates"],
             "matrix": matrix,
             "reason": f"Need {min_obs}+ common return dates, have {len(matrix)}.",
+            "history_coverage": history_coverage,
         }
     return {
         "symbols": available,
@@ -368,6 +420,7 @@ def live_return_matrix(
         "price_dates": aligned["price_dates"],
         "matrix": matrix,
         "reason": None,
+        "history_coverage": history_coverage,
     }
 
 
@@ -499,6 +552,7 @@ def build_analytics(
     settings: Settings,
     benchmark: str | None = None,
     window_days: int = 365,
+    allow_network: bool = False,
 ) -> dict[str, Any]:
     account = get_account(conn)
     if account is None:
@@ -519,10 +573,14 @@ def build_analytics(
     if symbols:
         placeholders = ",".join("?" for _ in symbols)
         for row in conn.execute(
-            f"SELECT symbol, name, sector FROM instrument_meta WHERE symbol IN ({placeholders})",
+            f"SELECT symbol, name, sector, subsector FROM instrument_meta WHERE symbol IN ({placeholders})",
             symbols,
         ):
-            meta[row["symbol"]] = {"name": row["name"], "sector": row["sector"]}
+            meta[row["symbol"]] = {
+                "name": row["name"],
+                "sector": row["sector"],
+                "subsector": row["subsector"],
+            }
 
     invested = [p for p in positions if p["asset_class"] in INVESTED_CLASSES]
     futures = [p for p in positions if p["asset_class"] == "future"]
@@ -541,6 +599,7 @@ def build_analytics(
                 "symbol": p["symbol"],
                 "name": p["name"] or meta.get(p["symbol"], {}).get("name"),
                 "sector": meta.get(p["symbol"], {}).get("sector"),
+                "subsector": meta.get(p["symbol"], {}).get("subsector"),
                 "asset_class": p["asset_class"],
                 "currency": p["currency"],
                 "market_value": value,
@@ -597,7 +656,13 @@ def build_analytics(
         pass
     end = as_of or "2100-01-01"
     histories = price_histories(
-        conn, settings.databank_dir, account_id, [p["symbol"] for p in invested], start, end
+        conn,
+        settings.databank_dir,
+        account_id,
+        [p["symbol"] for p in invested],
+        start,
+        end,
+        allow_network=allow_network,
     )
     symbols_out, matrix, observations = correlation_from_prices(histories)
     pairs = [v for v in observations.values() if v]
@@ -626,7 +691,13 @@ def build_analytics(
     }
     if as_of and histories:
         bench_prices = price_histories(
-            conn, settings.databank_dir, account_id, [benchmark], start, end
+            conn,
+            settings.databank_dir,
+            account_id,
+            [benchmark],
+            start,
+            end,
+            allow_network=allow_network,
         ).get(benchmark, {})
         matrix_info = live_return_matrix(
             conn, settings.databank_dir, account_id, list(weights), start, end
@@ -658,7 +729,9 @@ def build_analytics(
                 relative = {
                     "available": True,
                     "benchmark": benchmark,
-                    "source": "cache/databank",
+                    "source": "cache/databank/yfinance"
+                    if allow_network
+                    else "cache/databank",
                     "symbols": held,
                     "weight_covered": total_weight,
                     "beta": beta,

@@ -119,6 +119,7 @@ export function renderData(container) {
   const counts = meta?.counts || status?.counts || {};
   const ib = status?.ibkr || {};
   const lastSync = status?.last_sync;
+  const lastOk = status?.last_successful_sync;
 
   container.appendChild(
     pageHead({
@@ -199,6 +200,24 @@ export function renderData(container) {
           : "Not run this session",
       ],
       ["Account", ib.account_id || status?.account?.account_id || "—"],
+      [
+        "Last attempt",
+        lastSync?.finished_at
+          ? `${syncLabel(lastSync.status)} · ${dateTime(lastSync.finished_at)}`
+          : "Never",
+      ],
+      [
+        "Last success",
+        lastOk?.finished_at
+          ? `${relative(lastOk.finished_at)} · ${dateTime(lastOk.finished_at)}`
+          : "Never",
+      ],
+      [
+        "Freshness",
+        lastOk?.finished_at
+          ? `Data at most ${relative(lastOk.finished_at).replace(" ago", "")} old`
+          : "No successful sync yet",
+      ],
     ],
     bodyExtra:
       ib.probed && !ib.connected && ib.error ? notice(ib.error, "err") : null,
@@ -222,9 +241,14 @@ export function renderData(container) {
     rows: [
       ["Symbol", bench?.symbol || prefs.benchmark],
       ["Source", bench?.source || "—"],
-      ["Points", bench ? number(bench.points) : "—"],
-      ["Range", bench?.first ? `${bench.first} → ${bench.last}` : "—"],
-      ["Cache", "SQLite benchmark_prices"],
+      ["Points (30d test)", bench ? number(bench.points) : "—"],
+      ["Range (30d test)", bench?.first ? `${bench.first} → ${bench.last}` : "—"],
+      [
+        "Cache (benchmark_prices)",
+        bench?.cache_points != null
+          ? `${number(bench.cache_points)} pts · ${bench.cache_first || "—"} → ${bench.cache_last || "—"}`
+          : "SQLite benchmark_prices",
+      ],
     ],
     bodyExtra: bench?.warning ? notice(bench.warning, "warn") : null,
     foot: el(
@@ -394,6 +418,14 @@ export function renderData(container) {
   const warnings = [];
   if (lastSync?.status === "error" && lastSync.message) {
     warnings.push(notice(`Last sync failed: ${lastSync.message}`, "err"));
+  }
+  if (counts.cash_flows === 0) {
+    warnings.push(
+      notice(
+        "No deposits/withdrawals imported (cash_flows = 0): TWR collapses to simple NAV change and MWR is unreliable/unavailable in Overview and Risk. Import an IBKR Activity Statement to fix.",
+        "warn",
+      ),
+    );
   }
   if (bench?.warning) warnings.push(notice(`Benchmark: ${bench.warning}`, "warn"));
   if (databank && !databank.available) {

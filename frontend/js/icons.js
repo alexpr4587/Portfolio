@@ -77,6 +77,7 @@ const PATHS = {
   shieldCheck:
     '<path d="M12 3l7 3v6c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
   dot: '<circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>',
+  sigma: '<path d="M17.5 4H6l5.5 8L6 20h11.5"/>',
 };
 
 export function iconEl(name, size = 16, className = "") {

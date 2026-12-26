@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 import sqlite3
 import statistics
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from .analytics import (
@@ -24,11 +24,12 @@ from .analytics import (
     benchmark_return_on_dates,
     live_return_matrix,
     price_histories,
+    sync_missing_prices,
 )
 from .benchmarks import get_benchmark_series
 from .config import Settings
 from .performance import book_index
-from .queries import get_account, latest_positions
+from .queries import get_account, latest_positions, snapshot_diagnostics
 
 TRADING_DAYS = 252
 EWMA_LAMBDA = 0.94
@@ -300,10 +301,19 @@ def build_risk(
     settings: Settings,
     benchmark: str | None = None,
     period: str = "ALL",
+    allow_network: bool = False,
 ) -> dict[str, Any]:
     account = get_account(conn)
     if account is None:
-        return {"has_data": False, "message": "No data yet. Press Sync to connect to IB Gateway."}
+        return {
+            "has_data": False,
+            "message": "No data yet. Press Sync to connect to IB Gateway.",
+            "diagnostics": {
+                **snapshot_diagnostics(conn, None),
+                "nav_returns": 0,
+                "min_returns": MIN_RETURNS,
+            },
+        }
 
     account_id = account["account_id"]
     benchmark = (benchmark or settings.default_benchmark).upper()
@@ -327,6 +337,109 @@ def build_risk(
         if prev:
             returns_by_date[day] = cur / prev - 1.0
     returns = list(returns_by_date.values())
+    nav_returns = len(returns)
+
+    # Holdings-proxy basis: with fewer than MIN_RETURNS NAV returns the book
+    # itself cannot support vol/VaR/beta yet. Fall back to modelling the
+    # *current* holdings from daily prices (lake/cache, yfinance backfill
+    # when allowed): current weights held constant, rebalanced daily, over
+    # the trailing year. Explicitly labelled — this is not the historical
+    # book, and NAV-based risk takes over once 30+ snapshots exist.
+    basis = "nav"
+    proxy_info: dict[str, Any] | None = None
+    if len(returns) < MIN_RETURNS and series:
+        nav_end = series[-1][0]
+        proxy_positions = [
+            p
+            for p in latest_positions(conn, account_id)
+            if p["asset_class"] in INVESTED_CLASSES
+        ]
+        proxy_total = sum(abs(p["market_value"] or 0.0) for p in proxy_positions)
+        proxy_weights: dict[str, float] = {}
+        if proxy_total:
+            for p in proxy_positions:
+                value = abs(p["market_value"] or 0.0)
+                proxy_weights[p["symbol"]] = (
+                    proxy_weights.get(p["symbol"], 0.0) + value / proxy_total
+                )
+        if proxy_weights:
+            try:
+                proxy_start = (
+                    date.fromisoformat(nav_end) - timedelta(days=365)
+                ).isoformat()
+            except ValueError:
+                proxy_start = None
+            if proxy_start and allow_network:
+                sync_missing_prices(
+                    conn,
+                    settings.databank_dir,
+                    account_id,
+                    [*proxy_weights, benchmark],
+                    proxy_start,
+                    nav_end,
+                    allow_network=True,
+                )
+            if proxy_start:
+                proxy_matrix = live_return_matrix(
+                    conn,
+                    settings.databank_dir,
+                    account_id,
+                    list(proxy_weights),
+                    proxy_start,
+                    nav_end,
+                )
+                proxy_dates = proxy_matrix.get("dates") or []
+                proxy_price_dates = proxy_matrix.get("price_dates") or []
+                try:
+                    date.fromisoformat(proxy_dates[0])
+                    date.fromisoformat(proxy_price_dates[0])
+                    iso_dates = True
+                except (ValueError, IndexError):
+                    iso_dates = False
+                if (
+                    iso_dates
+                    and not proxy_matrix["reason"]
+                    and len(proxy_matrix["matrix"]) >= MIN_RETURNS
+                ):
+                    import numpy as np
+
+                    held = proxy_matrix["symbols"]
+                    raw = np.array(
+                        [proxy_weights[s] for s in held], dtype=float
+                    )
+                    covered = float(raw.sum())
+                    if covered > 0:
+                        proxy_returns = proxy_matrix["matrix"] @ (raw / covered)
+                        level = 1.0
+                        proxy_index: list[tuple[str, float]] = [
+                            (proxy_price_dates[0], 1.0)
+                        ]
+                        for day, ret in zip(proxy_dates, proxy_returns):
+                            level *= 1.0 + float(ret)
+                            proxy_index.append((day, level))
+                        index = proxy_index
+                        index_dates = [day for day, _ in index]
+                        returns_by_date = {
+                            day: float(ret)
+                            for day, ret in zip(proxy_dates, proxy_returns)
+                        }
+                        returns = list(returns_by_date.values())
+                        basis = "holdings_proxy"
+                        proxy_info = {
+                            "symbols": held,
+                            "weight_covered": covered,
+                            "window": {
+                                "start": proxy_price_dates[0],
+                                "end": proxy_price_dates[-1],
+                            },
+                            "observations": len(returns),
+                        }
+                        warnings.append(
+                            f"Only {len(series) - 1} NAV return(s) so far: headline "
+                            "risk uses a holdings proxy (current weights held "
+                            "constant over trailing-year daily prices), not the "
+                            "historical book."
+                        )
 
     levels = [value for _, value in index]
     peak = max(levels) if levels else None
@@ -345,6 +458,9 @@ def build_risk(
         if elapsed_days > 0:
             elapsed_years = elapsed_days / 365.25
     frequency = observation_frequency(len(returns), elapsed_years)
+    if basis == "holdings_proxy":
+        # Daily market prices by construction, whatever the NAV spacing was.
+        frequency = TRADING_DAYS
     gaps = [
         (date.fromisoformat(b) - date.fromisoformat(a)).days
         for a, b in zip(index_dates, index_dates[1:])
@@ -370,22 +486,37 @@ def build_risk(
     start = series[0][0] if series else None
     end = series[-1][0] if series else None
 
-    # Benchmark-relative block, aligned to the portfolio's snapshot intervals.
+    # Benchmark-relative block, aligned to the return series intervals
+    # (snapshot intervals on the NAV basis, daily intervals on the proxy).
     bench_returns: dict[str, float] = {}
-    if start and end and index_dates:
+    bench_window = (
+        (proxy_info["window"]["start"], proxy_info["window"]["end"])
+        if proxy_info
+        else (start, end)
+    )
+    bench_prices: dict[str, float] = {}
+    if bench_window[0] and bench_window[1] and index_dates:
         bench_prices = price_histories(
-            conn, settings.databank_dir, account_id, [benchmark], start, end
+            conn,
+            settings.databank_dir,
+            account_id,
+            [benchmark],
+            bench_window[0],
+            bench_window[1],
+            allow_network=allow_network,
         ).get(benchmark, {})
         bench_returns = benchmark_return_on_dates(bench_prices, index_dates)
     if bench_returns:
         beta_block = beta_alpha(returns_by_date, bench_returns, frequency or TRADING_DAYS)
         beta_block["benchmark"] = benchmark
-        beta_block["benchmark_source"] = "cache/databank"
+        beta_block["benchmark_source"] = (
+            "cache/databank/yfinance" if allow_network else "cache/databank"
+        )
     else:
         beta_block = beta_alpha(returns_by_date, {})
         beta_block["benchmark"] = benchmark
         beta_block["benchmark_source"] = "unavailable"
-        beta_block["reason"] = "No local benchmark history in the window."
+        beta_block["reason"] = "No benchmark history in the window."
 
     # VaR / ES table.
     var_rows: list[dict[str, Any]] = []
@@ -436,8 +567,28 @@ def build_risk(
     elif start and end:
         import numpy as np
 
+        # Component risk models the *current* holdings, so it runs on a
+        # trailing year of daily prices ending at the last snapshot — not on
+        # the NAV window, which for a young book may span only days.
+        comp_end = end
+        try:
+            comp_start = (
+                date.fromisoformat(comp_end) - timedelta(days=365)
+            ).isoformat()
+        except ValueError:
+            comp_start = start
+        if allow_network:
+            sync_missing_prices(
+                conn,
+                settings.databank_dir,
+                account_id,
+                list(weights),
+                comp_start,
+                comp_end,
+                allow_network=True,
+            )
         matrix_info = live_return_matrix(
-            conn, settings.databank_dir, account_id, list(weights), start, end
+            conn, settings.databank_dir, account_id, list(weights), comp_start, comp_end
         )
         symbols = matrix_info["symbols"]
         excluded = matrix_info["excluded"]
@@ -494,7 +645,12 @@ def build_risk(
     beta_value = beta_block.get("beta") if beta_block.get("available") else None
     for label, window_start, window_end in STRESS_WINDOWS:
         bench = get_benchmark_series(
-            conn, settings.databank_dir, benchmark, window_start, window_end, allow_network=False
+            conn,
+            settings.databank_dir,
+            benchmark,
+            window_start,
+            window_end,
+            allow_network=allow_network,
         )
         points = bench.get("series") or []
         if len(points) >= 2 and points[0]["close"]:
@@ -545,6 +701,24 @@ def build_risk(
             "periods_per_year": frequency,
             "return_interval_days": horizon_days,
             "warnings": warnings,
+            "basis": basis,
+            "proxy": proxy_info,
+        },
+        "diagnostics": {
+            **snapshot_diagnostics(conn, account_id),
+            "nav_returns": nav_returns,
+            "proxy_returns": len(returns) if basis == "holdings_proxy" else 0,
+            "min_returns": MIN_RETURNS,
+            "basis": basis,
+            "proxy": proxy_info,
+            "benchmark": {
+                "symbol": benchmark,
+                "source": beta_block.get("benchmark_source"),
+                "price_points": len(bench_prices),
+                "first": min(bench_prices) if bench_prices else None,
+                "last": max(bench_prices) if bench_prices else None,
+                "return_points": len(bench_returns),
+            },
         },
         "summary": {
             "annualized_return": ann_return,
@@ -574,11 +748,22 @@ def build_risk(
         "risk_contribution": component,
         "stress": stress_rows,
         "notes": [
-            "Returns are snapshot-to-snapshot TWR changes; gaps over non-trading "
-            "days are included in the next return.",
-            "Annualisation uses elapsed calendar time and the observed snapshot "
-            "frequency, not an assumption of daily returns.",
-            "VaR/ES horizon is one snapshot interval (see coverage.return_interval_days).",
+            "Headline risk uses a holdings proxy: current weights held "
+            "constant (rebalanced daily) over trailing-year daily prices "
+            "from cache/DATABANK with yfinance backfill. It describes the "
+            "current book going forward, not its historical path; NAV-based "
+            "risk replaces it once 30+ snapshots exist."
+            if basis == "holdings_proxy"
+            else "Returns are snapshot-to-snapshot TWR changes; gaps over "
+            "non-trading days are included in the next return.",
+            "Annualisation uses elapsed calendar time and the observed "
+            "snapshot frequency, not an assumption of daily returns."
+            if basis == "nav"
+            else "Proxy returns are daily market returns; annualisation "
+            "uses 252 trading days and VaR/ES horizon is one trading day.",
+            "VaR/ES horizon is one snapshot interval (see coverage.return_interval_days)."
+            if basis == "nav"
+            else "VaR/ES horizon is one trading day on the proxy basis.",
             "Flows are assumed to occur at the end of their date; sparse snapshots "
             "make this an approximation of true time-weighted return.",
             "Sharpe uses a zero risk-free rate because the book has no risk-free series.",

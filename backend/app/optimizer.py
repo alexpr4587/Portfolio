@@ -23,7 +23,7 @@ import numpy as np
 
 from .analytics import INVESTED_CLASSES, live_return_matrix, sync_missing_prices
 from .config import Settings
-from .queries import get_account, latest_positions, latest_snapshot
+from .queries import get_account, latest_positions, latest_snapshot, snapshot_diagnostics
 
 TRADING_DAYS = 252
 MIN_OBS = 60
@@ -268,13 +268,29 @@ def build_construction(
 ) -> dict[str, Any]:
     account = get_account(conn)
     if account is None:
-        return {"has_data": False, "message": "No data yet. Press Sync to connect to IB Gateway."}
+        return {
+            "has_data": False,
+            "message": "No data yet. Press Sync to connect to IB Gateway.",
+            "diagnostics": {
+                **snapshot_diagnostics(conn, None),
+                "required_common_return_dates": MIN_OBS,
+                "common_return_dates": 0,
+            },
+        }
 
     account_id = account["account_id"]
     snapshot = latest_snapshot(conn, account_id)
     as_of = str(snapshot["as_of"])[:10] if snapshot else None
     if not as_of:
-        return {"has_data": False, "message": "No position snapshot yet."}
+        return {
+            "has_data": False,
+            "message": "No position snapshot yet.",
+            "diagnostics": {
+                **snapshot_diagnostics(conn, account_id),
+                "required_common_return_dates": MIN_OBS,
+                "common_return_dates": 0,
+            },
+        }
 
     from datetime import date, timedelta
 
@@ -326,11 +342,20 @@ def build_construction(
             "has_data": True,
             "as_of": as_of,
             "window": {"start": start, "end": as_of},
+            "observations": len(matrix),
             "symbols": available,
             "excluded": matrix_info["excluded"],
             "book_coverage": coverage,
             "schemes": [],
             "current": {"weights": book},
+            "diagnostics": {
+                **snapshot_diagnostics(conn, account_id),
+                "required_common_return_dates": MIN_OBS,
+                "common_return_dates": len(matrix),
+                "history_coverage": matrix_info.get("history_coverage", {}),
+                "available_symbols": available,
+                "excluded_symbols": matrix_info["excluded"],
+            },
             "message": matrix_info["reason"]
             or f"Need {MIN_OBS} common return dates, have {len(matrix)}.",
             "notes": ["Optimization needs overlapping price history for the held names."],
@@ -429,6 +454,14 @@ def build_construction(
             "volatility_annual": portfolio_volatility(current, cov),
             "diversification_ratio": diversification_ratio(current, cov),
             "effective_n": effective_n(current),
+        },
+        "diagnostics": {
+            **snapshot_diagnostics(conn, account_id),
+            "required_common_return_dates": MIN_OBS,
+            "common_return_dates": len(matrix),
+            "history_coverage": matrix_info.get("history_coverage", {}),
+            "available_symbols": available,
+            "excluded_symbols": matrix_info["excluded"],
         },
         "schemes": schemes,
         "notes": notes,

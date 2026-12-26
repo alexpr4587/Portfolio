@@ -1,6 +1,6 @@
 # Portfolio OS
 
-A personal **portfolio research & management system** with a professional, institutional-style web terminal. Phase 1 (Portfolio Tracker) is live and connected to a running **Interactive Brokers Gateway** container. Phases 2–6 in the web app remain placeholders for you to build the production quantitative models yourself; independent exploratory research labs for those topics live under `research/notebooks/Phases/` and are not wired into the app.
+A personal **portfolio research & management system** with a professional, institutional-style web terminal. Phase 1 (Portfolio Tracker) is live and connected to a running **Interactive Brokers Gateway** container. Phases 2–6 are integrated into the web app with their own backend pipeline working from the book of record (IBKR sync / statement imports) and local price data; the research labs under `research/notebooks/Phases/` stay research-only.
 
 > Read-only towards the broker. No order endpoints exist in this app.
 
@@ -24,7 +24,7 @@ A personal **portfolio research & management system** with a professional, insti
 - **Benchmark comparison** — cache → DATABANK Silver → yfinance fallback.
 - **CSV exports** for research notebooks.
 - **Institutional terminal UI** — persistent sidebar, Overview, Portfolio, Data & Integrations and Settings.
-- **Phase 2–6 placeholders** that explain planned inputs and build targets without fabricating analytics.
+- **Phase 2–6 views** that compute their own analytics on the book and show explicit coverage warnings when the data cannot support a measure.
 
 ## Quickstart (host mode)
 

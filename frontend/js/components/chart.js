@@ -285,6 +285,84 @@ export function lineChart({
   return shell;
 }
 
+export function heatmap({ labels, matrix, cell = 30 }) {
+  const labelsArr = labels || [];
+  if (!labelsArr.length) {
+    return el("div", { class: "chart-empty", text: "No series for a heatmap." });
+  }
+  const left = 46;
+  const top = 44;
+  const size = cell * labelsArr.length;
+  const width = left + size + 6;
+  const height = top + size + 6;
+  const svg = s("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    width,
+    height,
+    class: "heatmap-svg",
+    role: "img",
+    "aria-label": "Correlation heatmap",
+  });
+
+  labelsArr.forEach((label, i) => {
+    svg.appendChild(
+      s(
+        "text",
+        { x: left + i * cell + cell / 2, y: top - 28, "text-anchor": "start", transform: `rotate(-45 ${left + i * cell + cell / 2} ${top - 28})` },
+        label,
+      ),
+    );
+    svg.appendChild(
+      s(
+        "text",
+        { x: left - 8, y: top + i * cell + cell / 2 + 3, "text-anchor": "end" },
+        label,
+      ),
+    );
+  });
+
+  matrix.forEach((row, i) => {
+    row.forEach((value, j) => {
+      const x = left + j * cell;
+      const y = top + i * cell;
+      const known = value !== null && value !== undefined && Number.isFinite(Number(value));
+      const v = known ? Number(value) : 0;
+      const rect = s("rect", {
+        x,
+        y,
+        width: cell - 2,
+        height: cell - 2,
+        rx: 3,
+        class: known
+          ? `heat-cell ${v >= 0 ? "heat-pos" : "heat-neg"}`
+          : "heat-cell heat-na",
+        style: known ? { opacity: String(0.15 + 0.85 * Math.abs(v)) } : undefined,
+      });
+      rect.appendChild(s("title", {}, `${labelsArr[i]} × ${labelsArr[j]}: ${known ? v.toFixed(3) : "n/a"}`));
+      svg.appendChild(rect);
+      if (known && cell >= 26) {
+        svg.appendChild(
+          s(
+            "text",
+            {
+              x: x + (cell - 2) / 2,
+              y: y + (cell - 2) / 2 + 3,
+              "text-anchor": "middle",
+              class: "heat-label",
+              // Strong cells are saturated sage/terracotta: dark text reads
+              // on both; pale cells keep the theme text colour.
+              style: Math.abs(v) > 0.55 ? { fill: "#17201c" } : undefined,
+            },
+            v.toFixed(2),
+          ),
+        );
+      }
+    });
+  });
+
+  return el("div", { class: "heatmap-wrap" }, svg);
+}
+
 export function donutChart({
   segments,
   size = 170,
@@ -341,7 +419,7 @@ export function donutChart({
         cy,
         r: radius,
         fill: "none",
-        stroke: seg.color || `var(--cat-${(index % 7) + 1})`,
+        style: { stroke: seg.color || `var(--cat-${(index % 7) + 1})` },
         "stroke-width": thickness,
         "stroke-dasharray": `${length} ${circumference - length}`,
         "stroke-dashoffset": -offset,

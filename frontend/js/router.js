@@ -16,6 +16,9 @@ export const NAV_GROUPS = [
       { id: "analytics", label: "Analytics", icon: "analytics", badge: "P2" },
       { id: "risk", label: "Risk", icon: "risk", badge: "P3" },
       { id: "research", label: "Research", icon: "research", badge: "P4" },
+      { id: "construction", label: "Construction", icon: "layers", badge: "P5" },
+      { id: "journal", label: "Journal", icon: "flask", badge: "P6" },
+      { id: "quantlab", label: "Quant Lab", icon: "sigma", badge: "Σ" },
     ],
   },
   {
@@ -33,6 +36,9 @@ export const ROUTES = {
   analytics: { title: "Analytics" },
   risk: { title: "Risk" },
   research: { title: "Research" },
+  construction: { title: "Construction" },
+  journal: { title: "Journal" },
+  quantlab: { title: "Quant Lab" },
   data: { title: "Data & Integrations" },
   settings: { title: "Settings" },
 };

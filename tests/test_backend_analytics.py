@@ -116,6 +116,74 @@ def test_sync_missing_prices_backfills_through_the_sqlite_cache(monkeypatch, tmp
     conn.close()
 
 
+def _seed_cache(conn, symbol, dates):
+    for i, day in enumerate(dates):
+        conn.execute(
+            "INSERT INTO benchmark_prices(symbol, date, close, source, fetched_at)"
+            " VALUES (?, ?, ?, 'test', 'x')",
+            (symbol, day, 100.0 + i),
+        )
+
+
+def _business_days(start, count):
+    from datetime import date, timedelta
+
+    out = []
+    day = date.fromisoformat(start)
+    while len(out) < count:
+        if day.weekday() < 5:
+            out.append(day.isoformat())
+        day += timedelta(days=1)
+    return out
+
+
+def test_sync_missing_prices_backfills_sparse_but_present_symbol(monkeypatch, tmp_path):
+    """A symbol with a 3-point cache stub is insufficient, not covered."""
+    from backend.app import analytics, benchmarks
+
+    conn = _price_conn()
+    window = ("2026-01-01", "2026-03-31")
+    _seed_cache(conn, "SPARSE", ["2026-03-27", "2026-03-30", "2026-03-31"])
+    _seed_cache(conn, "DENSE", _business_days("2026-01-01", 60))
+
+    calls = []
+
+    def fake_yfinance(symbol, start, end):
+        calls.append(symbol)
+        return [{"date": d, "close": 100.0} for d in _business_days(start, 60)]
+
+    monkeypatch.setattr(benchmarks, "_from_yfinance", fake_yfinance)
+    result = analytics.sync_missing_prices(
+        conn,
+        tmp_path / "lake",
+        "A1",
+        ["SPARSE", "DENSE"],
+        window[0],
+        window[1],
+        allow_network=True,
+    )
+    assert calls == ["SPARSE"]
+    assert result["backfilled"] == ["SPARSE"]
+    assert result["still_missing"] == []
+    conn.close()
+
+
+def test_price_histories_offline_by_default_never_fetches(monkeypatch, tmp_path):
+    from backend.app import analytics, benchmarks
+
+    conn = _price_conn()
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("network fetch must not run when allow_network=False")
+
+    monkeypatch.setattr(benchmarks, "_from_yfinance", fail_if_called)
+    histories = analytics.price_histories(
+        conn, tmp_path / "lake", "A1", ["QQQ"], "2026-01-01", "2026-03-31"
+    )
+    assert histories == {}
+    conn.close()
+
+
 def test_sync_missing_prices_is_offline_by_default(monkeypatch, tmp_path):
     from backend.app import analytics, benchmarks
 

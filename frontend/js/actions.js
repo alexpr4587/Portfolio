@@ -13,8 +13,17 @@ export async function refresh(route = state.route, { silent = false } = {}) {
     s.refreshing = true;
   });
   try {
-    await Promise.allSettled([loadTopbar(), loadRoute(route)]);
-    if (!silent) toast("Data refreshed", "ok", 1800);
+    // force: Refresh must issue fresh requests, aborting any in-flight
+    // load for the same slice instead of awaiting a stale promise.
+    await Promise.allSettled([
+      loadTopbar({ force: true }),
+      loadRoute(route, { force: true }),
+    ]);
+    const failed = Object.values(state.errors).filter(Boolean);
+    if (!silent) {
+      if (failed.length) toast(`Refresh finished with errors: ${failed[0]}`, "err", 5000);
+      else toast("Data refreshed", "ok", 1800);
+    }
   } finally {
     mutate((s) => {
       s.refreshing = false;
@@ -31,7 +40,10 @@ export async function runSync() {
     const result = await syncNow();
     const count = result?.positions_count ?? result?.positions ?? 0;
     toast(`IBKR sync complete · ${count} positions`, "ok");
-    await Promise.allSettled([loadTopbar(), loadRoute(state.route)]);
+    await Promise.allSettled([
+      loadTopbar({ force: true }),
+      loadRoute(state.route, { force: true }),
+    ]);
   } catch (err) {
     toast(err?.message || "IBKR sync failed", "err", 7000);
   } finally {
@@ -44,7 +56,10 @@ export async function runSync() {
 export function openImport() {
   openImportModal({
     onComplete: () => {
-      Promise.allSettled([loadTopbar(), loadRoute(state.route)]);
+      Promise.allSettled([
+        loadTopbar({ force: true }),
+        loadRoute(state.route, { force: true }),
+      ]);
     },
   });
 }

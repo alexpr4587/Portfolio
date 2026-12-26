@@ -42,6 +42,35 @@ def latest_snapshot(conn: sqlite3.Connection, account_id: str) -> sqlite3.Row | 
     ).fetchone()
 
 
+def snapshot_diagnostics(conn: sqlite3.Connection, account_id: str | None) -> dict[str, Any]:
+    """Exact snapshot coverage for empty-state diagnostics.
+
+    The UI must never show a bare ``NO SNAPSHOT`` / ``NO HISTORY``: every
+    empty state carries how many snapshots exist and on which dates, so the
+    user can tell "sync more days" apart from "nothing was ever synced".
+    """
+    if not account_id:
+        return {
+            "snapshots": 0,
+            "snapshot_dates": [],
+            "first_snapshot": None,
+            "last_snapshot": None,
+        }
+    dates = [
+        str(row[0])[:10]
+        for row in conn.execute(
+            "SELECT as_of FROM account_snapshots WHERE account_id=? ORDER BY as_of",
+            (account_id,),
+        ).fetchall()
+    ]
+    return {
+        "snapshots": len(dates),
+        "snapshot_dates": dates,
+        "first_snapshot": dates[0] if dates else None,
+        "last_snapshot": dates[-1] if dates else None,
+    }
+
+
 def latest_positions(conn: sqlite3.Connection, account_id: str) -> list[dict[str, Any]]:
     as_of_row = conn.execute(
         "SELECT as_of FROM positions WHERE account_id=? ORDER BY as_of DESC LIMIT 1",
@@ -51,7 +80,9 @@ def latest_positions(conn: sqlite3.Connection, account_id: str) -> list[dict[str
         return []
     as_of = as_of_row["as_of"]
     rows = conn.execute(
-        """SELECT p.*, m.name AS instrument_name
+        """SELECT p.*, m.name AS instrument_name, m.sector AS instrument_sector,
+                  m.subsector AS instrument_subsector,
+                  m.asset_class AS meta_asset_class, m.currency AS meta_currency
            FROM positions p
            LEFT JOIN instrument_meta m ON m.symbol = p.symbol
            WHERE p.account_id=? AND p.as_of=?
@@ -72,6 +103,8 @@ def latest_positions(conn: sqlite3.Connection, account_id: str) -> list[dict[str
             {
                 "symbol": row["symbol"],
                 "name": row["instrument_name"],
+                "sector": row["instrument_sector"],
+                "subsector": row["instrument_subsector"],
                 "sec_type": row["sec_type"],
                 "asset_class": row["asset_class"],
                 "currency": row["currency"],
@@ -308,11 +341,47 @@ def positions_view(conn: sqlite3.Connection) -> dict[str, Any]:
     account_id = account["account_id"]
     positions = latest_positions(conn, account_id)
     snap = latest_snapshot(conn, account_id)
+    reconciliation = reconcile_snapshot(conn, account_id)
+    # Gross reconciliation for the Holdings footer: invested + cash +
+    # accrued vs NAV, with the residual made explicit (per-position
+    # rounding to cents in the snapshot plus streaming capture timing).
+    summary: dict[str, Any] = {}
+    if snap is not None:
+        invested_value = sum(
+            abs(p["market_value"] or 0.0)
+            for p in positions
+            if p["asset_class"] in INVESTED_CLASSES
+        )
+        netliq = _f(snap["net_liquidation"])
+        cash = _f(snap["cash"])
+        accrued = _f(snap["accrued_cash"]) or 0.0
+        gross = _f(snap["gross_position_value"])
+        residual = (
+            round(netliq - invested_value - (cash or 0.0) - accrued, 2)
+            if netliq is not None
+            else None
+        )
+        summary = {
+            "net_liquidation": netliq,
+            "cash": cash,
+            "accrued_cash": accrued,
+            "gross_position_value": gross,
+            "invested_value": round(invested_value, 2),
+            "residual": residual,
+            "residual_pct": (residual / netliq) if (residual is not None and netliq) else None,
+            "cash_pct": (cash / netliq) if (cash is not None and netliq) else None,
+            "invested_pct": (invested_value / netliq) if netliq else None,
+            "gross_vs_invested_diff": (
+                round(abs(gross) - invested_value, 2) if gross is not None else None
+            ),
+        }
     return {
         "synced": True,
         "account_id": account_id,
         "as_of": snap["as_of"] if snap else None,
         "positions": positions,
+        "summary": summary,
+        "reconciliation": reconciliation,
     }
 
 

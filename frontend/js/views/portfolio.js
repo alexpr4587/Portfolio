@@ -320,7 +320,7 @@ export function renderPortfolio(container) {
 
   function drawTable() {
     const filtered = applyView(positions, o?.net_liquidation);
-    const totalValue = filtered.reduce((sum, p) => sum + (p.market_value || 0), 0);
+    const totalValue = filtered.reduce((sum, p) => sum + Math.abs(p.market_value || 0), 0);
     const totalUnreal = filtered.reduce((sum, p) => sum + (p.unrealized_pnl || 0), 0);
     const totalWeight = filtered.reduce((sum, p) => sum + (p.weight_of_nav || 0), 0);
 
@@ -386,6 +386,8 @@ export function renderPortfolio(container) {
       return;
     }
 
+    const isFiltered =
+      searchTerm.trim() !== "" || assetFilter !== "all";
     const table = dataTable({
       columns,
       rows: filtered,
@@ -401,7 +403,7 @@ export function renderPortfolio(container) {
         drawTable();
       },
       footer: [
-        { text: "Total (gross)", colspan: 4 },
+        { text: isFiltered ? "Total (filtered)" : "Total (gross)", colspan: 4 },
         { text: money(totalValue, currency), align: "right" },
         { text: "—", align: "right" },
         {
@@ -416,10 +418,38 @@ export function renderPortfolio(container) {
     tableHost.replaceChildren(el("div", { class: "table-wrap" }, table));
 
     const named = filtered.filter((p) => p.name).length;
+    const summary = positionsData?.summary || {};
+    const nav = summary.net_liquidation ?? o?.net_liquidation ?? null;
+    const cash = summary.cash ?? o?.cash ?? null;
+    const accrued = summary.accrued_cash ?? o?.accrued_cash ?? 0;
+    const allInvested = positions.reduce(
+      (sum, p) => sum + Math.abs(p.market_value || 0),
+      0,
+    );
+    const residual =
+      summary.residual ??
+      (nav != null && cash != null ? nav - allInvested - cash - (accrued || 0) : null);
+    const grossDiff = summary.gross_vs_invested_diff;
+    let reconciliation = "";
+    if (!isFiltered && nav != null && cash != null) {
+      reconciliation =
+        `Reconciliation: invested ${money(allInvested, currency)} ` +
+        `(${pct(nav ? allInvested / nav : null)} of NAV ${money(nav, currency)}) + ` +
+        `cash ${money(cash, currency)} (${pct(nav ? cash / nav : null)}) + ` +
+        `accrued ${money(accrued || 0, currency)} + ` +
+        `residual ${money(residual, currency, { sign: true })} ` +
+        `(${pct(nav && residual != null ? residual / nav : null)}) = NAV. ` +
+        `Residual = per-position rounding to cents plus IBKR snapshot capture timing` +
+        (grossDiff != null
+          ? `; IBKR gross_position_value differs from the summed market values by ${money(Math.abs(grossDiff), currency)}.`
+          : ".") +
+        " ";
+    }
     foot.replaceChildren(
       iconEl("info", 13),
       el("span", {
         text:
+          reconciliation +
           `${number(filtered.length)} of ${number(positions.length)} positions · ` +
           `Instrument names ${named ? `${named}/${filtered.length} populated` : "unpopulated (instrument_meta is empty)"} · ` +
           `Weights use net liquidation` +

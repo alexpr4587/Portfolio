@@ -16,7 +16,12 @@ from typing import Any
 
 import numpy as np
 
-from .analytics import INVESTED_CLASSES, benchmark_returns, live_return_matrix
+from .analytics import (
+    INVESTED_CLASSES,
+    benchmark_returns,
+    live_return_matrix,
+    sync_missing_prices,
+)
 from .config import Settings
 from .queries import get_account, latest_positions, latest_snapshot
 
@@ -168,6 +173,7 @@ def build_advanced(
     settings: Settings,
     benchmark: str | None = None,
     window_days: int = 365,
+    allow_network: bool = False,
 ) -> dict[str, Any]:
     account = get_account(conn)
     if account is None:
@@ -187,6 +193,19 @@ def build_advanced(
     ]
     symbols = sorted({p["symbol"] for p in positions if p["symbol"]})
     benchmark = (benchmark or settings.default_benchmark).upper()
+
+    if allow_network and symbols:
+        # Holdings + benchmark first: fills the cache so the local matrix
+        # below sees yfinance history for names the lake does not cover.
+        sync_missing_prices(
+            conn,
+            settings.databank_dir,
+            account_id,
+            [*symbols, benchmark],
+            start,
+            as_of,
+            allow_network=True,
+        )
 
     matrix_info = live_return_matrix(
         conn, settings.databank_dir, account_id, symbols, start, as_of

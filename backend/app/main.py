@@ -29,6 +29,17 @@ from .ingest import sync_from_ibkr
 from .journal import create_entry, delete_entry, list_entries
 from .optimizer import build_construction
 from .performance import build_performance
+from .quant import (
+    build_black_litterman,
+    build_covariance,
+    build_factors,
+    build_frontier,
+    build_montecarlo,
+    build_riskcharts,
+    build_stress,
+    build_tail,
+    build_walkforward,
+)
 from .risk import build_risk
 from .queries import (
     cashflows_view,
@@ -152,6 +163,7 @@ def meta() -> dict[str, Any]:
             {"id": "research", "number": "04", "title": "Quality Compounder Research", "phase": 4, "status": "partial"},
             {"id": "construction", "number": "05", "title": "Portfolio Construction", "phase": 5, "status": "live"},
             {"id": "journal", "number": "06", "title": "Investment Journal", "phase": 6, "status": "live"},
+            {"id": "quantlab", "number": "07", "title": "Quant Lab", "phase": "2-6", "status": "live"},
         ],
     }
 
@@ -212,18 +224,32 @@ def api_performance(
 def api_analytics(
     benchmark: str = Query(default=SETTINGS.default_benchmark),
     window_days: int = Query(default=365, ge=30, le=3650),
+    allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
     with connect(SETTINGS.db_path) as conn:
-        return build_analytics(conn, SETTINGS, benchmark=benchmark, window_days=window_days)
+        return build_analytics(
+            conn,
+            SETTINGS,
+            benchmark=benchmark,
+            window_days=window_days,
+            allow_network=allow_price_sync,
+        )
 
 
 @app.get("/api/risk")
 def api_risk(
     benchmark: str = Query(default=SETTINGS.default_benchmark),
     period: str = Query(default="ALL"),
+    allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
     with connect(SETTINGS.db_path) as conn:
-        return build_risk(conn, SETTINGS, benchmark=benchmark, period=period)
+        return build_risk(
+            conn,
+            SETTINGS,
+            benchmark=benchmark,
+            period=period,
+            allow_network=allow_price_sync,
+        )
 
 
 @app.get("/api/fundamentals")
@@ -236,7 +262,7 @@ def api_fundamentals() -> dict[str, Any]:
 def api_construction(
     window_days: int = Query(default=365, ge=60, le=3650),
     max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
-    allow_price_sync: bool = Query(default=False),
+    allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
     with connect(SETTINGS.db_path) as conn:
         return build_construction(
@@ -248,13 +274,155 @@ def api_construction(
         )
 
 
+# --------------------------------------------------------------------------- #
+# Quant Lab (Monte Carlo · Black-Litterman · frontier · factors · stress)
+# --------------------------------------------------------------------------- #
+@app.get("/api/quant/montecarlo")
+def api_quant_montecarlo(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    horizon: int = Query(default=252, ge=21, le=504),
+    sims: int = Query(default=2000, ge=200, le=10000),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_montecarlo(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            horizon=horizon, n_sims=sims, allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/black-litterman")
+def api_quant_black_litterman(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    risk_aversion: float = Query(default=2.5, ge=0.5, le=10.0),
+    tau: float = Query(default=0.05, ge=0.005, le=0.5),
+    confidence: float = Query(default=0.6, ge=0.05, le=0.95),
+    view_spread: float = Query(default=0.05, ge=0.0, le=0.30),
+    max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_black_litterman(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            risk_aversion=risk_aversion, tau=tau, confidence=confidence,
+            view_spread=view_spread, max_weight=max_weight,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/frontier")
+def api_quant_frontier(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
+    samples: int = Query(default=2000, ge=500, le=8000),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_frontier(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            max_weight=max_weight, n_samples=samples,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/factors")
+def api_quant_factors(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_factors(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/riskcharts")
+def api_quant_riskcharts(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_riskcharts(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/stress")
+def api_quant_stress(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_stress(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/covariance")
+def api_quant_covariance(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_covariance(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/tail")
+def api_quant_tail(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=365, ge=60, le=3650),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_tail(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            allow_network=allow_price_sync,
+        )
+
+
+@app.get("/api/quant/walkforward")
+def api_quant_walkforward(
+    benchmark: str = Query(default=SETTINGS.default_benchmark),
+    window_days: int = Query(default=1095, ge=180, le=3650),
+    train_days: int = Query(default=252, ge=84, le=756),
+    max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
+    allow_price_sync: bool = Query(default=True),
+) -> dict[str, Any]:
+    with connect(SETTINGS.db_path) as conn:
+        return build_walkforward(
+            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+            train_days=train_days, max_weight=max_weight,
+            allow_network=allow_price_sync,
+        )
+
+
 @app.get("/api/advanced")
 def api_advanced(
     benchmark: str = Query(default=SETTINGS.default_benchmark),
     window_days: int = Query(default=365, ge=60, le=3650),
+    allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
     with connect(SETTINGS.db_path) as conn:
-        return build_advanced(conn, SETTINGS, benchmark=benchmark, window_days=window_days)
+        return build_advanced(
+            conn,
+            SETTINGS,
+            benchmark=benchmark,
+            window_days=window_days,
+            allow_network=allow_price_sync,
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -362,12 +530,21 @@ def benchmark_status(
             end.isoformat(),
         )
     series = result.get("series") or []
+    with connect(SETTINGS.db_path) as conn:
+        cache = conn.execute(
+            "SELECT COUNT(*) AS n, MIN(date) AS lo, MAX(date) AS hi "
+            "FROM benchmark_prices WHERE symbol=?",
+            (symbol.upper(),),
+        ).fetchone()
     return {
         "symbol": result.get("symbol", symbol.upper()),
         "source": result.get("source"),
         "points": len(series),
         "first": series[0]["date"] if series else None,
         "last": series[-1]["date"] if series else None,
+        "cache_points": int(cache["n"] or 0) if cache else 0,
+        "cache_first": cache["lo"] if cache else None,
+        "cache_last": cache["hi"] if cache else None,
         "warning": result.get("warning"),
     }
 

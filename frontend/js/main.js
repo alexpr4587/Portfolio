@@ -5,7 +5,7 @@
 import { openImport, refresh, runSync } from "./actions.js";
 import { brandMark, iconEl } from "./icons.js";
 import { applyPreferences, prefs, savePrefs } from "./preferences.js";
-import { currentRoute, NAV_GROUPS, ROUTES, startRouter } from "./router.js";
+import { NAV_GROUPS, ROUTES, startRouter } from "./router.js";
 import { loadRoute, loadTopbar } from "./data.js";
 import { state, subscribe } from "./store.js";
 import { relative, syncKind, syncLabel } from "./format.js";
@@ -14,7 +14,12 @@ import { el } from "./dom.js";
 
 import { renderOverview } from "./views/overview.js";
 import { renderPortfolio } from "./views/portfolio.js";
-import { renderAnalytics, renderResearch, renderRisk } from "./views/placeholder.js";
+import { renderAnalytics } from "./views/analytics.js";
+import { renderRisk } from "./views/risk.js";
+import { renderResearch } from "./views/research.js";
+import { renderConstruction } from "./views/construction.js";
+import { renderJournal } from "./views/journal.js";
+import { renderQuantLab } from "./views/quantlab.js";
 import { renderData } from "./views/data.js";
 import { renderSettings } from "./views/settings.js";
 
@@ -24,6 +29,9 @@ const VIEWS = {
   analytics: renderAnalytics,
   risk: renderRisk,
   research: renderResearch,
+  construction: renderConstruction,
+  journal: renderJournal,
+  quantlab: renderQuantLab,
   data: renderData,
   settings: renderSettings,
 };
@@ -258,6 +266,7 @@ function setupAutoRefresh() {
 }
 
 function boot() {
+  state.booted = true;
   applyPreferences();
   mountIcons();
   buildNav();

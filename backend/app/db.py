@@ -119,6 +119,7 @@ CREATE TABLE IF NOT EXISTS instrument_meta (
     name        TEXT,
     asset_class TEXT,
     sector      TEXT,
+    subsector   TEXT,
     currency    TEXT,
     updated_at  TEXT
 );
@@ -178,7 +179,7 @@ POSITIONS_COLUMNS = """
     realized_pnl, multiplier, asset_class, source, ingested_at
 """
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def _positions_unique_columns(conn: sqlite3.Connection) -> list[str] | None:
@@ -293,6 +294,18 @@ def _migrate(conn: sqlite3.Connection) -> None:
 
     # v2: cash_flows.amount is the signed cash impact for every kind.
     normalize_cash_flow_signs(conn)
+
+    # v3: instrument_meta.subsector (sector-level views were too coarse to
+    # distinguish e.g. Application Software from Semiconductors).
+    has_meta = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='instrument_meta'"
+    ).fetchone()
+    if has_meta:
+        meta_columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(instrument_meta)")
+        }
+        if "subsector" not in meta_columns:
+            conn.execute("ALTER TABLE instrument_meta ADD COLUMN subsector TEXT")
 
     conn.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
 

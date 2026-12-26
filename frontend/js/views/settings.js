@@ -298,7 +298,7 @@ export function renderSettings(container) {
         ["Positions", number(counts.positions)],
       ]),
       notice(
-        "Portfolio OS is a read-only tracking layer. Research, analytics and risk modules are intentionally not implemented yet.",
+        "Portfolio OS is read-only towards the broker. Analytics, risk, research, construction and journal modules compute from the local book of record.",
         "info",
       ),
     ],
