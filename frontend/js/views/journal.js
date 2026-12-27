@@ -8,7 +8,6 @@ import { recordsTable } from "../components/table.js";
 import {
   emptyState,
   errorState,
-  loadingBlock,
   noticeStack,
 } from "../components/status.js";
 import { searchBox } from "../components/filters.js";
@@ -330,7 +329,21 @@ export function renderJournal(container) {
     return;
   }
   if (!data) {
-    if (state.loading.advanced) container.appendChild(loadingBlock(5));
+    if (state.loading.advanced) {
+      // Explicit text card instead of grey bars below the entries list:
+      // the diagnostics slice is computing and lands a few seconds later.
+      container.appendChild(
+        panel({
+          title: "Advanced diagnostics",
+          sub: "Factor structure, regimes and clusters on the book",
+          body: emptyState({
+            icon: "flask",
+            title: "Diagnostics computing…",
+            text: "PCA, regimes and clusters are being calculated on the book. Your journal entries above are unaffected.",
+          }),
+        }),
+      );
+    }
     else
       container.appendChild(
         emptyState({

@@ -6,9 +6,12 @@ Read-only towards IBKR. No order endpoints exist by design.
 from __future__ import annotations
 
 import asyncio
+import copy
 import csv
 import io
 import logging
+import threading
+import time
 from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from typing import Any
@@ -57,6 +60,32 @@ log = logging.getLogger("portfolio")
 
 SYNC_LOCK = asyncio.Lock()
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+
+# Short TTL cache for the heavy compute endpoints (quant lab, construction,
+# advanced, fundamentals). Each payload recomputes from the same daily price
+# history; firing nine of them concurrently on one GIL-bound worker made the
+# lower panels sit on a loading skeleton for tens of seconds. The cache is
+# cleared on sync/import, the only paths that change the underlying book.
+RESPONSE_CACHE_TTL_SECONDS = 120.0
+_RESPONSE_CACHE: dict[str, tuple[float, Any]] = {}
+_RESPONSE_CACHE_LOCK = threading.Lock()
+
+
+def clear_response_cache() -> None:
+    with _RESPONSE_CACHE_LOCK:
+        _RESPONSE_CACHE.clear()
+
+
+def _get_or_compute(key: str, producer) -> Any:
+    now = time.monotonic()
+    with _RESPONSE_CACHE_LOCK:
+        hit = _RESPONSE_CACHE.get(key)
+        if hit is not None and now - hit[0] < RESPONSE_CACHE_TTL_SECONDS:
+            return copy.deepcopy(hit[1])
+    value = producer()
+    with _RESPONSE_CACHE_LOCK:
+        _RESPONSE_CACHE[key] = (now, value)
+    return value
 
 
 @asynccontextmanager
@@ -181,6 +210,7 @@ async def sync() -> dict[str, Any]:
         except Exception as exc:  # noqa: BLE001
             log.exception("sync failed")
             raise HTTPException(status_code=500, detail=f"Sync failed: {exc}") from exc
+    clear_response_cache()
     return result
 
 
@@ -254,8 +284,11 @@ def api_risk(
 
 @app.get("/api/fundamentals")
 def api_fundamentals() -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_fundamentals(conn, SETTINGS)
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_fundamentals(conn, SETTINGS)
+
+    return _get_or_compute("fundamentals", produce)
 
 
 @app.get("/api/construction")
@@ -264,14 +297,18 @@ def api_construction(
     max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_construction(
-            conn,
-            SETTINGS,
-            window_days=window_days,
-            max_weight=max_weight,
-            allow_price_sync=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_construction(
+                conn,
+                SETTINGS,
+                window_days=window_days,
+                max_weight=max_weight,
+                allow_price_sync=allow_price_sync,
+            )
+
+    key = f"construction:{window_days}:{max_weight}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 # --------------------------------------------------------------------------- #
@@ -285,11 +322,15 @@ def api_quant_montecarlo(
     sims: int = Query(default=2000, ge=200, le=10000),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_montecarlo(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            horizon=horizon, n_sims=sims, allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_montecarlo(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                horizon=horizon, n_sims=sims, allow_network=allow_price_sync,
+            )
+
+    key = f"quant:montecarlo:{benchmark}:{window_days}:{horizon}:{sims}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/black-litterman")
@@ -303,13 +344,17 @@ def api_quant_black_litterman(
     max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_black_litterman(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            risk_aversion=risk_aversion, tau=tau, confidence=confidence,
-            view_spread=view_spread, max_weight=max_weight,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_black_litterman(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                risk_aversion=risk_aversion, tau=tau, confidence=confidence,
+                view_spread=view_spread, max_weight=max_weight,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:black-litterman:{benchmark}:{window_days}:{risk_aversion}:{tau}:{confidence}:{view_spread}:{max_weight}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/frontier")
@@ -320,12 +365,16 @@ def api_quant_frontier(
     samples: int = Query(default=2000, ge=500, le=8000),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_frontier(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            max_weight=max_weight, n_samples=samples,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_frontier(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                max_weight=max_weight, n_samples=samples,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:frontier:{benchmark}:{window_days}:{max_weight}:{samples}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/factors")
@@ -334,11 +383,15 @@ def api_quant_factors(
     window_days: int = Query(default=365, ge=60, le=3650),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_factors(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_factors(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:factors:{benchmark}:{window_days}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/riskcharts")
@@ -347,11 +400,15 @@ def api_quant_riskcharts(
     window_days: int = Query(default=365, ge=60, le=3650),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_riskcharts(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_riskcharts(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:riskcharts:{benchmark}:{window_days}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/stress")
@@ -360,11 +417,15 @@ def api_quant_stress(
     window_days: int = Query(default=365, ge=60, le=3650),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_stress(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_stress(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:stress:{benchmark}:{window_days}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/covariance")
@@ -373,11 +434,15 @@ def api_quant_covariance(
     window_days: int = Query(default=365, ge=60, le=3650),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_covariance(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_covariance(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:covariance:{benchmark}:{window_days}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/tail")
@@ -386,11 +451,15 @@ def api_quant_tail(
     window_days: int = Query(default=365, ge=60, le=3650),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_tail(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_tail(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:tail:{benchmark}:{window_days}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/quant/walkforward")
@@ -401,12 +470,16 @@ def api_quant_walkforward(
     max_weight: float = Query(default=0.35, gt=0.0, le=1.0),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_walkforward(
-            conn, SETTINGS, benchmark=benchmark, window_days=window_days,
-            train_days=train_days, max_weight=max_weight,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_walkforward(
+                conn, SETTINGS, benchmark=benchmark, window_days=window_days,
+                train_days=train_days, max_weight=max_weight,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"quant:walkforward:{benchmark}:{window_days}:{train_days}:{max_weight}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 @app.get("/api/advanced")
@@ -415,14 +488,18 @@ def api_advanced(
     window_days: int = Query(default=365, ge=60, le=3650),
     allow_price_sync: bool = Query(default=True),
 ) -> dict[str, Any]:
-    with connect(SETTINGS.db_path) as conn:
-        return build_advanced(
-            conn,
-            SETTINGS,
-            benchmark=benchmark,
-            window_days=window_days,
-            allow_network=allow_price_sync,
-        )
+    def produce() -> dict[str, Any]:
+        with connect(SETTINGS.db_path) as conn:
+            return build_advanced(
+                conn,
+                SETTINGS,
+                benchmark=benchmark,
+                window_days=window_days,
+                allow_network=allow_price_sync,
+            )
+
+    key = f"advanced:{benchmark}:{window_days}:{allow_price_sync}"
+    return _get_or_compute(key, produce)
 
 
 # --------------------------------------------------------------------------- #
@@ -474,6 +551,7 @@ async def import_statement(
     except Exception as exc:  # noqa: BLE001
         log.exception("import failed")
         raise HTTPException(status_code=500, detail=f"Import failed: {exc}") from exc
+    clear_response_cache()
     result["filename"] = file.filename
     return result
 

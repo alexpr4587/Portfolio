@@ -153,18 +153,32 @@ export function loadWalkforward(opts) {
   return load("quantWf", (signal) => get(`/api/quant/walkforward?benchmark=${benchmark}`, { signal }), opts);
 }
 
+// Heavy quant endpoints are CPU-bound on a single worker: firing all nine
+// at once made the slowest slices sit on the loading skeleton for tens of
+// seconds (and time out the 60s client bound). Run them in small batches so
+// each panel resolves within a few seconds, top-down.
+async function loadBatched(factories, opts, batchSize = 2) {
+  for (let i = 0; i < factories.length; i += batchSize) {
+    await Promise.allSettled(factories.slice(i, i + batchSize).map((fn) => fn(opts)));
+  }
+  return [];
+}
+
 export function loadQuantAll(opts) {
-  return Promise.allSettled([
-    loadMonteCarlo(opts),
-    loadBlackLitterman(state.quantBlParams || {}, opts),
-    loadFrontier(opts),
-    loadFactors(opts),
-    loadRiskCharts(opts),
-    loadStress(opts),
-    loadCovariance(opts),
-    loadTail(opts),
-    loadWalkforward(opts),
-  ]);
+  return loadBatched(
+    [
+      (o) => loadMonteCarlo(o),
+      (o) => loadBlackLitterman(state.quantBlParams || {}, o),
+      (o) => loadFrontier(o),
+      (o) => loadFactors(o),
+      (o) => loadRiskCharts(o),
+      (o) => loadStress(o),
+      (o) => loadCovariance(o),
+      (o) => loadTail(o),
+      (o) => loadWalkforward(o),
+    ],
+    opts,
+  );
 }
 
 export function loadJournal(opts) {
@@ -233,13 +247,13 @@ export function loadRoute(route, opts) {
       // headline metrics (concurrent CPU-bound endpoints share one GIL).
       return Promise.allSettled([
         loadAnalytics(opts).finally(() =>
-          Promise.allSettled([loadFactors(opts), loadCovariance(opts)]),
+          loadBatched([(o) => loadFactors(o), (o) => loadCovariance(o)], opts),
         ),
       ]);
     case "risk":
       return Promise.allSettled([
         loadRisk(opts).finally(() =>
-          Promise.allSettled([loadRiskCharts(opts), loadTail(opts)]),
+          loadBatched([(o) => loadRiskCharts(o), (o) => loadTail(o)], opts),
         ),
       ]);
     case "research":
@@ -247,12 +261,15 @@ export function loadRoute(route, opts) {
     case "construction":
       return Promise.allSettled([
         loadConstruction(opts).finally(() =>
-          Promise.allSettled([
-            loadFrontier(opts),
-            loadBlackLitterman(state.quantBlParams || {}, opts),
-            loadCovariance(opts),
-            loadWalkforward(opts),
-          ]),
+          loadBatched(
+            [
+              (o) => loadFrontier(o),
+              (o) => loadBlackLitterman(state.quantBlParams || {}, o),
+              (o) => loadCovariance(o),
+              (o) => loadWalkforward(o),
+            ],
+            opts,
+          ),
         ),
       ]);
     case "journal":

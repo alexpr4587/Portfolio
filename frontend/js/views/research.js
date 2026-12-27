@@ -13,16 +13,34 @@ import {
   noticeStack,
 } from "../components/status.js";
 import { el } from "../dom.js";
-import { assetLabel, money, number, pct, tone } from "../format.js";
+import { assetLabel, compact, money, number, pct, tone } from "../format.js";
 import { state } from "../store.js";
 
 function sourcesPanel(data) {
   const sources = data?.sources || {};
-  const rows = Object.entries(sources).map(([key, value]) => ({
-    source: key.replaceAll("_", " "),
-    status: value.available ? "available" : "unavailable",
-    detail: value.available ? value.path || "ready" : value.reason || "not wired",
-  }));
+  const rows = Object.entries(sources)
+    .filter(([key]) => key !== "statement_metrics")
+    .map(([key, value]) => ({
+      source: key.replaceAll("_", " "),
+      status: value.available ? "available" : "unavailable",
+      detail: value.available
+        ? value.detail || value.path || "ready"
+        : value.reason || "not wired",
+    }));
+  const metrics = data?.statement_metrics || {};
+  const assumptions = metrics.assumptions || {};
+  const footMetrics = metrics.available
+    ? [
+        "Computed from DATABANK SEC bronze (latest annual filing):",
+        assumptions.roic ? `ROIC — ${assumptions.roic}.` : "",
+        assumptions.period ? `${assumptions.period}.` : "",
+        assumptions.reverse_dcf ? `Reverse DCF — ${assumptions.reverse_dcf}.` : "",
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : "Disabled until a source is wired: " +
+      ((metrics.disabled_fields || ["ROIC", "margins", "FCF", "reverse-DCF"]).join(" · ")) +
+      ". No score is invented; cost-basis, weight and dividend metrics still come from the book of record.";
   return panel({
     title: "Fundamentals coverage",
     sub: "Statement data sources for quality and valuation metrics",
@@ -47,10 +65,7 @@ function sourcesPanel(data) {
         rows,
       }),
     ),
-    foot:
-      "Disabled until a source is wired: " +
-      ((data?.statement_metrics?.disabled_fields || ["ROIC", "margins", "FCF", "reverse-DCF"]).join(" · ")) +
-      ". No score is invented; cost-basis, weight and dividend metrics above/below still come from the book of record.",
+    foot: `${footMetrics} ETFs and tickers absent from SEC bronze show an explicit N/A in the table below.`,
   });
 }
 
@@ -136,11 +151,63 @@ function holdingsPanel(data, currency) {
             align: "right",
             render: (r) => money(r.dividends_received, r.currency || currency),
           },
+          {
+            key: "statement_status",
+            label: "SEC bronze",
+            render: (r) => {
+              const st = r.statement_status;
+              let text = "—";
+              let cls = "chip chip-flat";
+              if (st === "ok") {
+                const year = (r.statement?.fiscal_end || "").slice(0, 4);
+                text = year ? `FY${year}` : "covered";
+                cls = "chip chip-pos";
+              } else if (st === "etf_na") {
+                text = "ETF — N/A";
+              } else if (st === "not_in_bronze" || st === "missing_concepts") {
+                text = "N/A (not in SEC bronze)";
+              } else if (st === "no_cik_mapping") {
+                text = "N/A (no CIK)";
+              }
+              return el("span", { class: cls, text });
+            },
+          },
+          {
+            key: "roic",
+            label: "ROIC",
+            align: "right",
+            render: (r) => pct(r.roic, { decimals: 1 }),
+          },
+          {
+            key: "operating_margin",
+            label: "Op. margin",
+            align: "right",
+            render: (r) => pct(r.operating_margin, { decimals: 1 }),
+          },
+          {
+            key: "net_margin",
+            label: "Net margin",
+            align: "right",
+            render: (r) => pct(r.net_margin, { decimals: 1 }),
+          },
+          {
+            key: "free_cash_flow",
+            label: "FCF",
+            align: "right",
+            render: (r) =>
+              r.free_cash_flow == null ? "—" : `$${compact(r.free_cash_flow)}`,
+          },
+          {
+            key: "reverse_dcf_implied_growth",
+            label: "Rev. DCF g (10y)",
+            align: "right",
+            render: (r) => pct(r.reverse_dcf_implied_growth, { sign: true, decimals: 1 }),
+          },
         ],
         rows: holdings,
       }),
     ),
-    foot: "Return is price vs average cost (sign-adjusted for shorts).",
+    foot: "Return is price vs average cost (sign-adjusted for shorts). ROIC, margins, FCF and reverse-DCF g come from the latest annual SEC bronze filing; see Fundamentals coverage for the exact definitions.",
   });
 }
 
@@ -154,7 +221,7 @@ export function renderResearch(container) {
       eyebrow: "Research",
       title: "Quality compounder research",
       desc:
-        "Per-holding quality, cost basis and income from the book of record, with explicit coverage for the statement metrics that are not yet sourced.",
+        "Per-holding quality, cost basis and income from the book of record, plus ROIC, margins, free cash flow and reverse-DCF from DATABANK SEC bronze where covered — explicit N/A inside.",
       actions: [
         el("span", {
           class: "chip",

@@ -27,7 +27,6 @@ import { kvTable, recordsTable } from "../components/table.js";
 import {
   emptyState,
   errorState,
-  loadingBlock,
   noticeStack,
 } from "../components/status.js";
 import { loadBlackLitterman } from "../data.js";
@@ -85,10 +84,24 @@ function unavailablePanel(title, sub, data, icon = "sigma") {
         }),
       });
     }
+    // Computing state is an explicit text card, never grey skeleton bars:
+    // the slice is in flight (or queued in a small batch) and fills in
+    // within seconds; Refresh retries if it stalls.
     return panel({
       title,
       sub,
-      body: loadingBlock(3),
+      body: emptyState({
+        icon,
+        title: "Computing…",
+        text: "Calculating on the current book — this panel fills in as soon as its data arrives.",
+        actions: [
+          el(
+            "button",
+            { class: "btn btn-sm", type: "button", on: { click: () => refresh(state.route) } },
+            "Refresh",
+          ),
+        ],
+      }),
     });
   }
   if (!data.available) {
@@ -1375,7 +1388,15 @@ export function quantSnapshotPanel() {
   const mc = sliceState("quantMc");
   const factors = sliceState("quantFactors");
   if (!mc?.available && !factors?.available) {
-    return panel({ title: "Quant snapshot", sub: "Monte Carlo + rolling risk", body: loadingBlock(2) });
+    return panel({
+      title: "Quant snapshot",
+      sub: "Monte Carlo + rolling risk",
+      body: emptyState({
+        icon: "sigma",
+        title: "Computing…",
+        text: "Monte Carlo and rolling-risk slices are being calculated on the current book.",
+      }),
+    });
   }
   const horizon = mc?.engines?.cholesky?.stats?.horizon;
   const volSeries = (factors?.rolling?.vol63 || []).filter((v) => v != null);
@@ -1440,7 +1461,17 @@ export function renderQuantLab(container) {
       );
       return;
     }
-    container.appendChild(loadingBlock(8));
+    container.appendChild(
+      panel({
+        title: "Quant Lab",
+        sub: "Live quant research on the current book",
+        body: emptyState({
+          icon: "sigma",
+          title: "Computing quant data…",
+          text: "Monte Carlo, frontier, factors and tail risk are being calculated in small batches. Each panel fills in as its slice arrives.",
+        }),
+      }),
+    );
     return;
   }
 

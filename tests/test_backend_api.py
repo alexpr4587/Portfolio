@@ -14,10 +14,13 @@ def client(tmp_path, monkeypatch):
         load_settings(),
         data_dir=tmp_path,
         db_path=tmp_path / "api.db",
+        databank_dir=tmp_path / "lake",
     )
     monkeypatch.setattr(main_module, "SETTINGS", settings)
+    main_module.clear_response_cache()
     with TestClient(app) as test_client:
         yield test_client
+    main_module.clear_response_cache()
 
 
 def test_health_and_status_on_empty_book(client):
@@ -83,6 +86,24 @@ def test_construction_endpoint_forwards_allow_price_sync(client, monkeypatch):
     )
     assert response.status_code == 200
     assert seen == {"window_days": 120, "max_weight": 0.5, "allow_price_sync": True}
+
+
+def test_heavy_endpoint_response_cache_reuses_within_ttl(client, monkeypatch):
+    calls = {"n": 0}
+
+    def fake_build(conn, settings, **kwargs):
+        calls["n"] += 1
+        return {"has_data": False, "n": calls["n"]}
+
+    monkeypatch.setattr(main_module, "build_frontier", fake_build)
+    first = client.get("/api/quant/frontier?benchmark=SPY").json()
+    second = client.get("/api/quant/frontier?benchmark=SPY").json()
+    assert first == second == {"has_data": False, "n": 1}
+    third = client.get("/api/quant/frontier?benchmark=SPY&samples=3000").json()
+    assert third["n"] == 2
+    main_module.clear_response_cache()
+    fourth = client.get("/api/quant/frontier?benchmark=SPY").json()
+    assert fourth["n"] == 3
 
 
 def test_journal_crud_over_http(client):
