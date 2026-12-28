@@ -76,3 +76,53 @@ Los archivos sensibles están en commits públicos anteriores (no solo en HEAD).
 - Confirmar si querés que avance con la base demo sintética y la regeneración de capturas.
 - Indicar qué hacer con `prompt_opencode_portfolio.md` (queda sin trackear en el repo principal).
 - Confirmar si `docs/audit_progress.md` puede quedar en el repo o si preferís que sea solo temporal.
+
+## PHASE 1 — Descubrimiento y línea base (2026-12-28)
+
+Estado: completada. Esperando OK para pasar a PHASE 2.
+
+### Seguridad y alcance
+
+- Seguí trabajando solo en el worktree `../Portfolio-audit`, rama `audit/cleanup`. El repo principal sigue en `main` y no se tocó.
+- No leí `.env` ni `data/portfolio.db`. No modifiqué el crontab, datos originales ni el snapshot.
+- Verifiqué el snapshot copiado en el worktree contra `research/data/snapshots/2026-12-19/manifest.json`: 162 hashes SHA-256 revisados, 0 faltantes, 0 mismatches.
+- Para poder correr `make check` en el worktree copié desde el repo principal, sin modificar el original, los archivos ignorados derivados de `research/data/` (book exports, metadata y features; 23 archivos). Verifiqué sus hashes contra el repo principal: coinciden. No copié `.env`, `data/portfolio.db` ni statements.
+- Al terminar la fase, `research/results/` quedó idéntico a la copia de línea base (solo se revirtió el timestamp que `make check` escribe en `consistency_report.json`). También se revirtió el timestamp que `make smoke` escribe en `tests/fixtures/smoke_notebook.ipynb`.
+
+### Inventario
+
+- Archivo generado: `docs/audit_inventory.csv` (472 filas, una por archivo; columnas: ruta, bytes, MIME, extensión, categoría, estado en git, MD5, cantidad de referencias y archivos que lo referencian).
+- Composición: 285 archivos trackeados y 187 ignorados (164 del snapshot + 23 datos derivados de research copiados para los checks).
+- Total: unos 35,7 MiB. Por tipo: 179 `.parquet`, 64 `.py`, 52 `.json`, 37 `.md`, 36 `.png`, 30 `.js`, 23 `.ipynb`.
+- Por área: research 289 archivos (incluye 164 del snapshot), tests 25, frontend 36, backend 18, docs 25, scripts 15, src 8, Linkedin 26, screenshots_ui 10, logs 6.
+- Tamaño por categoría (top): `screenshots_ui` 10,44 MiB; labs de research 6,42 MiB; notebooks de research 5,36 MiB; datos de research 3,06 MiB; snapshot 2,93 MiB; backup de notebooks 2,49 MiB.
+- Referencias: el índice es heurístico (busca rutas, nombres de archivo únicos, basenames únicos y nombres de módulos importables en archivos de texto). 180 archivos tienen al menos una referencia detectada y 292 no tienen ninguna; puede faltar una referencia dinámica armada con f-strings.
+- Duplicados exactos relevantes para PHASE 4: `Portfolio-Copy1.ipynb` y `Portfolio.ipynb` tienen el mismo MD5 (`1083f6d...`); también hay 18 archivos idénticos entre `research/results/` y `research/results_before/` (por ejemplo `baseline_before.json`, `phase2_analytics_metrics.json`, `phase4_fundamentals_metrics.json`, `phase6_bayes_cov.parquet`).
+
+### Entorno y línea base
+
+- Entorno virtual nuevo en `/tmp/portfolio-audit-venv` (Python 3.10.12), separado del repo para no ensuciarlo.
+- Instalé `requirements-research.txt` (que incluye `requirements.txt`) con `uv pip install`; quedaron 182 paquetes, incluido `torch 2.14.1`.
+- `pytest` no está declarado en los requirements; lo instalé solo en el venv temporal para poder correr los tests. Anotado para PHASE 2, junto con `seaborn` y `fredapi`, que no están instalados/declarados.
+- Línea base guardada en `/tmp/portfolio_phase1_baseline/results/` (21 archivos, 992 KiB) con `/tmp/portfolio_phase1_baseline/results_sha256.txt`.
+
+### Evidencia de comandos
+
+- `pytest -q` (venv nuevo): **182 passed, 1 failed** en 12,69 s (183 tests).
+  - Único fallo: `tests/test_build_docs.py::test_companion_docs_have_no_blank_tables_or_none_tickers`.
+  - Causa: `research/results/phase6_advanced_metrics.json` tiene grabada la ruta absoluta `/home/alex/TRADING/Portfolio/research/data/factors`, mientras el companion markdown tiene `./research/data/factors`; al renderizar desde el JSON no coinciden.
+  - Diferencia con tu referencia (178 pasan, 5 fallan): acá `torch` sí está instalado, así que desaparecen los fallos por falta de torch. El test de cardinalidad MIP pasa porque este `cvxpy 1.7.5` solo instaló los solvers `CLARABEL, OSQP, SCIPY, SCS` (sin HiGHS), entonces cae al fallback de enumeración y el mensaje contiene `available=`, que es lo que pide el test. Si se agrega HiGHS/highspy podría volver el fallo descripto en la referencia.
+- `make check` en el worktree limpio: **falla** porque faltan los parquets ignorados de `research/data/book_*` (`FileNotFoundError` al leer `book_nav_buy_and_hold.parquet`). `check_consistency --skip-data` también fallaba con 8 errores por faltar `phase_metadata.json`.
+- Después de copiar los datos derivados ignorados desde el repo principal:
+  - `make check`: **PASSED (0 error(s))**.
+  - `check_consistency.py --skip-data --write-report /tmp/phase1_consistency_report.json`: **PASSED (0 error(s))**.
+- `make smoke`: **PASSED** (1/1 notebook, 0 errores, 3,98 s).
+- `python scripts/check_doc_numbers.py`: **FAILED (73 undocumented numeric tokens)**.
+  - 67 ya existían antes de este archivo de progreso: 35 en `docs/POST_AUDIT_VERIFICATION.md`, 31 en `docs/AUDIT_2026-12-23.md` y 1 en `docs/recon.md` (coincide con tu referencia de 67).
+  - Los 6 restantes son números del propio `docs/audit_progress.md` de PHASE 0; al agregar esta sección el contador va a subir solo por este registro temporal de auditoría.
+
+### Pendientes / notas para PHASE 2
+
+- Confirmar si se deja `docs/audit_inventory.csv` versionado o se mueve a `/tmp`.
+- Revisar dependencias no declaradas (`pytest`, `seaborn`, `fredapi`, `PyYAML`) en la fase de arquitectura; no modifiqué `requirements*.txt` todavía.
+- El fallo de `test_companion_docs_have_no_blank_tables_or_none_tickers` y los 67 números sin documentar quedan registrados como deuda para las fases de corrección/documentación.
