@@ -126,3 +126,32 @@ Estado: completada. Esperando OK para pasar a PHASE 2.
 - Confirmar si se deja `docs/audit_inventory.csv` versionado o se mueve a `/tmp`.
 - Revisar dependencias no declaradas (`pytest`, `seaborn`, `fredapi`, `PyYAML`) en la fase de arquitectura; no modifiqué `requirements*.txt` todavía.
 - El fallo de `test_companion_docs_have_no_blank_tables_or_none_tickers` y los 67 números sin documentar quedan registrados como deuda para las fases de corrección/documentación.
+
+## PHASE 2 — Auditoría de arquitectura (2026-12-28)
+
+Estado: completada. Esperando OK para pasar a PHASE 3 (y decisiones abajo).
+
+### Evidencia y cambios
+
+- Informe completo: `docs/audit/PHASE2_ARCHITECTURE.md` (mapa de imports/flujo, tabla de implementaciones duplicadas, propuesta de división, dependencias y conflicto de nombre).
+- Tests cruzados nuevos: `tests/test_cross_implementations.py`, **8 passed** en 1,49 s. Comparan con los mismos inputs las copias de min variance, risk parity, HRP, OAS/Ledoit-Wolf, Black-Litterman y max Sharpe.
+- Suite completa con el venv temporal: **190 passed, 1 failed**; el único fallo es el preexistente `test_companion_docs_have_no_blank_tables_or_none_tickers` (ruta absoluta en `phase6_advanced_metrics.json`). `py_compile` de los archivos importados: OK.
+- `requirements-research.txt`: agregué `seaborn>=0.13`, `fredapi>=0.5`, `PyYAML>=6.0` y `pytest>=8.0` (este último lo usa el CI y no estaba declarado). Verificado en el venv temporal: `seaborn 0.13.2`, `fredapi 0.5.2`, `yaml 6.0.5`.
+- No unifiqué implementaciones ni cambié números/API. No leí `.env` ni `data/portfolio.db`, no toqué el crontab ni el repo principal.
+
+### Hallazgos principales
+
+- Fronteras limpias: el backend no importa `src/` (el Docker solo copia `backend/` y `frontend/`); `src/` no importa backend. Los labs 05/06 y `Portfolio*` importan `src`; `phase_utils` importa `yaml`; 02 y `Portfolio*` importan `seaborn`; `portfolio_engine` importa `fredapi` opcionalmente.
+- Duplicaciones y acuerdo numérico: min variance (3 copias) difiere ≤ `1.3e-6`; risk parity backend vs `src` difiere `9.3e-9`; OAS backend vs sklearn `4.2e-22`; Ledoit-Wolf NumPy vs sklearn `1.0e-17`; BL engine vs `quant` exactamente igual (`0.0`); max Sharpe engine vs `src` `0.0` y vs `quant` gradiente `2.0e-6`.
+- Divergencias reales: `portfolio_engine.inverse_volatility_weights` no es risk parity (difiere `2.6e-2` en covarianza correlacionada); HRP backend vs `src` tree difiere `8.0e-2` y vs `halves` `7.3e-2` (otra partición/orden de hojas). Defaults de tope distintos: engine/src minvar 0.40, backend 1.0; max Sharpe cuant gradiente 0.35.
+- `quant.py` (2.340 líneas; 9 builders) y `quantlab.js` (1.641 líneas; paneles reutilizados por 5 vistas) tienen propuesta de división por dominio con re-exports para conservar API y números; no ejecutada.
+- `Phase 6` choca: labs = Advanced Research; app = Journal (`main.py:194`, `router.js:20`, `journal.js:2`). Propuesta: Phase 6 = Advanced Research y Journal sin número de Phase en la app.
+- `playwright` (solo `scripts/capture_screenshots.py`) sigue sin declarar; lo dejé anotado para decisión.
+
+### Decisiones pendientes
+
+1. Aprobar la división propuesta de `quant.py` y `quantlab.js` (implementar en commits separados, sin cambiar API/números).
+2. Definir HRP canónico y renombrar/etiquetar `inverse_volatility_weights` como baseline, no risk parity.
+3. Confirmar `Phase 6 = Advanced Research` y `Journal` sin Phase en la app.
+4. Decidir si `playwright` va como dependencia opcional.
+5. Confirmar si el informe `docs/audit/PHASE2_ARCHITECTURE.md` queda versionado o se mueve luego a `docs/history/`.
