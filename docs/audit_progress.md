@@ -155,3 +155,31 @@ Estado: completada. Esperando OK para pasar a PHASE 3 (y decisiones abajo).
 3. Confirmar `Phase 6 = Advanced Research` y `Journal` sin Phase en la app.
 4. Decidir si `playwright` va como dependencia opcional.
 5. Confirmar si el informe `docs/audit/PHASE2_ARCHITECTURE.md` queda versionado o se mueve luego a `docs/history/`.
+
+## PHASE 3 — Correcciones de desempeño, causalidad y reproducibilidad (2026-12-28)
+
+Estado: implementado y testeado en el worktree; sin commitear a la espera de revisión.
+
+### Correcciones
+
+- **Performance chart:** `frontend/js/components/series.js` centraliza `cleanSeries` con precedencia `index ?? value`; `chart.js` y `risk.js` alineados; test Node `tests/test_frontend_chart.py`.
+- **MWR:** `performance.py` expone `mwr` anualizado (XIRR) solo con flujos y ventana ≥ 365 días; ventanas cortas usan `mwr_period` acumulado; sin flujos MWR = `None`; UI muestra label dinámico y nota.
+- **Walk-forward motor:** `src/portfolio_engine.py` usa covarianza de retornos simples, rf histórica (`Series`), vistas BL causales trailing 63d por defecto (`view_mode="trailing_momentum"`), `Q` fijo solo explícito, drift de pesos, costo 10 bps en entrada y rebalanceo, y Sharpe aritmético de excesos diarios.
+- **Walk-forward dashboard:** `backend/app/quant.py` agrega universo explícito/disclosure current-book, rf histórica causal (`^IRX`/`^TNX`/3%, clamp 0–8%), cash con rf diaria, drift y costos, p-values bilaterales + Holm; `quantlab.js` actualizado.
+- **Sharpe y rf:** convención única documentada en `METHODS.md`/`LIMITATIONS.md`; `risk.py` mantiene `sharpe_rf0` con nombre explícito.
+- **Reproducibilidad:** fecha de fin de notebooks fijada en `config/research_config.yaml`; los 3 `Portfolio*.ipynb` usan `END_DATE`; covarianza simple en notebooks y `prepare_returns`; propuesta de muestra sintética en el informe (sin commitear snapshot real por términos de fuente).
+
+### Evidencia
+
+- Informe completo: `docs/audit/PHASE3_FINDINGS.md`.
+- Tests con `/tmp/portfolio-audit-venv/bin/python`:
+  - focalizados (`test_phase3_audit`, `test_backend_performance`, `test_backend_quant`, `test_frontend_chart`, `test_rf`): **45 passed**.
+  - suite completa: **202 passed, 1 failed** (fallo preexistente de ruta absoluta en `test_build_docs`, ya anotado en PHASE 1/2).
+- `node --check` de los JS tocados y `py_compile` de los Python tocados: OK.
+- No se tocó el repo principal, `.env`, `data/portfolio.db`, statements, crontab ni snapshot original.
+
+### Pendientes
+
+- Revisar/commitear los cambios en `audit/cleanup`.
+- Decidir si se implementa el generador sintético redistribuible.
+- Decidir si se corrige el fallo preexistente de `test_build_docs` en la fase de limpieza.

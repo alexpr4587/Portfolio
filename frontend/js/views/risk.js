@@ -277,7 +277,7 @@ export function renderRisk(container) {
           ? lineChart({
               series: data.index.map((point) => ({
                 date: point.date,
-                value: point.value * 100,
+                index: point.value * 100,
               })),
               baseline: 100,
               primaryLabel: "TWR index",

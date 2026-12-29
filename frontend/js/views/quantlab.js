@@ -306,7 +306,7 @@ export function blackLittermanPanel({ controls = false } = {}) {
         { class: "quant-note", text: `View: top ${data.view?.top?.join(", ")} minus bottom ${data.view?.bottom?.join(", ")} · Q = ${pct1(data.view?.q_annual_excess)} p.a. excess · confidence ${pct0f(data.view?.confidence)} · τ = ${data.params?.tau} · δ = ${data.params?.risk_aversion} · rf ${pct1(data.risk_free)} (${data.rf_source || ""}).` },
       ),
     ],
-    foot: "Posterior band = ±1.96√diag(posterior covariance), clamped to the plotted range (full values in tooltips). Slate dot = equilibrium implied return on current book weights.",
+    foot: "Posterior band = ±1.96√diag(posterior covariance), clamped to the plotted range (full values in tooltips). Slate dot = Π = rf + δΣw_book (book-weight prior, not a market-cap equilibrium prior).",
   });
 }
 
@@ -1280,12 +1280,17 @@ export function wfNavPanel() {
   }));
   return panel({
     title: "Walk-forward growth of 1.00",
-    sub: `OOS ${data.oos_window?.start} → ${data.oos_window?.end} · train ${data.train_days}d · net of 10bps`,
+    sub: `OOS ${data.oos_window?.start} → ${data.oos_window?.end} · train ${data.train_days}d · net of 10bps · cash earns rf`,
     body: [
       qLegend(series.map((s2) => ({ label: s2.label, color: s2.color, dash: s2.dash }))),
       multiSeriesChart({ dates: data.dates, series, yFmt: (v) => number(v, 2) }),
     ],
-    foot: "Strictly trailing estimation at each rebalance — no look-ahead. Equal weight (dashed) is the hurdle every optimiser must beat net of costs.",
+    foot:
+      `Strictly trailing estimation and historical rf (${data.rf_source || "fallback"}); weights drift between rebalances and entry/rebalance turnover is charged. ` +
+      (data.universe_basis === "current_book"
+        ? "Universe = current book holdings held over history (selection-biased, not a clean OOS universe)."
+        : "Universe = explicit symbol list.") +
+      " Equal weight (dashed) is the hurdle net of costs.",
   });
 }
 
@@ -1299,7 +1304,7 @@ export function wfStatsPanel() {
     sub: "CAGR · vol · Sharpe · max drawdown · turnover",
     rows: (data.stats || []).map((s) => ({
       ...s,
-      sig_p: sig.get(s.key)?.p_value,
+      sig_p: sig.get(s.key)?.p_holm ?? sig.get(s.key)?.p_value,
       sig_ann: sig.get(s.key)?.ann_diff,
     })),
     columns: [
@@ -1311,13 +1316,13 @@ export function wfStatsPanel() {
       { key: "annual_turnover", label: "Turnover/yr", align: "right", render: (r) => pct1(r.annual_turnover) },
       {
         key: "sig_ann",
-        label: "Δ vs EW (p)",
+        label: "Δ vs EW (p Holm)",
         align: "right",
         render: (r) => (r.sig_ann != null ? `${pct1s(r.sig_ann)} (p=${number(r.sig_p, 2)})` : "—"),
       },
     ],
     maxRows: 10,
-    footer: "Δ vs EW from paired block bootstrap (block 10, 2,000 reps); p<0.05 would reject 'no improvement'. Short OOS windows rarely reach significance — that is the honest answer.",
+    footer: "Δ vs EW from paired block bootstrap (block 10, 2,000 reps), two-sided p-values Holm-adjusted across three comparisons; p<0.05 rejects no difference. Short OOS windows rarely reach significance — that is the honest answer.",
   });
 }
 
@@ -1350,7 +1355,7 @@ export function wfCostPanel() {
     rows,
     columns,
     maxRows: 10,
-    footer: "High-turnover schemes (max-Sharpe) bleed fastest as costs rise; equal weight is cost-immune after inception (zero turnover).",
+    footer: "High-turnover schemes (max-Sharpe) bleed fastest as costs rise; equal weight pays only the initial entry cost and then has zero turnover.",
   });
 }
 

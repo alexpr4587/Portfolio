@@ -201,11 +201,13 @@ function performancePanel(perf, currency) {
     );
   } else {
     const metrics = perf.metrics || {};
+    const mwrValue = metrics.mwr ?? metrics.mwr_period;
+    const mwrLabel = metrics.mwr != null ? "MWR (ann.)" : "MWR (period)";
     const stats = el(
       "div",
       { class: "chart-stats" },
-      stat("TWR", pct(metrics.twr, { sign: true }), tone(metrics.twr)),
-      stat("MWR", pct(metrics.mwr, { sign: true }), tone(metrics.mwr)),
+      stat("TWR (period)", pct(metrics.twr, { sign: true }), tone(metrics.twr)),
+      stat(mwrLabel, pct(mwrValue, { sign: true }), tone(mwrValue)),
       stat(
         perf.benchmark || "Benchmark",
         pct(metrics.benchmark_return, { sign: true }),
@@ -261,7 +263,7 @@ function performancePanel(perf, currency) {
     body,
     foot:
       perf?.notes?.[0] ||
-      "TWR is time-weighted (cash-flow neutral); MWR is money-weighted (XIRR). Excess = portfolio minus benchmark.",
+      "TWR is the period time-weighted return (cash-flow neutral). MWR is money-weighted: annualised XIRR only for windows of at least 365 days, otherwise the cumulative period MWR. Excess = portfolio minus benchmark.",
   });
 }
 

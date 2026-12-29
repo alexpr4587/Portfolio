@@ -89,12 +89,16 @@ This file maps every implemented formula to its location: `file`, `function/clas
 | Formula | Location |
 |---|---|
 | TWR `r_t = (NAV_t - F_t) / NAV_{t-1} - 1`, `I_t = ∏(1+r_t)` | `performance.py` `_twr_index`, `book_index` |
-| MWR/XIRR `∑ C_t (1+r)^{-Δt/365} = 0` by bisection | `performance.py` `_xirr`, `_mwr` |
+| MWR/XIRR `∑ C_t (1+r)^{-Δt/365} = 0` by bisection; annualised MWR only when window ≥ 365 days and external flows exist, otherwise `mwr_period` cumulative | `performance.py` `_xirr`, `_mwr`, `build_performance` (`MWR_MIN_DAYS`) |
 | Period returns from last index value per period; first bucket skipped, last flagged partial | `performance.py` `_periodic` |
 | Annualisation from elapsed calendar time: `(V_T/V_0)^{1/years} - 1`, `σ·√(n_returns/years)` | `risk.py` `build_risk` |
 | Historical VaR/ES, Gaussian VaR/ES, Cornish-Fisher with `|z_CF| > 4` rejection | `risk.py` `historical_var_es`, `normal_var_es`, `cornish_fisher_var` |
 | EWMA variance, λ = 0.94 | `risk.py` `ewma_volatility` |
 | Beta/R²/alpha on common dates | `risk.py` `beta_alpha` |
+| Canonical Sharpe: arithmetic mean daily excess / std daily excess × √252; aligned historical rf (`^IRX` → `^TNX` → 3%, clamped 0–8%) | `portfolio_engine.py` `sharpe_from_returns`, `risk_free_daily`; `quant.py` `_wf_stats`, `_rf_history` |
+| Dashboard risk `sharpe_rf0` is explicitly rf = 0: mean period return × frequency / annualised vol | `risk.py` `build_risk` |
+| Walk-forward engine: simple-return covariance, trailing 63-day momentum BL views by default, drift between rebalances, 10 bps entry/rebalance cost, historical rf series | `portfolio_engine.py` `walk_forward_backtest` |
+| Dashboard walk-forward: current-book or explicit universe, drift/cost, cash earns historical rf, paired circular-block bootstrap two-sided p-values Holm-adjusted across 3 comparisons | `quant.py` `build_walkforward`, `_two_sided_bootstrap_p`, `_holm_adjust` |
 | HHI and effective N | `analytics.py` `concentration` |
 | Price-first aligned returns over common dates | `analytics.py` `aligned_returns`, `live_return_matrix` |
 | Benchmark return over the portfolio's own intervals | `analytics.py` `benchmark_return_on_dates` |

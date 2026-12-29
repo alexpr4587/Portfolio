@@ -21,6 +21,7 @@ from scipy import stats
 from src.portfolio_engine import (
     CONFIDENCE_LEVELS,
     MAX_WEIGHT,
+    RISK_FREE_FALLBACK,
     TRADING_DAYS,
     _regularized_cholesky,
     black_litterman_expected_returns,
@@ -116,10 +117,14 @@ def apply_research_style() -> None:
 def prepare_returns(
     adj_close_df: pd.DataFrame, trading_days: int = TRADING_DAYS
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Build my daily log returns, exact simple returns, and annualised covariance."""
+    """Build daily log returns, exact simple returns, and simple-return covariance.
+
+    Covariance uses simple returns so the risk model matches the simple-return
+    P&L leg (``expm1(log_returns)``); log and simple covariance differ slightly.
+    """
     log_returns = np.log(adj_close_df / adj_close_df.shift(1)).dropna()
     simple_returns = np.expm1(log_returns)
-    cov_matrix = log_returns.cov() * trading_days
+    cov_matrix = simple_returns.cov() * trading_days
     return log_returns, simple_returns, cov_matrix
 
 
@@ -822,6 +827,7 @@ __all__ = [
     "fetch_adj_close",
     "format_tail_table",
     "get_risk_free_rate",
+    "RISK_FREE_FALLBACK",
     "historical_horizon_asset_simple_returns",
     "historical_performance_summary",
     "horizon_risk_free_simple",

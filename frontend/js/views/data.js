@@ -422,7 +422,7 @@ export function renderData(container) {
   if (counts.cash_flows === 0) {
     warnings.push(
       notice(
-        "No deposits/withdrawals imported (cash_flows = 0): TWR collapses to simple NAV change and MWR is unreliable/unavailable in Overview and Risk. Import an IBKR Activity Statement to fix.",
+        "No deposits/withdrawals imported (cash_flows = 0): TWR collapses to simple NAV change and MWR is not shown because it needs external flows. Import an IBKR Activity Statement to fix.",
         "warn",
       ),
     );
