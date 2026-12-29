@@ -261,3 +261,22 @@ Estado: **completada y verificada**; cambios en `audit/cleanup`, sin push. Esper
 - Comparación vs línea base PHASE 1: 19/21 resultados idénticos; `run_manifest.json` ya difería por redacción de rutas (PHASE 4); `phase6_advanced_metrics.json` solo cambió `factor_message` (ruta relativa) y 4 valores en ~1e-13; `phase6_regime_cov.parquet` max diff `3.41e-14`. Sin cambios metodológicos.
 - Rutas: corregido el leak de `/home/<usuario>` al re-ejecutar (fuente en `src/factors.py`, `viz_linkedin.py`, `phase_utils.py` y notebooks activos); test agregado en `tests/test_phase6_advanced.py`.
 - CI en limpio: pytest, `check-ci` y `smoke` pasan en copia con solo archivos trackeados; no requirió cambios el workflow.
+
+## PHASE 7 — Informe final (2026-12-29)
+
+Estado: **completado**; informe en `docs/audit/PHASE7_FINAL_REPORT.md`. Sin push y sin tocar el repo principal, `.env`, `data/portfolio.db`, statements, snapshot ni crontab.
+
+### Contenido del informe
+
+- Árbol final versionado (254 archivos antes de sumar el informe) y qué hace cada sistema/parte.
+- Tabla de movidos (`Linkedin/`, históricos, notebooks legacy), archivados y borrados (capturas reales, duplicados, respaldos, logs, heartbeat).
+- Correcciones con antes/después (7 defectos de PHASE 3 + rutas, dependencias y documentación).
+- Salida real de tests: **206 passed, 2 warnings** en 66.88 s; `make check` PASSED; `make smoke` passed en 4.77 s; generadores y `check_doc_numbers` PASSED; resumen de la validación de PHASE 6 (servidor demo, Playwright, notebooks).
+- Pendientes: historia de git/datos personales, cron del heartbeat obsoleto tras borrar el script, integración rama/main, capturas demo, deuda de PHASE 2 (duplicaciones, división de `quant.py`/`quantlab.js`, nombre Phase 6, playwright), muestra sintética redistribuible y alcance de research.
+- Qué se puede afirmar y qué no en LinkedIn/entrevista.
+
+### Verificación
+
+- `git status` limpio antes de este cambio; `pytest -q` re-ejecutado en PHASE 7: 206 passed, 2 warnings.
+- `make check` y `make smoke` re-ejecutados; `research/results/consistency_report.json` y `tests/fixtures/smoke_notebook.ipynb` restaurados para no dejar cambios por timestamp.
+- `build_readme --check`, `build_docs --check`, `render_features --check` y `check_doc_numbers` PASSED.
