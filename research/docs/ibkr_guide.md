@@ -124,7 +124,7 @@ Notes:
 
 ### Futures semantics
 - `marketValue` for futures is **notional** = `price × multiplier × contracts`.
-  A $966k account holding 48 MES can show ~$1.7M notional (≈1.8× NAV).
+  An account holding 48 MES can show ~1.8× NAV notional (e.g. a $500k account shows ~$900k notional).
 - `averageCost` follows IB's convention; use execution prices if you need a clean
   cost basis.
 - `GrossPositionValue` in the summary often **excludes** futures notional (it is
@@ -210,7 +210,7 @@ curl -fsS -X POST http://127.0.0.1:8420/api/sync
 
 Crontab example (weekdays, after the US close):
 ```cron
-30 21 * * 1-5 cd /home/alex/TRADING/Portfolio && ./scripts/sync.sh >> data/sync.log 2>&1
+30 21 * * 1-5 cd <REPO_ROOT> && ./scripts/sync.sh >> data/sync.log 2>&1
 ```
 
 For dividends/deposits/NAV history, import a statement periodically (monthly is

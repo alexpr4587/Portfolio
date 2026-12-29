@@ -156,6 +156,8 @@ def test_french_loader_local_csv_and_proxy_fallback(tmp_path):
     proxies, source, msg = build_factors(prices, rf, tmp_path / "missing")
     assert source == "etf_proxies"
     assert "not found" in msg.lower()
+    assert str(tmp_path) not in msg
+    assert "./missing" in msg
     assert {"MKT", "SMB", "HML", "QUAL_SPY", "USMV_SPY"}.issubset(proxies.columns)
     assert "RMW" not in proxies.columns and "CMA" not in proxies.columns
 

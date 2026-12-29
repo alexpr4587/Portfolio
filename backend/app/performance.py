@@ -1,7 +1,7 @@
 """Phase 1 performance: TWR, MWR (XIRR), periodic returns, benchmark.
 
 Kept intentionally small and transparent. This is the *tracking* layer, not the
-risk/optimisation engine. Read the formulas in PLAN.md and rebuild/extend them
+risk/optimisation engine. Read the formulas in docs/history/PLAN.md and rebuild/extend them
 yourself in ``research/`` as a learning exercise.
 """
 
@@ -14,6 +14,9 @@ from typing import Any
 from .benchmarks import get_benchmark_series
 from .config import Settings
 from .queries import get_account
+
+
+MWR_MIN_DAYS = 365
 
 
 # --------------------------------------------------------------------------- #
@@ -267,7 +270,6 @@ def build_performance(
 
     index = _twr_index(series, flows)
     twr = (index[-1][1] - 1.0) if len(index) >= 2 else None
-    mwr = _mwr(series, flows)
 
     start_date, start_value = series[0]
     end_date, end_value = series[-1]
@@ -276,16 +278,39 @@ def build_performance(
     )
 
     period_flows = [f for f in flows if start_date < f["date"] <= end_date]
+    elapsed_days = max(0, (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days)
+    xirr = _mwr(series, flows) if period_flows else None
+    mwr = xirr if xirr is not None and elapsed_days >= MWR_MIN_DAYS else None
+    mwr_period = (
+        float((1.0 + xirr) ** (elapsed_days / 365.0) - 1.0)
+        if xirr is not None and elapsed_days > 0
+        else None
+    )
+    if not period_flows:
+        note = (
+            "No deposits/withdrawals imported at all"
+            if not flows
+            else "No deposits/withdrawals in this period"
+        )
+        notes.append(
+            f"{note}: MWR is not shown because it requires external cash flows; "
+            "with none, TWR equals the simple NAV change. Import an IBKR Activity "
+            "Statement for accurate cash-flow tracking."
+        )
+    elif xirr is None:
+        notes.append("MWR could not be solved for this period.")
+    elif mwr is None:
+        notes.append(
+            f"Annualised MWR (XIRR) is shown only for windows of at least "
+            f"{MWR_MIN_DAYS} days (this period is {elapsed_days} days); the "
+            "cumulative period MWR is shown instead."
+        )
+
     total_contributed = None
     if flows:
         # Net capital contributed = signed account impact (deposit > 0,
         # withdrawal < 0) summed over the period.
         total_contributed = sum(f["amount"] for f in period_flows)
-    else:
-        notes.append(
-            "No deposits/withdrawals imported: TWR collapses to simple change and "
-            "MWR is unavailable. Import an IBKR Activity Statement for accurate flows."
-        )
 
     foreign = sorted(
         {f["currency"] for f in flows if f["currency"] and f["currency"] != account["currency"]}
@@ -355,6 +380,10 @@ def build_performance(
     metrics = {
         "twr": twr,
         "mwr": mwr,
+        "mwr_period": mwr_period,
+        "mwr_basis": "annualized" if mwr is not None else ("period" if mwr_period is not None else None),
+        "mwr_window_days": elapsed_days,
+        "mwr_min_days": MWR_MIN_DAYS,
         "simple_return": simple_return,
         "start_value": start_value,
         "end_value": end_value,

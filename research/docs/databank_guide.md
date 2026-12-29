@@ -50,7 +50,7 @@ in Gold with a `formula_version`.
 └── logs/
 ```
 
-The project symlinks point to `/DATA/sda1/lake/DATABANK`. In Docker the lake is
+The project symlinks point to the local DATABANK lake (configured via `DATABANK_HOST_DIR`). In Docker the lake is
 mounted read-only at `/databank`.
 
 ---

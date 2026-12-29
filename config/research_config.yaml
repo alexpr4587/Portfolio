@@ -31,6 +31,7 @@ weights:
   flows: {deposit_1: 10000, deposit_2: 5000, withdrawal: -8000}
 
 windows:
+  notebook_backtest_end: "2026-12-18"
   phase1_book_start: "2019-01-01"
   phase2_price_window: "2019-01-03 -> 2026-12-18"
   phase3_risk_window: "2005-01-04 -> 2026-12-18"

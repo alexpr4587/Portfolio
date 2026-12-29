@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import math
 import sqlite3
+from bisect import bisect_right
 from datetime import date, timedelta
 from typing import Any
 
@@ -570,12 +571,65 @@ def _rf_rate(conn, databank_dir, account_id: str, as_of: str) -> tuple[float, st
     return RF_FALLBACK, "fallback 3.00% (no ^IRX/^TNX in cache)"
 
 
+def _last_rate_on_or_before(
+    series: dict[str, float], ordered: list[str], day: str
+) -> float | None:
+    pos = bisect_right(ordered, day) - 1
+    if pos < 0:
+        return None
+    return float(series[ordered[pos]]) / 100.0
+
+
+def _rf_history(
+    conn,
+    databank_dir,
+    account_id: str,
+    dates: list[str],
+) -> tuple[np.ndarray, str]:
+    """Causal annual risk-free path aligned to ``dates`` (^IRX then ^TNX)."""
+    if not dates:
+        return np.array([], dtype=float), "no dates"
+    start, end = dates[0], dates[-1]
+    histories = price_histories(
+        conn, databank_dir, account_id, ["^IRX", "^TNX"], start, end
+    )
+    irx = histories.get("^IRX") or {}
+    tnx = histories.get("^TNX") or {}
+    irx_days = sorted(irx)
+    tnx_days = sorted(tnx)
+    rates: list[float] = []
+    last: float | None = None
+    n_fallback = 0
+    n_tnx = 0
+    for day in dates:
+        rate = _last_rate_on_or_before(irx, irx_days, day)
+        if rate is None:
+            rate = _last_rate_on_or_before(tnx, tnx_days, day)
+            if rate is not None:
+                n_tnx += 1
+        if rate is None:
+            rate = last if last is not None else RF_FALLBACK
+            n_fallback += 1
+        rate = min(max(float(rate), 0.0), 0.08)
+        last = rate
+        rates.append(rate)
+    parts = []
+    if irx:
+        parts.append("^IRX history")
+    if n_tnx:
+        parts.append(f"^TNX fallback on {n_tnx}d")
+    if n_fallback:
+        parts.append(f"3.00% fallback on {n_fallback}d")
+    return np.asarray(rates, dtype=float), "; ".join(parts) or "3.00% fallback (no ^IRX/^TNX in cache)"
+
+
 def _universe(
     conn: sqlite3.Connection,
     settings: Settings,
     benchmark: str | None,
     window_days: int,
     allow_network: bool,
+    universe: list[str] | None = None,
 ) -> dict[str, Any]:
     account = get_account(conn)
     if account is None:
@@ -586,22 +640,28 @@ def _universe(
     if not as_of:
         return {"has_data": False, "message": "No position snapshot yet."}
     benchmark = (benchmark or settings.default_benchmark).upper()
-    positions = [
-        p for p in latest_positions(conn, account_id) if p["asset_class"] in INVESTED_CLASSES
-    ]
-    values: dict[str, float] = {}
-    for p in positions:
-        values[p["symbol"]] = values.get(p["symbol"], 0.0) + abs(p["market_value"] or 0.0)
-    total = sum(values.values())
-    book_all = {s: v / total for s, v in values.items()} if total else {}
-    symbols = sorted(book_all, key=lambda s: -book_all[s])
+    if universe:
+        symbols = list(dict.fromkeys(str(s).upper() for s in universe if str(s).strip()))
+        book_all = {s: 1.0 / len(symbols) for s in symbols}
+        universe_basis = "explicit"
+    else:
+        positions = [
+            p for p in latest_positions(conn, account_id) if p["asset_class"] in INVESTED_CLASSES
+        ]
+        values: dict[str, float] = {}
+        for p in positions:
+            values[p["symbol"]] = values.get(p["symbol"], 0.0) + abs(p["market_value"] or 0.0)
+        total = sum(values.values())
+        book_all = {s: v / total for s, v in values.items()} if total else {}
+        symbols = sorted(book_all, key=lambda s: -book_all[s])
+        universe_basis = "current_book"
     try:
         start = (date.fromisoformat(as_of) - timedelta(days=window_days)).isoformat()
     except ValueError:
         start = as_of
     if allow_network and symbols:
         sync_missing_prices(
-            conn, settings.databank_dir, account_id, [*symbols, benchmark, "^IRX"],
+            conn, settings.databank_dir, account_id, [*symbols, benchmark, "^IRX", "^TNX"],
             start, as_of, allow_network=True,
         )
     info = live_return_matrix(conn, settings.databank_dir, account_id, symbols, start, as_of)
@@ -622,6 +682,7 @@ def _universe(
         "dates": list(info.get("dates") or []),
         "available": False,
         "reason": info.get("reason"),
+        "universe_basis": universe_basis,
         "notes": [],
     }
     if info.get("reason") or matrix.ndim != 2 or len(matrix) < MIN_MATRIX_OBS or len(available) < 2:
@@ -634,7 +695,11 @@ def _universe(
     cov_sample = np.cov(matrix, rowvar=False, ddof=1) * TRADING_DAYS
     cov_sample = np.atleast_2d(cov_sample)
     mu_ann = matrix.mean(axis=0) * TRADING_DAYS
-    rf, rf_source = _rf_rate(conn, settings.databank_dir, account_id, as_of)
+    rf_series, rf_source = _rf_history(
+        conn, settings.databank_dir, account_id, list(base["dates"])
+    )
+    rf = float(rf_series[-1]) if len(rf_series) else RF_FALLBACK
+    rf_daily_series = (1.0 + rf_series) ** (1.0 / TRADING_DAYS) - 1.0
     bench_dict = benchmark_returns(conn, settings.databank_dir, account_id, benchmark, start, as_of)
     bench_aligned_arr = np.array(
         [bench_dict.get(d) for d in base["dates"]], dtype=object
@@ -656,6 +721,9 @@ def _universe(
         "mu_ann": mu_ann,
         "rf": rf,
         "rf_source": rf_source,
+        "rf_series": rf_series,
+        "rf_daily_series": rf_daily_series,
+        "universe_basis": universe_basis,
         "port_returns": port_returns,
         "bench_aligned": bench_aligned,
         "bench_dict": bench_dict,
@@ -2154,18 +2222,49 @@ def build_tail(
 # --------------------------------------------------------------------------- #
 # Walk-forward backtest (causal, monthly rebalance, cost grid)
 # --------------------------------------------------------------------------- #
-def _wf_stats(net: np.ndarray, rf: float) -> dict[str, float]:
+def _wf_stats(net: np.ndarray, rf_daily: np.ndarray | float) -> dict[str, float]:
     net = np.asarray(net, dtype=float)
     n = len(net)
     if n < 10:
         return {"cagr": 0.0, "vol": 0.0, "sharpe": 0.0, "max_dd": 0.0}
+    rf_arr = np.asarray(rf_daily, dtype=float)
+    if rf_arr.ndim == 0:
+        rf_arr = np.full(n, float(rf_arr))
+    if len(rf_arr) != n:
+        raise ValueError("rf_daily must be scalar or aligned with net returns")
     wealth = np.cumprod(1.0 + net)
     cagr = float(wealth[-1] ** (TRADING_DAYS / n) - 1.0) if wealth[-1] > 0 else -1.0
     vol = float(net.std(ddof=1) * math.sqrt(TRADING_DAYS))
-    sharpe = float((net.mean() * TRADING_DAYS - rf) / vol) if vol > 0 else 0.0
+    excess = net - rf_arr
+    excess_vol = float(excess.std(ddof=1))
+    sharpe = float(excess.mean() / excess_vol * math.sqrt(TRADING_DAYS)) if excess_vol > 0 else 0.0
     peak = np.maximum.accumulate(wealth)
     max_dd = float((wealth / peak - 1.0).min())
     return {"cagr": cagr, "vol": vol, "sharpe": sharpe, "max_dd": max_dd}
+
+
+def _two_sided_bootstrap_p(boots: np.ndarray) -> float:
+    boots = np.asarray(boots, dtype=float)
+    if len(boots) == 0:
+        return float("nan")
+    n = len(boots)
+    lower = (1.0 + float(np.sum(boots <= 0))) / (n + 1.0)
+    upper = (1.0 + float(np.sum(boots >= 0))) / (n + 1.0)
+    return float(min(1.0, 2.0 * min(lower, upper)))
+
+
+def _holm_adjust(pvalues: list[float]) -> list[float]:
+    m = len(pvalues)
+    if m == 0:
+        return []
+    order = sorted(range(m), key=lambda i: pvalues[i])
+    adjusted = [1.0] * m
+    running = 0.0
+    for rank, idx in enumerate(order, start=1):
+        val = min(1.0, float(pvalues[idx]) * (m - rank + 1))
+        running = max(running, val)
+        adjusted[idx] = running
+    return adjusted
 
 
 def build_walkforward(
@@ -2177,13 +2276,18 @@ def build_walkforward(
     step: int = 21,
     max_weight: float = 0.35,
     allow_network: bool = False,
+    universe: list[str] | None = None,
 ) -> dict[str, Any]:
-    u = _universe(conn, settings, benchmark, window_days, allow_network)
+    u = _universe(
+        conn, settings, benchmark, window_days, allow_network, universe=universe
+    )
     if not u.get("available"):
         return {k: u[k] for k in u if k not in ("matrix", "log_returns")}
     matrix = u["matrix"]
     symbols: list[str] = u["symbols"]
     dates: list[str] = u["dates"]
+    rf_series = np.asarray(u["rf_series"], dtype=float)
+    rf_daily_series = np.asarray(u["rf_daily_series"], dtype=float)
     train_eff = train_days
     if len(matrix) < train_days + 2 * step:
         # Live cache/DATABANK coverage is often ~1y: shorten the estimation
@@ -2199,12 +2303,15 @@ def build_walkforward(
             "excluded": u["excluded"],
             "observations": u["observations"],
             "window": u["window"],
+            "universe_basis": u["universe_basis"],
         }
     train_days = train_eff
     scheme_keys = ["equal_weight", "min_variance", "risk_parity", "hrp", "max_sharpe", "vol_target"]
     gross: dict[str, list[float]] = {k: [] for k in scheme_keys}
     reb_turnover: dict[str, list[tuple[int, float]]] = {k: [] for k in scheme_keys}
-    prev_w: dict[str, np.ndarray | None] = {k: None for k in scheme_keys}
+    n_assets = len(symbols)
+    prev_w: dict[str, np.ndarray] = {k: np.zeros(n_assets, dtype=float) for k in scheme_keys}
+    prev_cash: dict[str, float] = {k: 1.0 for k in scheme_keys}
     first_oos: int | None = None
     t = train_days
     while t < len(matrix):
@@ -2214,32 +2321,43 @@ def build_walkforward(
         cov_ann, _ = oas_shrinkage(train)
         mu_ann = train.mean(axis=0) * TRADING_DAYS
         n = len(symbols)
+        rf_t = float(rf_series[t])
         fits: dict[str, np.ndarray] = {
             "equal_weight": equal_weights(n),
             "min_variance": min_variance_weights(cov_ann, max_weight, iterations=700),
             "risk_parity": risk_parity_weights(cov_ann, iterations=350, tolerance=1e-10),
             "hrp": hrp_weights(cov_ann),
-            "max_sharpe": max_sharpe_weights_grad(mu_ann, cov_ann, u["rf"], max_weight, prev_w["max_sharpe"]),
+            "max_sharpe": max_sharpe_weights_grad(
+                mu_ann, cov_ann, rf_t, max_weight, prev_w["max_sharpe"]
+            ),
         }
         mv = fits["min_variance"]
         mv_vol = portfolio_volatility(mv, cov_ann)
         scale = min(1.0, 0.15 / mv_vol) if mv_vol > 0 else 1.0
         fits["vol_target"] = mv * scale
         end = min(t + step, len(matrix))
-        seg = matrix[t:end]
         for key in scheme_keys:
             w = fits[key]
-            seg_rets = seg @ w
-            gross[key].extend(float(v) for v in seg_rets)
-            prev = prev_w[key]
-            if prev is None:
-                to = 0.0
-            else:
-                cash_prev = 1.0 - float(prev.sum())
-                cash_now = 1.0 - float(w.sum())
-                to = 0.5 * (float(np.abs(w - prev).sum()) + abs(cash_now - cash_prev))
-            reb_turnover[key].append((len(gross[key]) - len(seg_rets), float(to)))
-            prev_w[key] = w
+            cash_new = max(0.0, 1.0 - float(w.sum()))
+            to = 0.5 * (
+                float(np.abs(w - prev_w[key]).sum()) + abs(cash_new - prev_cash[key])
+            )
+            reb_turnover[key].append((len(gross[key]), float(to)))
+            w_cur = w.copy()
+            cash_cur = cash_new
+            for j in range(t, end):
+                r_vec = matrix[j]
+                rf_d = float(rf_daily_series[j])
+                # Buy-and-hold within the block: weights drift with prices and
+                # cash earns the historical risk-free rate.
+                pre = float(w_cur @ r_vec + cash_cur * rf_d)
+                gross[key].append(pre)
+                growth = 1.0 + pre
+                if growth > 0:
+                    w_cur = w_cur * (1.0 + r_vec) / growth
+                    cash_cur = cash_cur * (1.0 + rf_d) / growth
+            prev_w[key] = w_cur
+            prev_cash[key] = cash_cur
         t = end
     oos_dates = dates[first_oos:] if first_oos is not None else []
 
@@ -2258,7 +2376,7 @@ def build_walkforward(
         net = net_series(key, headline_cost)
         wealth = np.cumprod(1.0 + net)
         navs[key] = [1.0] + [float(v) for v in wealth]
-        st = _wf_stats(net, u["rf"])
+        st = _wf_stats(net, rf_daily_series[first_oos:])
         avg_to = float(np.mean([to for _, to in reb_turnover[key]])) if reb_turnover[key] else 0.0
         stats_rows.append(
             {
@@ -2275,12 +2393,13 @@ def build_walkforward(
     cost_grid = []
     for bps in (0.0, 10.0, 25.0, 50.0, 100.0):
         for key in scheme_keys:
-            st = _wf_stats(net_series(key, bps), u["rf"])
+            st = _wf_stats(net_series(key, bps), rf_daily_series[first_oos:])
             cost_grid.append(
                 {"scheme": key, "cost_bps": bps, "cagr": st["cagr"], "sharpe": st["sharpe"]}
             )
 
-    # Paired block-bootstrap significance vs equal weight (net of 10bps costs).
+    # Paired block-bootstrap significance vs equal weight (net of 10bps costs):
+    # two-sided empirical p-values, Holm-adjusted across the comparisons.
     rng = np.random.default_rng(SEED)
     significance = []
     ew_net = net_series("equal_weight", headline_cost)
@@ -2294,15 +2413,18 @@ def build_walkforward(
         starts = rng.integers(0, len(diff), size=(2000, n_blocks))
         idx = ((starts[:, :, None] + offsets[None, None, :]) % len(diff)).reshape(2000, -1)[:, : len(diff)]
         boots = diff[idx].mean(axis=1)
-        p_value = float((1.0 + int(np.sum(boots <= 0))) / 2001.0)
         significance.append(
             {
                 "scheme": key,
                 "mean_daily_diff": float(diff.mean()),
                 "ann_diff": float(diff.mean() * TRADING_DAYS),
-                "p_value": p_value,
+                "p_value": _two_sided_bootstrap_p(boots),
+                "p_holm": None,
             }
         )
+    holm = _holm_adjust([row["p_value"] for row in significance])
+    for row, p_adj in zip(significance, holm):
+        row["p_holm"] = p_adj
 
     turnover_points = {
         key: [
@@ -2312,6 +2434,14 @@ def build_walkforward(
         ]
         for key in scheme_keys
     }
+    universe_note = (
+        f"Universe: {u['universe_basis']}"
+        + (
+            " (current book holdings held constant over history — selection bias; pass an explicit universe for a cleaner test)."
+            if u["universe_basis"] == "current_book"
+            else "."
+        )
+    )
     return {
         "has_data": True,
         "available": True,
@@ -2319,6 +2449,7 @@ def build_walkforward(
         "benchmark": u["benchmark"],
         "risk_free": u["rf"],
         "rf_source": u["rf_source"],
+        "universe_basis": u["universe_basis"],
         "symbols": symbols,
         "excluded": u["excluded"],
         "observations": u["observations"],
@@ -2333,8 +2464,8 @@ def build_walkforward(
         "significance": significance,
         "turnover": turnover_points,
         "notes": [
-            f"Causal walk-forward: {train_days}d trailing estimation, monthly rebalance, long-only capped schemes refit at each step (first OOS day {oos_dates[0] if oos_dates else 'n/a'}). Headline NAVs are net of 10bps one-way cost on turnover.",
-            "Vol-target holds min-variance scaled to a 15% predicted-vol target (remainder cash). Cost grid replays the same weight paths at 0–100bps; significance is a paired circular-block bootstrap (block 10, 2,000 reps) of daily net-return differences vs equal weight.",
-            "Estimation-window means drive max-Sharpe; in-sample optimism survives causal fitting — compare OOS Sharpe/maxDD, not the training fit.",
+            f"Causal walk-forward: {train_days}d trailing estimation, monthly rebalance, long-only capped schemes refit at each step (first OOS day {oos_dates[0] if oos_dates else 'n/a'}). Weights drift between rebalances; headline NAVs are net of 10bps one-way cost on entry and rebalance turnover. {universe_note}",
+            "Risk-free path uses historical ^IRX (with ^TNX/3% fallbacks), aligned to each date. Vol-target holds min-variance scaled to a 15% predicted-vol target and earns the same risk-free rate on cash. Cost grid replays the same weight paths at 0–100bps; significance uses two-sided paired circular-block bootstrap p-values (block 10, 2,000 reps) Holm-adjusted across the three comparisons vs equal weight.",
+            "Estimation-window means drive max-Sharpe; in-sample optimism survives causal fitting — compare OOS Sharpe/maxDD, not the training fit. Sharpe is arithmetic mean daily excess / std daily excess × √252.",
         ],
     }

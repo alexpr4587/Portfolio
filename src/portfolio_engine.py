@@ -101,34 +101,49 @@ def fetch_adj_close(
     return prices_df
 
 
-def get_risk_free_rate(default: float = 0.04) -> float:
-    """Fetch the latest 10Y Treasury yield (decimal) with explicit fallbacks."""
+RISK_FREE_FALLBACK = 0.03
+RISK_FREE_CLAMP = (0.0, 0.08)
+
+
+def _clamp_annual_rate(rate: float) -> float:
+    lo, hi = RISK_FREE_CLAMP
+    return float(min(max(float(rate), lo), hi))
+
+
+def get_risk_free_rate(default: float = RISK_FREE_FALLBACK) -> float:
+    """Latest 3-month T-bill yield (decimal) with explicit, shared fallbacks.
+
+    Convention across the project: prefer ``^IRX`` (13-week T-bill), fall back
+    to ``^TNX`` only when needed, clamp to 0–8%, and use a constant 3% only when
+    every live source fails. FRED ``DTB3`` is the same 3-month bill family when
+    a FRED API key is available.
+    """
     api_key = os.getenv("FRED_API_KEY")
     if api_key and Fred is not None:
         try:
             fred = Fred(api_key=api_key.strip())
-            series = fred.get_series_latest_release("GS10").dropna()
+            series = fred.get_series_latest_release("DTB3").dropna()
             if len(series) == 0:
-                raise ValueError("FRED returned an empty GS10 series")
-            rate = float(series.iloc[-1]) / 100.0
-            print(f"Risk-Free Rate (FRED GS10): {rate:.4%}")
+                raise ValueError("FRED returned an empty DTB3 series")
+            rate = _clamp_annual_rate(float(series.iloc[-1]) / 100.0)
+            print(f"Risk-Free Rate (FRED DTB3): {rate:.4%}")
             return rate
         except Exception as exc:
             warnings.warn(
-                f"FRED GS10 fetch failed ({exc}); falling back to Yahoo Finance ^TNX.",
+                f"FRED DTB3 fetch failed ({exc}); falling back to Yahoo Finance ^IRX/^TNX.",
                 RuntimeWarning,
             )
     else:
         if Fred is None:
             warnings.warn(
                 "fredapi is not installed; set FRED_API_KEY and install fredapi for FRED data. "
-                "Falling back to Yahoo Finance ^TNX.",
+                "Falling back to Yahoo Finance ^IRX/^TNX.",
                 RuntimeWarning,
             )
         else:
             warnings.warn(
                 "FRED_API_KEY environment variable is not set. "
-                "Falling back to Yahoo Finance ^TNX.",
+                "Falling back to Yahoo Finance ^IRX/^TNX.",
                 RuntimeWarning,
             )
 
@@ -140,7 +155,7 @@ def get_risk_free_rate(default: float = 0.04) -> float:
                 )
                 if quote is not None and not quote.empty:
                     col = "Close" if "Close" in quote.columns else "Adj Close"
-                    rate = float(quote[col].dropna().iloc[-1]) / 100.0
+                    rate = _clamp_annual_rate(float(quote[col].dropna().iloc[-1]) / 100.0)
                     print(f"Risk-Free Rate fallback (Yahoo Finance {ticker}): {rate:.4%}")
                     return rate
             except Exception as exc:
@@ -154,7 +169,40 @@ def get_risk_free_rate(default: float = 0.04) -> float:
         RuntimeWarning,
     )
     print(f"Risk-Free Rate fallback (constant): {default:.4%}")
-    return float(default)
+    return _clamp_annual_rate(default)
+
+
+def risk_free_daily(
+    risk_free_rate: float | pd.Series,
+    index: pd.Index,
+    trading_days: int = TRADING_DAYS,
+) -> pd.Series:
+    """Convert an annual decimal rate or annual-rate series to exact daily rates.
+
+    Series inputs are aligned causally (forward-filled only) to ``index``.
+    """
+    idx = pd.Index(index)
+    if isinstance(risk_free_rate, pd.Series):
+        annual = risk_free_rate.astype(float).reindex(idx).ffill()
+        annual = annual.fillna(0.0)
+    else:
+        annual = pd.Series(float(risk_free_rate), index=idx, dtype=float)
+    return (1.0 + annual) ** (1.0 / float(trading_days)) - 1.0
+
+
+def sharpe_from_returns(
+    returns: pd.Series, risk_free_rate: float | pd.Series
+) -> float:
+    """Canonical Sharpe: mean daily excess return / std daily excess * √252."""
+    r = pd.Series(returns, dtype=float).dropna()
+    if len(r) < 2:
+        return float("nan")
+    rf_daily = risk_free_daily(risk_free_rate, r.index)
+    excess = r - rf_daily
+    std = float(excess.std(ddof=1))
+    if not np.isfinite(std) or std <= 0:
+        return float("nan")
+    return float(excess.mean() / std * np.sqrt(TRADING_DAYS))
 
 
 # ---------------------------------------------------------------------------
@@ -463,14 +511,19 @@ def max_drawdown_stats(returns: pd.Series) -> dict[str, float]:
 
 
 def historical_performance_summary(
-    returns: pd.Series, risk_free_rate: float
+    returns: pd.Series, risk_free_rate: float | pd.Series
 ) -> dict[str, float]:
-    """Annualized performance statistics from daily simple returns."""
+    """Annualized performance statistics from daily simple returns.
+
+    Sharpe is the canonical arithmetic definition: mean daily excess return
+    divided by the standard deviation of daily excess returns, annualised by
+    √252. It is not (geometric CAGR − rf) / volatility.
+    """
     n = len(returns)
     ending_wealth = float((1.0 + returns).prod())
     ann_return = ending_wealth ** (TRADING_DAYS / n) - 1.0 if n > 0 else np.nan
     ann_vol = float(returns.std(ddof=1) * np.sqrt(TRADING_DAYS))
-    sharpe = (ann_return - risk_free_rate) / ann_vol if ann_vol > 0 else np.nan
+    sharpe = sharpe_from_returns(returns, risk_free_rate)
     return {
         "Historical Ann. Return": float(ann_return),
         "Historical Ann. Volatility": ann_vol,
@@ -677,61 +730,134 @@ def format_tail_table(table: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # Walk-forward backtest
 # ---------------------------------------------------------------------------
+def _trailing_momentum_views(
+    simple_window: pd.DataFrame,
+    P: np.ndarray,
+    rf_annual: float,
+    view_window: int,
+) -> np.ndarray:
+    """Causal BL view vector: trailing annualised returns mapped through P."""
+    recent = simple_window.tail(max(1, int(view_window)))
+    mu_ann = recent.mean().to_numpy(dtype=float) * TRADING_DAYS
+    P_arr = np.asarray(P, dtype=float)
+    return P_arr @ mu_ann - P_arr.sum(axis=1) * float(rf_annual)
+
+
 def walk_forward_backtest(
     log_returns_df: pd.DataFrame,
-    risk_free_rate: float,
-    P: np.ndarray,
-    Q: np.ndarray,
-    view_confidences: list[float] | np.ndarray,
+    risk_free_rate: float | pd.Series,
+    P: np.ndarray | None = None,
+    Q: np.ndarray | None = None,
+    view_confidences: list[float] | np.ndarray | None = None,
     est_window: int = 504,
     rebal_step: int = 21,
     max_weight: float = MAX_WEIGHT,
     risk_aversion: float = 2.5,
     tau: float = 0.05,
+    *,
+    view_mode: str = "trailing_momentum",
+    view_window: int = 63,
+    cost_bps: float = 10.0,
 ) -> tuple[pd.Series, pd.DataFrame, pd.Series]:
-    """Rolling estimation / rebalancing backtest with strictly trailing information."""
+    """Causal rolling estimation / rebalancing backtest.
+
+    - Covariance uses simple returns (consistent with the P&L leg).
+    - Risk-free: pass a decimal Series (recommended, causal historical rf) or
+      a scalar to make an explicit constant-rate assumption.
+    - Views: ``view_mode='trailing_momentum'`` recomputes ``Q`` from trailing
+      returns at each rebalance (never forward-looking). ``view_mode='fixed'``
+      is available only when explicitly requested and must pass ``Q``.
+    - Costs: one-way ``cost_bps`` is charged on entry and on every rebalance
+      against the drifted pre-trade weights; weights drift between rebalances
+      rather than resetting for free every day.
+    """
+    if view_mode not in {"trailing_momentum", "fixed", "none"}:
+        raise ValueError("view_mode must be 'trailing_momentum', 'fixed' or 'none'.")
+    if view_mode == "fixed" and (P is None or Q is None):
+        raise ValueError("view_mode='fixed' requires P and Q.")
+    if view_mode == "trailing_momentum" and Q is not None:
+        raise ValueError(
+            "Q was supplied with causal trailing views; pass Q=None or "
+            "explicitly choose view_mode='fixed'."
+        )
+    if view_mode == "none" and P is not None:
+        raise ValueError("view_mode='none' does not accept P.")
+
     simple_df = np.expm1(log_returns_df)
-    dates = log_returns_df.index
+    dates = pd.DatetimeIndex(log_returns_df.index)
     assets = log_returns_df.columns.to_numpy()
     n_obs = len(log_returns_df)
     if n_obs <= est_window:
         raise ValueError("Not enough observations for the requested estimation window.")
+    if risk_free_rate is None:
+        raise ValueError("risk_free_rate is required.")
+    annual_rf = (
+        risk_free_rate.astype(float).reindex(dates).ffill().fillna(RISK_FREE_FALLBACK)
+        if isinstance(risk_free_rate, pd.Series)
+        else pd.Series(float(risk_free_rate), index=dates, dtype=float)
+    )
+    annual_rf = annual_rf.clip(*RISK_FREE_CLAMP)
 
     oos_parts: list[pd.Series] = []
     weight_rows: list[pd.Series] = []
     weight_dates: list[pd.Timestamp] = []
     turnover_records: list[tuple[pd.Timestamp, float]] = []
-    prev_w: np.ndarray | None = None
+    prev_w = np.zeros(len(assets), dtype=float)
+    prev_cash = 1.0
+    cost_rate = max(0.0, float(cost_bps)) / 10_000.0
 
     pos = est_window
     while pos < n_obs:
         train_log = log_returns_df.iloc[pos - est_window : pos]
-        cov_ann = train_log.cov().to_numpy() * TRADING_DAYS
-        bl_r, _ = black_litterman_expected_returns(
-            cov_matrix=cov_ann,
-            risk_free_rate=risk_free_rate,
-            P=P,
-            Q=Q,
-            risk_aversion=risk_aversion,
-            tau=tau,
-            view_confidences=view_confidences,
-        )
-        x0 = prev_w if prev_w is not None else np.full(len(assets), 1.0 / len(assets))
+        train_simple = simple_df.iloc[pos - est_window : pos]
+        cov_ann = train_simple.cov().to_numpy() * TRADING_DAYS
+        rf_t = float(annual_rf.loc[dates[pos]])
+
+        if view_mode == "none" or P is None:
+            eq = np.full(len(assets), 1.0 / len(assets))
+            bl_r = rf_t + risk_aversion * (cov_ann @ eq)
+        else:
+            Q_t = (
+                _trailing_momentum_views(train_simple, P, rf_t, view_window)
+                if view_mode == "trailing_momentum"
+                else np.asarray(Q, dtype=float)
+            )
+            bl_r, _ = black_litterman_expected_returns(
+                cov_matrix=cov_ann,
+                risk_free_rate=rf_t,
+                P=P,
+                Q=Q_t,
+                risk_aversion=risk_aversion,
+                tau=tau,
+                view_confidences=view_confidences,
+            )
+        x0 = prev_w if prev_w.sum() > 0 else np.full(len(assets), 1.0 / len(assets))
         w = max_sharpe_weights(
-            bl_r, cov_ann, risk_free_rate, max_weight=max_weight, initial_weights=x0
+            bl_r, cov_ann, rf_t, max_weight=max_weight, initial_weights=x0
         )
 
-        if prev_w is not None:
-            turnover_records.append((dates[pos], float(0.5 * np.abs(w - prev_w).sum())))
-        else:
-            turnover_records.append((dates[pos], np.nan))
+        cash_new = max(0.0, 1.0 - float(w.sum()))
+        turnover = float(0.5 * (np.abs(w - prev_w).sum() + abs(cash_new - prev_cash)))
+        turnover_records.append((dates[pos], turnover))
 
         end = min(pos + rebal_step, n_obs)
-        seg_ret = simple_df.iloc[pos:end].to_numpy() @ w
+        seg_ret = np.empty(end - pos, dtype=float)
+        w_cur = w.copy()
+        cash_cur = cash_new
+        for offset, i in enumerate(range(pos, end)):
+            r_vec = simple_df.iloc[i].to_numpy(dtype=float)
+            rf_d = float((1.0 + annual_rf.loc[dates[i]]) ** (1.0 / TRADING_DAYS) - 1.0)
+            pre_cost = float(w_cur @ r_vec + cash_cur * rf_d)
+            seg_ret[offset] = pre_cost - (cost_rate * turnover if offset == 0 else 0.0)
+            growth = 1.0 + pre_cost
+            if growth > 0:
+                w_cur = w_cur * (1.0 + r_vec) / growth
+                cash_cur = cash_cur * (1.0 + rf_d) / growth
+
         oos_parts.append(pd.Series(seg_ret, index=dates[pos:end], name="strategy"))
         weight_rows.append(pd.Series(w, index=assets, name=dates[pos]))
         weight_dates.append(dates[pos])
-        prev_w = w
+        prev_w, prev_cash = w_cur, cash_cur
         pos = end
 
     oos_returns = pd.concat(oos_parts).sort_index()
@@ -744,13 +870,15 @@ def walk_forward_backtest(
     return oos_returns, weights_history, turnover
 
 
-def oos_performance_summary(returns: pd.Series, risk_free_rate: float) -> dict[str, float]:
-    """Annualized out-of-sample performance summary from daily simple returns."""
+def oos_performance_summary(
+    returns: pd.Series, risk_free_rate: float | pd.Series
+) -> dict[str, float]:
+    """Annualized out-of-sample summary; Sharpe uses arithmetic daily excess."""
     n = len(returns)
     ending_wealth = float((1.0 + returns).prod())
     ann_return = ending_wealth ** (TRADING_DAYS / n) - 1.0 if n > 0 else np.nan
     ann_vol = float(returns.std(ddof=1) * np.sqrt(TRADING_DAYS))
-    sharpe = (ann_return - risk_free_rate) / ann_vol if ann_vol > 0 else np.nan
+    sharpe = sharpe_from_returns(returns, risk_free_rate)
     dd_stats = max_drawdown_stats(returns)
     return {
         "OOS Ann. Return": float(ann_return),

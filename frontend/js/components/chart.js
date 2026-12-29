@@ -4,17 +4,10 @@
 
 import { el, s } from "../dom.js";
 import { dateLong, dateShort } from "../format.js";
+import { cleanSeries } from "./series.js";
 
 function toTime(iso) {
   return Date.parse(`${String(iso).slice(0, 10)}T00:00:00Z`);
-}
-
-function cleanSeries(points) {
-  if (!Array.isArray(points)) return [];
-  return points
-    .map((p) => ({ date: p.date, value: Number(p.value ?? p.index) }))
-    .filter((p) => p.date && Number.isFinite(p.value) && Number.isFinite(toTime(p.date)))
-    .sort((a, b) => toTime(a.date) - toTime(b.date));
 }
 
 function changeText(value, baseline) {

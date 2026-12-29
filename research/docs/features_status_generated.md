@@ -902,4 +902,3 @@ Test across equity/bond/commodity proxies with costs and leverage limits.
 - **Test:** none
 
 Lagged relationships with point-in-time data, multiple-testing controls, and out-of-sample checks.
-

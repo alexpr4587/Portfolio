@@ -1042,7 +1042,7 @@
       "ticker": "SPY"
     }
   ],
-  "factor_message": "Official Ken French daily factors not found in /home/alex/TRADING/Portfolio/research/data/factors. Expected french_factors_daily.csv (Date,Mkt-RF,SMB,HML,RMW,CMA,Mom,RF in percent); see research/data/factors/README.md. Using renamed ETF proxies instead.",
+  "factor_message": "Official Ken French daily factors not found in ./research/data/factors. Expected french_factors_daily.csv (Date,Mkt-RF,SMB,HML,RMW,CMA,Mom,RF in percent); see research/data/factors/README.md. Using renamed ETF proxies instead.",
   "factor_model_summary": [
     {
       "avg_contemporaneous_test_R2": 0.2860515337,
@@ -4345,7 +4345,7 @@
         "mean_abs_corr": 0.1242058916,
         "mean_ann_vol": 0.1737787041,
         "regime": "low_vol",
-        "train_days_weight": 496.8610652455
+        "train_days_weight": 496.8610652454
       },
       {
         "condition_number": 19.9752802313,
@@ -4359,7 +4359,7 @@
         "mean_abs_corr": 0.3829084411,
         "mean_ann_vol": 0.2840627847,
         "regime": "mid_vol_2",
-        "train_days_weight": 589.0249698084
+        "train_days_weight": 589.0249698085
       },
       {
         "condition_number": 116.1928346565,
@@ -4447,7 +4447,7 @@
         "index": 4,
         "seed": 4,
         "test_loglik": -1633.7670420025,
-        "train_loglik": -1171.1584475814
+        "train_loglik": -1171.1584475813
       },
       {
         "bic": 2577.4075877654,
@@ -4535,7 +4535,7 @@
         "index": 15,
         "seed": 15,
         "test_loglik": -1630.6933007406,
-        "train_loglik": -1162.0049664884
+        "train_loglik": -1162.0049664885
       },
       {
         "bic": 2577.4074865086,

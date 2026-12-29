@@ -76,7 +76,7 @@
       "markdown_cells": 16,
       "outputs": 39,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Phases/01_portfolio_overview_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 131583 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Phases/01_portfolio_overview_lab.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Phases/01_portfolio_overview_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 131583 bytes to ./research/notebooks/Phases/01_portfolio_overview_lab.ipynb\n",
       "nonempty_code_cells": 14
     },
     {
@@ -93,7 +93,7 @@
       "markdown_cells": 17,
       "outputs": 49,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Phases/02_analytics_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 158219 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Phases/02_analytics_lab.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Phases/02_analytics_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 158219 bytes to ./research/notebooks/Phases/02_analytics_lab.ipynb\n",
       "nonempty_code_cells": 13
     },
     {
@@ -110,7 +110,7 @@
       "markdown_cells": 11,
       "outputs": 38,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Phases/04_fundamentals_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 275611 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Phases/04_fundamentals_lab.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Phases/04_fundamentals_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 275611 bytes to ./research/notebooks/Phases/04_fundamentals_lab.ipynb\n",
       "nonempty_code_cells": 9
     },
     {
@@ -127,7 +127,7 @@
       "markdown_cells": 15,
       "outputs": 59,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Phases/06_advanced_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 266989 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Phases/06_advanced_lab.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Phases/06_advanced_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 266989 bytes to ./research/notebooks/Phases/06_advanced_lab.ipynb\n",
       "nonempty_code_cells": 13
     },
     {
@@ -144,7 +144,7 @@
       "markdown_cells": 14,
       "outputs": 40,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Phases/03_risk_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 196878 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Phases/03_risk_lab.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Phases/03_risk_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 196878 bytes to ./research/notebooks/Phases/03_risk_lab.ipynb\n",
       "nonempty_code_cells": 12
     },
     {
@@ -161,7 +161,7 @@
       "markdown_cells": 18,
       "outputs": 48,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Phases/05_construction_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 640544 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Phases/05_construction_lab.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Phases/05_construction_lab.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 640544 bytes to ./research/notebooks/Phases/05_construction_lab.ipynb\n",
       "nonempty_code_cells": 15
     },
     {
@@ -178,7 +178,7 @@
       "markdown_cells": 7,
       "outputs": 52,
       "stdout_tail": "",
-      "stderr_tail": "[NbConvertApp] Converting notebook /home/alex/TRADING/Portfolio/research/notebooks/Quant-Research-Stack.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 145095 bytes to /home/alex/TRADING/Portfolio/research/notebooks/Quant-Research-Stack.ipynb\n",
+      "stderr_tail": "[NbConvertApp] Converting notebook ./research/notebooks/Quant-Research-Stack.ipynb to notebook\n[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n[NbConvertApp] Writing 145095 bytes to ./research/notebooks/Quant-Research-Stack.ipynb\n",
       "nonempty_code_cells": 7
     }
   ],

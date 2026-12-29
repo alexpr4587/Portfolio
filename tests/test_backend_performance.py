@@ -91,7 +91,7 @@ def test_withdrawal_is_an_outflow_in_twr_and_mwr(monkeypatch):
     conn.execute(
         "INSERT INTO accounts(account_id, currency, created_at) VALUES ('U1','USD','2020-01-01')"
     )
-    for day, nav in (("2020-01-01", 1000.0), ("2020-02-01", 900.0)):
+    for day, nav in (("2020-01-01", 1000.0), ("2021-02-01", 900.0)):
         conn.execute(
             "INSERT INTO account_snapshots(account_id, as_of, net_liquidation, source, ingested_at)"
             " VALUES ('U1', ?, ?, 'manual', 'x')",
@@ -105,7 +105,55 @@ def test_withdrawal_is_an_outflow_in_twr_and_mwr(monkeypatch):
     # No market move: the 100 withdrawal must be neutral, not a -10% loss.
     assert result["metrics"]["twr"] == pytest.approx(0.0)
     assert result["metrics"]["mwr"] == pytest.approx(0.0, abs=1e-6)
+    assert result["metrics"]["mwr_basis"] == "annualized"
+    assert result["metrics"]["mwr_window_days"] >= 365
     assert result["metrics"]["capital_contributed"] == pytest.approx(-100.0)
+    conn.close()
+
+
+def test_short_window_reports_period_mwr_not_annualized_xirr(monkeypatch):
+    monkeypatch.setattr(performance, "get_benchmark_series", lambda *a, **k: _bench([]))
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA)
+    conn.execute("INSERT INTO accounts(account_id, currency, created_at) VALUES ('U1','USD','2020-01-01')")
+    for day, nav in (("2020-01-01", 1000.0), ("2020-02-01", 900.0)):
+        conn.execute(
+            "INSERT INTO account_snapshots(account_id, as_of, net_liquidation, source, ingested_at)"
+            " VALUES ('U1', ?, ?, 'manual', 'x')",
+            (day, nav),
+        )
+    conn.execute(
+        """INSERT INTO cash_flows(account_id, flow_date, kind, amount, external_id)
+           VALUES ('U1', '2020-01-15', 'withdrawal', -100.0, 'w1')"""
+    )
+    result = build_performance(conn, SimpleNamespace(databank_dir=None), "SPY")
+    metrics = result["metrics"]
+    assert metrics["mwr"] is None
+    assert metrics["mwr_period"] == pytest.approx(0.0, abs=1e-9)
+    assert metrics["mwr_basis"] == "period"
+    assert metrics["mwr_window_days"] == 31
+    assert any("Annualised MWR" in note for note in result["notes"])
+    conn.close()
+
+
+def test_no_flows_hides_mwr(monkeypatch):
+    monkeypatch.setattr(performance, "get_benchmark_series", lambda *a, **k: _bench([]))
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA)
+    conn.execute("INSERT INTO accounts(account_id, currency, created_at) VALUES ('U1','USD','2020-01-01')")
+    for day, nav in (("2020-01-01", 1000.0), ("2021-02-01", 1100.0)):
+        conn.execute(
+            "INSERT INTO account_snapshots(account_id, as_of, net_liquidation, source, ingested_at)"
+            " VALUES ('U1', ?, ?, 'manual', 'x')",
+            (day, nav),
+        )
+    result = build_performance(conn, SimpleNamespace(databank_dir=None), "SPY")
+    assert result["metrics"]["mwr"] is None
+    assert result["metrics"]["mwr_period"] is None
+    assert result["metrics"]["mwr_basis"] is None
+    assert any("requires external cash flows" in note for note in result["notes"])
     conn.close()
 
 

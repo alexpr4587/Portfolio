@@ -7,8 +7,8 @@
 set -euo pipefail
 export PATH="/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 
-REPO_DIR="/home/alex/TRADING/Portfolio"
-EMAIL="alexanderlarshelmich@gmail.com"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 FILE="heartbeat.json"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S %Z')] $*"; }
@@ -20,7 +20,6 @@ if ! flock -n 9; then
 fi
 
 cd "$REPO_DIR"
-git config user.email "$EMAIL"
 
 # Fast-forward to origin if the tree is clean, so someone else's push from
 # another machine does not strand today's commit as non-fast-forward.

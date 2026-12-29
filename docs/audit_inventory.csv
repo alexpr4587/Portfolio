@@ -1,0 +1,473 @@
+path,size_bytes,mime_type,extension,category,git_status,md5,referenced_by_count,referenced_by
+.env.example,2349,text/plain,.example,root,tracked,c51c1dc63d250b3786714e41269a14fe,8,ARCHITECTURE.md; README.md; backend/app/config.py; docs/audit_progress.md; docs/build_readme.py; docs/env_before.txt; docs/tree_2levels.txt; scripts/run_dev.sh
+.gitignore,410,text/plain,(none),root,tracked,aea35dc96d22bcea28a811860768a850,2,ARCHITECTURE.md; docs/env_before.txt
+ARCHITECTURE.md,15212,text/plain,.md,root,tracked,cf084e8fc3e39880ed6ef2278e39bdd5,4,PLAN.md; docs/env_before.txt; docs/tree_2levels.txt; research/docs/databank_guide.md
+Dockerfile,323,text/plain,(none),root,tracked,d881c8d5f9e81715074c86017b72e994,4,ARCHITECTURE.md; PLAN.md; docs/env_before.txt; docs/tree_2levels.txt
+Makefile,1377,text/plain,(none),root,tracked,5e2d809e678d5a3e9567c37256e0c6ec,6,ARCHITECTURE.md; PLAN.md; docs/CHANGELOG.md; docs/env_before.txt; docs/tree_2levels.txt; research/results_before/run_manifest.json
+PLAN.md,34814,text/plain,.md,root,tracked,66ddfcdfda1406fd49b53625232f526b,16,ARCHITECTURE.md; Quant_Research_Stack_Audit.md; backend/app/performance.py; docs/audit_progress.md; docs/env_before.txt; docs/recon.md; docs/tree_2levels.txt; research/README.md; research/notebooks/00_databank_tour.ipynb; research/notebooks/01_portfolio_data.ipynb; research/notebooks/Phases/01_portfolio_overview_lab.ipynb; research/notebooks/Phases/02_analytics_lab.ipynb; research/notebooks/Phases/phase_utils.py; research/notebooks/_backup_before_audit/01_portfolio_overview_lab.ipynb; research/notebooks/_backup_before_audit/02_analytics_lab.ipynb; research/notebooks/_backup_before_audit/05_construction_lab.ipynb
+Quant_Research_Stack_Audit.md,52846,text/plain,.md,root,tracked,1b09ad387eb74b16d0965ca17c167763,2,docs/env_before.txt; docs/tree_2levels.txt
+README.md,5239,text/plain,.md,root,tracked,9e57869afa929b4f2b17166dc376e9b2,17,ARCHITECTURE.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_readme.py; docs/env_before.txt; docs/tree_2levels.txt; pyproject.toml; research/FIX_REPORT.md; research/README.md; research/notebooks/Phases/06_advanced_lab.ipynb; research/notebooks/Phases/06_advanced_lab.md; research/results/phase6_advanced_metrics.json; research/results_before/phase6_advanced_metrics.json; research/results_before/run_manifest.json; scripts/check_doc_numbers.py; src/factors.py; tests/test_build_docs.py
+SUMMARY.md,9172,text/plain,.md,root,tracked,10d553147836106e45a7c4401a262304,11,README.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_readme.py; docs/env_before.txt; docs/tree_2levels.txt; opencode_fix_prompt.md; research/FIX_REPORT.md; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb; scripts/check_doc_numbers.py
+docker-compose.ibkr-live.yml,1507,text/plain,.yml,root,tracked,aa8e9b5fc2645555743c30554e0dbcd3,7,.env.example; Makefile; docker-compose.yml; docs/env_before.txt; docs/tree_2levels.txt; research/docs/ibkr_guide.md; research/notebooks/ibkr_connect.ipynb
+docker-compose.yml,806,text/plain,.yml,root,tracked,e0be4ace3524df4c30d13c6707c7039e,4,ARCHITECTURE.md; docs/audit_progress.md; docs/env_before.txt; docs/tree_2levels.txt
+features_status.yaml,31983,text/plain,.yaml,root,tracked,bd0b3b453c90e514731275b3760e8a40,8,SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; research/docs/features_status_generated.md; research/results_before/run_manifest.json; scripts/check_consistency.py; scripts/render_features.py
+heartbeat.json,36,application/json,.json,root,tracked,c4f46f6e56b69c80dd3e846a25f36b37,1,scripts/daily_heartbeat.sh
+opencode_fix_prompt.md,7356,text/plain,.md,root,tracked,9d19b109c9765635e8ca9d870e51d937,1,research/results/run_manifest.json
+pyproject.toml,370,text/plain,.toml,root,tracked,7a2b8c61bc188f9826a97e8f853f6074,3,ARCHITECTURE.md; docs/env_before.txt; docs/tree_2levels.txt
+requirements-research.txt,371,text/plain,.txt,root,tracked,d42a28312f4e87dfa7f2c3465069bc43,8,.github/workflows/research.yml; ARCHITECTURE.md; Makefile; README.md; docs/build_readme.py; docs/env_before.txt; docs/recon.md; docs/tree_2levels.txt
+requirements.txt,311,text/plain,.txt,root,tracked,2d7e6adfd29df9bace09fa1a66c93c9a,10,ARCHITECTURE.md; Dockerfile; PLAN.md; README.md; docs/build_readme.py; docs/env_before.txt; docs/recon.md; docs/tree_2levels.txt; requirements-research.txt; research/README.md
+.github/workflows/research.yml,677,text/plain,.yml,.github,tracked,a1ba8c2c274b908a937bc498c67347e4,1,docs/CHANGELOG.md
+Linkedin/00_stack/01_estado_features.png,41190,image/png,.png,Linkedin,tracked,d36b7f3fef99bee3ec9bbd64f9e0aa7e,0,
+Linkedin/00_stack/02_pipeline.png,89369,image/png,.png,Linkedin,tracked,90bbaabe5cb2837f14e98b9fcfe24dab,0,
+Linkedin/01_overview/01_drift_pesos.png,46579,image/png,.png,Linkedin,tracked,314f4642dd5601cce5f29a50d5ace25f,0,
+Linkedin/01_overview/02_twr_vs_spy.png,98028,image/png,.png,Linkedin,tracked,47d818add76402672f23c8cc2b64f555,0,
+Linkedin/01_overview/03_drawdown.png,117084,image/png,.png,Linkedin,tracked,0c7bcfc76766b5fdd1097e3fc9eed157,0,
+Linkedin/01_overview/04_atribucion_activos.png,46999,image/png,.png,Linkedin,tracked,028fefc5cd21c5889122edb7c7b59749,0,
+Linkedin/02_analytics/01_exposicion_sector.png,47371,image/png,.png,Linkedin,tracked,d27a5a03380031e285fbfdf120e0c02f,0,
+Linkedin/02_analytics/02_heatmap_correlacion.png,83573,image/png,.png,Linkedin,tracked,143f2ba352672729c3ed86b582dcf0ac,0,
+Linkedin/02_analytics/03_factores_z.png,50830,image/png,.png,Linkedin,tracked,9ddfd8e333b6d6862d47b9ae3a56b757,0,
+Linkedin/02_analytics/04_covarianza_walkforward.png,124285,image/png,.png,Linkedin,tracked,7c42a537cc4e896fe08a9c0d6a4d9f1d,0,
+Linkedin/03_risk/01_var_por_metodo.png,54407,image/png,.png,Linkedin,tracked,4089deca064e0bee20ae6a86a852de5f,0,
+Linkedin/03_risk/02_backtest_var.png,60645,image/png,.png,Linkedin,tracked,01d4a0c00f7a3ddd868e31b6bf6b14f8,0,
+Linkedin/03_risk/03_stress_historico.png,46006,image/png,.png,Linkedin,tracked,2925b69ea389f28e06d11738e1f9eb7d,0,
+Linkedin/03_risk/04_peso_vs_componente_var.png,56001,image/png,.png,Linkedin,tracked,86d7a3e45b1c28fa2989b7bc09808f7a,0,
+Linkedin/04_fundamentals/01_top10_score.png,45164,image/png,.png,Linkedin,tracked,62c0f4645b4d2d5d30f987c6f16765ca,0,
+Linkedin/04_fundamentals/02_scatter_roic_vs_pe.png,44644,image/png,.png,Linkedin,tracked,698e27f8874c34271f647cdd1ea294c1,0,
+Linkedin/04_fundamentals/03_pe_calculado_vs_proveedor.png,61605,image/png,.png,Linkedin,tracked,9207f256bcbfb27c8ed827fa76420048,0,
+Linkedin/04_fundamentals/04_heatmap_reverse_dcf_nvda.png,33487,image/png,.png,Linkedin,tracked,cf95bfba2b3bc6a2427b0c0ced91e0d5,0,
+Linkedin/05_construction/01_scatter_sharpe_vs_drawdown.png,80179,image/png,.png,Linkedin,tracked,557d238d18066e1b1fc45f2a597c0cca,0,
+Linkedin/05_construction/02_heatmap_pesos.png,103954,image/png,.png,Linkedin,tracked,7f86a8820ff1a503fb6053d20ed98489,0,
+Linkedin/05_construction/03_sharpe_vs_equal_weight.png,75883,image/png,.png,Linkedin,tracked,f069f70c37b1023703b090b96626e878,0,
+Linkedin/05_construction/04_turnover.png,74856,image/png,.png,Linkedin,tracked,f88e2d4234be8c3433515eccbea1fc4a,0,
+Linkedin/06_advanced/01_regímenes.png,39921,image/png,.png,Linkedin,tracked,3a8b5d6968017d511bbcaed74f799f22,0,
+Linkedin/06_advanced/02_factores.png,40443,image/png,.png,Linkedin,tracked,105a91e0e3a893128912c4165c2d838d,0,
+Linkedin/06_advanced/03_forecasting.png,46512,image/png,.png,Linkedin,tracked,bf7af89c6899ca4b8595c5405f522baf,0,
+Linkedin/06_advanced/04_scorecard.png,62627,image/png,.png,Linkedin,tracked,6bb393e2c3906da5580852ce7ebc064e,0,
+backend/app/__init__.py,58,text/plain,.py,backend,tracked,ab4f242ec9e56b449a66886b0a42c50e,7,tests/test_backend_analytics.py; tests/test_backend_api.py; tests/test_backend_construction.py; tests/test_backend_diagnostics_meta.py; tests/test_backend_performance.py; tests/test_backend_quant.py; tests/test_backend_risk_book.py
+backend/app/advanced.py,9753,text/plain,.py,backend,tracked,48bc2f9b0080e4bbf5530d23b93517ac,0,
+backend/app/analytics.py,28834,text/plain,.py,backend,tracked,48d69ed5a1c75c222175c4300fef8ea9,4,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md; docs/METHODS.md; research/README.md
+backend/app/benchmarks.py,5671,text/plain,.py,backend,tracked,2b7b0ea3036606130359a5d53b185918,2,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md
+backend/app/classify.py,1732,text/plain,.py,backend,tracked,02810b34c4b316ae9fe9144d53a0a770,1,ARCHITECTURE.md
+backend/app/config.py,2932,text/plain,.py,backend,tracked,9b9c83cb2af5723572c9f1caf4385f65,4,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md; research/notebooks/ibkr_connect.ipynb; scripts/seed_instrument_meta.py
+backend/app/db.py,11970,text/plain,.py,backend,tracked,4a43ac8a91a540b2c0e07dab6fc52d08,3,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md; scripts/seed_instrument_meta.py
+backend/app/fundamentals.py,29355,text/plain,.py,backend,tracked,5d4ca3c57cca297e0a018459c6ccbd4a,2,ARCHITECTURE.md; research/README.md
+backend/app/ibkr.py,9549,text/plain,.py,backend,tracked,2ffb06fb95f45577ccc94b7e1cddffec,4,ARCHITECTURE.md; backend/app/fundamentals.py; docs/AUDIT_2026-12-23.md; research/notebooks/ibkr_connect.ipynb
+backend/app/importers.py,28728,text/plain,.py,backend,tracked,698264eeeddc24fe96a6a6a545f28af0,4,ARCHITECTURE.md; PLAN.md; docs/AUDIT_2026-12-23.md; research/docs/ibkr_guide.md
+backend/app/ingest.py,8522,text/plain,.py,backend,tracked,7b7b17e2d9c10133f614073b36ac5dc6,2,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md
+backend/app/journal.py,1993,text/plain,.py,backend,tracked,922a30b7704e1abcd1f73448450918c2,2,ARCHITECTURE.md; research/README.md
+backend/app/main.py,24830,text/plain,.py,backend,tracked,e331682813925f2a3a19f7b72fdaeaeb,7,ARCHITECTURE.md; Dockerfile; PLAN.md; docs/AUDIT_2026-12-23.md; research/README.md; research/models/README.md; scripts/run_dev.sh
+backend/app/optimizer.py,17675,text/plain,.py,backend,tracked,1d64ea223b9865eb2de10ff3ed3a3db8,6,ARCHITECTURE.md; PLAN.md; docs/METHODS.md; research/README.md; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/_backup_before_audit/05_construction_lab.ipynb
+backend/app/performance.py,13169,text/plain,.py,backend,tracked,e16dc098a685cd0a05377a59c0ba350f,7,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md; docs/METHODS.md; research/README.md; research/notebooks/01_portfolio_data.ipynb; research/notebooks/Phases/01_portfolio_overview_lab.ipynb; research/notebooks/_backup_before_audit/01_portfolio_overview_lab.ipynb
+backend/app/quant.py,96247,text/plain,.py,backend,tracked,c1d4a33f3be34ae6c8eabd36f4194ec2,0,
+backend/app/queries.py,15745,text/plain,.py,backend,tracked,965f5db5a41fc502aaf8ff1b6e497056,2,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md
+backend/app/risk.py,29915,text/plain,.py,backend,tracked,cf4d00692b5b79958735f38f4c8598ca,5,ARCHITECTURE.md; PLAN.md; docs/AUDIT_2026-12-23.md; docs/METHODS.md; research/README.md
+config/research_config.yaml,4564,text/plain,.yaml,config,tracked,fc386627be402744ba80b3e32c42b32e,10,README.md; docs/ASSUMPTIONS.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/METHODS.md; docs/build_docs.py; docs/build_readme.py; research/notebooks/Phases/phase_utils.py; scripts/check_doc_numbers.py
+data/.gitkeep,0,inode/x-empty,(none),runtime_data_placeholder,tracked,d41d8cd98f00b204e9800998ecf8427e,2,.gitignore; docs/tree_2levels.txt
+docs/ASSUMPTIONS.md,7532,text/plain,.md,docs,tracked,2b9761c8b8ad7d3b56a996c42914081f,6,README.md; config/research_config.yaml; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_docs.py; docs/build_readme.py
+docs/AUDIT_2026-12-23.md,37412,text/plain,.md,docs,tracked,4a87bd0eb14fec7fc655e8ad343ceb4e,1,docs/audit_progress.md
+docs/AUDIT_RESOLUTION.md,3876,text/plain,.md,docs,tracked,9455a2fa27d5a6bded458b863df2249c,6,README.md; SUMMARY.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_readme.py; research/FIX_REPORT.md
+docs/CHANGELOG.md,3882,text/plain,.md,docs,tracked,ff1ba8e3d9a5877220e475e542b68aa8,3,README.md; docs/FINAL_REPORT.md; docs/build_readme.py
+docs/FINAL_REPORT.md,10801,text/plain,.md,docs,tracked,f80ba07263489d382b98d82c1d09e222,1,research/FIX_REPORT.md
+docs/GLOSSARY.md,1944,text/plain,.md,docs,tracked,8f723d0acdfacd269fe0e78c62a39e0e,3,README.md; docs/CHANGELOG.md; docs/build_readme.py
+docs/LIMITATIONS.md,3355,text/plain,.md,docs,tracked,1bf643801992b274f7e0917e312dbcad,5,README.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/POST_AUDIT_VERIFICATION.md; docs/build_readme.py
+docs/METHODS.md,8191,text/plain,.md,docs,tracked,56faa8a356881cd7a6fe084daec98c6a,6,README.md; SUMMARY.md; docs/AUDIT_2026-12-23.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_readme.py
+docs/POST_AUDIT_VERIFICATION.md,22420,text/plain,.md,docs,tracked,bd1af9c550060c91af8a832c96304f0b,1,docs/audit_progress.md
+docs/audit_progress.md,8197,text/plain,.md,docs,tracked,6c984f70fcb30f94f2dd5605e5ddee19,0,
+docs/build_docs.py,78277,text/x-script.python,.py,docs,tracked,a6709bc57dd17cb4efa8745ca748e7e0,17,README.md; SUMMARY.md; config/research_config.yaml; docs/ASSUMPTIONS.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_readme.py; opencode_fix_prompt.md; research/FIX_REPORT.md; research/notebooks/Phases/01_portfolio_overview_lab.md; research/notebooks/Phases/02_analytics_lab.md; research/notebooks/Phases/03_risk_lab.md; research/notebooks/Phases/04_fundamentals_lab.md; research/notebooks/Phases/05_construction_lab.md; research/notebooks/Phases/06_advanced_lab.md; tests/test_build_docs.py
+docs/build_numbers.py,14351,text/x-script.python,.py,docs,tracked,a357d2b692dfa6f6f852a1b7919d5e41,0,
+docs/build_numbers_phase2.py,11399,text/x-script.python,.py,docs,tracked,eafcdae43e3c42091e5796a4e4e7d423,0,
+docs/build_numbers_phase3.py,19170,text/x-script.python,.py,docs,tracked,50c68526e8c962c4286167d7eb4a753e,0,
+docs/build_readme.py,8714,text/x-script.python,.py,docs,tracked,f242c18b97ccbc31e5e8ad8f03ba5b80,4,README.md; docs/CHANGELOG.md; opencode_fix_prompt.md; research/FIX_REPORT.md
+docs/env_before.txt,7703,text/plain,.txt,docs,tracked,6db790ff14ec5d9bba62a5842e34e95b,3,docs/audit_progress.md; docs/recon.md; docs/tree_2levels.txt
+docs/recon.md,18078,text/plain,.md,docs,tracked,e8abd7c342b153b8d3b6b5805550ee0f,0,
+docs/tree_2levels.txt,906,text/plain,.txt,docs,tracked,290ec659f6cafa7d28c2dc4069429941,1,docs/recon.md
+docs/templates/model_card.md.tmpl,406,text/plain,.tmpl,docs,tracked,ffb58043ec88f231b24a18b19002906f,0,
+docs/templates/phase1.md.tmpl,179,text/plain,.tmpl,docs,tracked,2ac7c553caec27f3aed44a27965bc544,1,docs/build_docs.py
+docs/templates/phase2.md.tmpl,180,text/plain,.tmpl,docs,tracked,fe857ad1fdd13f1cb205c4fa9d744fbe,1,docs/build_docs.py
+docs/templates/phase3.md.tmpl,176,text/plain,.tmpl,docs,tracked,d352af00612f7c0e52da7bd559a28492,1,docs/build_docs.py
+docs/templates/phase4.md.tmpl,188,text/plain,.tmpl,docs,tracked,0ec5e1446a4148bcd79f92cc69c27b63,1,docs/build_docs.py
+docs/templates/phase5.md.tmpl,183,text/plain,.tmpl,docs,tracked,e153588a38bf2ebdd49ff6597beaa9b1,1,docs/build_docs.py
+docs/templates/phase6.md.tmpl,178,text/plain,.tmpl,docs,tracked,e3aecbb0d34c0da681edaac4a63b104d,1,docs/build_docs.py
+frontend/index.html,4125,text/html,.html,frontend,tracked,e78e24358a25260a5ccc2ea116af6512,2,ARCHITECTURE.md; docs/tree_2levels.txt
+frontend/css/base.css,3067,text/plain,.css,frontend,tracked,219bdde6125427435af89468434ba91c,1,ARCHITECTURE.md
+frontend/css/components.css,26351,text/plain,.css,frontend,tracked,0a7f2c92233c634e31902f98a78a0120,1,ARCHITECTURE.md
+frontend/css/layout.css,9186,text/plain,.css,frontend,tracked,712f0d28270eb05d21467c9b1db0e27a,1,ARCHITECTURE.md
+frontend/css/tokens.css,5511,text/plain,.css,frontend,tracked,6acee011a3c74275961b93dc8b35c501,1,ARCHITECTURE.md
+frontend/css/views.css,17451,text/plain,.css,frontend,tracked,515b90a62058b248a29f3fe509ba35fc,1,ARCHITECTURE.md
+frontend/js/actions.js,1925,text/x-java,.js,frontend,tracked,d8df5b493fbc18c83e1ff4215319a463,2,ARCHITECTURE.md; frontend/js/main.js
+frontend/js/api.js,3181,text/plain,.js,frontend,tracked,dc8c2e8939a1552a376cf740e9860718,2,ARCHITECTURE.md; frontend/js/data.js
+frontend/js/data.js,10747,text/x-java,.js,frontend,tracked,275d44e137b27ec7565bd2c98a6ce357,0,
+frontend/js/dom.js,3048,text/plain,.js,frontend,tracked,b3d5b93f036ee64c1d13dff283901633,3,ARCHITECTURE.md; frontend/js/icons.js; frontend/js/main.js
+frontend/js/format.js,5429,text/plain,.js,frontend,tracked,fa9faa8c762c1f48d8dc925fabb57984,3,ARCHITECTURE.md; docs/AUDIT_2026-12-23.md; frontend/js/main.js
+frontend/js/icons.js,6065,text/x-java,.js,frontend,tracked,d3b03005eac2bc555b06f85a365403af,2,ARCHITECTURE.md; frontend/js/main.js
+frontend/js/main.js,9345,text/x-java,.js,frontend,tracked,34588ec49ca5ca30664b8b02c28e963c,2,ARCHITECTURE.md; PLAN.md
+frontend/js/palette.js,2181,text/plain,.js,frontend,tracked,e90002728350bc00211d7817a2bd3e54,1,frontend/js/components/quantCharts.js
+frontend/js/preferences.js,1469,text/plain,.js,frontend,tracked,8b3e87f8e91f4efd2297697f342a212d,3,ARCHITECTURE.md; frontend/js/data.js; frontend/js/main.js
+frontend/js/router.js,1831,text/plain,.js,frontend,tracked,e206c49c233d857cf01fc98c0fe7a1a3,3,ARCHITECTURE.md; PLAN.md; frontend/js/main.js
+frontend/js/store.js,1625,text/plain,.js,frontend,tracked,292b5b08d6f4cf1f8c90a9883782ba45,4,ARCHITECTURE.md; frontend/js/actions.js; frontend/js/data.js; frontend/js/main.js
+frontend/js/components/chart.js,11884,text/x-java,.js,frontend,tracked,e63a6fd0943481189c3f632c2a39d6d4,0,
+frontend/js/components/exposure.js,1122,text/x-java,.js,frontend,tracked,db1fd433c57845da6ab00340c14920fc,0,
+frontend/js/components/filters.js,1679,text/x-java,.js,frontend,tracked,6ff32258a8e7fd9ca29030f5a1dc360c,0,
+frontend/js/components/modal.js,5893,text/x-java,.js,frontend,tracked,1d65f7064cb3893ebbbaeeed6032c020,0,
+frontend/js/components/panel.js,2934,text/x-java,.js,frontend,tracked,a4ca8b492b33abf685a8b00fc0fa6892,1,frontend/js/components/table.js
+frontend/js/components/quantCharts.js,44084,text/x-c,.js,frontend,tracked,a6dd4865b34fc3ef8f40ab2e2f622d22,0,
+frontend/js/components/status.js,2878,text/x-java,.js,frontend,tracked,b15d8c2e8034a4a9d4def4e8fac6b511,2,frontend/js/components/modal.js; frontend/js/components/table.js
+frontend/js/components/table.js,4914,text/x-java,.js,frontend,tracked,e4bbda59fdb257c60079429cf8f55e85,0,
+frontend/js/components/toast.js,1037,text/x-java,.js,frontend,tracked,d9b45b19d76da0cd7d9fa01edb0faad9,1,frontend/js/components/modal.js
+frontend/js/views/analytics.js,11377,text/x-java,.js,frontend,tracked,c140285e507d72d57f803934dbf1767c,0,
+frontend/js/views/construction.js,9777,text/x-java,.js,frontend,tracked,8f6d6fabd34148d15c76b4ea08b02635,0,
+frontend/js/views/data.js,13418,text/x-java,.js,frontend,tracked,8fa23dd71377987381d516a2bd321022,0,
+frontend/js/views/journal.js,14441,text/x-java,.js,frontend,tracked,4e9d2d302b9ca94d2b23992164b23f2e,0,
+frontend/js/views/overview.js,20705,text/x-java,.js,frontend,tracked,cb2797e530df247f07eb8bd4e3fe0adb,1,docs/AUDIT_2026-12-23.md
+frontend/js/views/portfolio.js,13692,text/x-java,.js,frontend,tracked,5ffda124a17573d8f8d6073c1aa75801,1,docs/AUDIT_2026-12-23.md
+frontend/js/views/quantlab.js,65756,text/x-java,.js,frontend,tracked,2ec7771161c9e4c4c20b4ea80b65c607,5,frontend/js/views/analytics.js; frontend/js/views/construction.js; frontend/js/views/journal.js; frontend/js/views/overview.js; frontend/js/views/risk.js
+frontend/js/views/research.js,10521,text/x-java,.js,frontend,tracked,f5668ae1104e6d065619a3149158c83d,0,
+frontend/js/views/risk.js,11438,text/x-java,.js,frontend,tracked,94affda0cb05b98993523d28086a3a8b,1,docs/AUDIT_2026-12-23.md
+frontend/js/views/settings.js,9267,text/x-java,.js,frontend,tracked,422284b5634fe1337827fdb76b0dfc70,1,docs/AUDIT_2026-12-23.md
+logs/phase3_task1.log,457,text/plain,.log,logs,tracked,687dd401ad508436f72177f4b4a65aa2,0,
+logs/phase5_task3.log,473,text/plain,.log,logs,tracked,75a579af9ef0bb20610fca0694467e4d,0,
+logs/phase6_followup.log,465,text/plain,.log,logs,tracked,c0d7d1fc51dee78e2a4220ab335ab401,0,
+logs/phase6_task4.log,465,text/plain,.log,logs,tracked,47af75db3bcccb81ff7d697dbc629db8,0,
+logs/run_all.log,884,text/plain,.log,logs,tracked,ff75b15a07dcf675d47903eac18aa652,1,docs/audit_progress.md
+logs/task6_run_all.log,884,text/plain,.log,logs,tracked,4cac59ae3aac4a177372ffa5597c993d,1,docs/audit_progress.md
+research/FIX_REPORT.md,15243,text/plain,.md,research_docs,tracked,09b1e79fdef5e38ec9439ba2cd6cb95e,1,opencode_fix_prompt.md
+research/README.md,5490,text/plain,.md,root,tracked,81d87145a8f334c5045b9dd3a88a3124,1,docs/tree_2levels.txt
+research/config/advanced_config.json,2317,application/json,.json,research_config,tracked,49152f4e32972ca1cd2027266f59a22f,4,config/research_config.yaml; docs/ASSUMPTIONS.md; research/notebooks/Phases/06_advanced_lab.ipynb; research/results_before/run_manifest.json
+research/config/benchmark_factor_universe.csv,14948,text/csv,.csv,research_config,tracked,ea7b83cf1b4fc0754092e34edeb46579,14,config/research_config.yaml; docs/ASSUMPTIONS.md; research/config/advanced_config.json; research/config/fundamentals_config.json; research/notebooks/Phases/02_analytics_lab.ipynb; research/notebooks/Phases/02_analytics_lab.md; research/notebooks/Phases/04_fundamentals_lab.md; research/notebooks/Phases/06_advanced_lab.md; research/results/phase2_analytics_metrics.json; research/results/phase4_fundamentals_metrics.json; research/results/phase6_advanced_metrics.json; research/results_before/phase2_analytics_metrics.json; research/results_before/phase4_fundamentals_metrics.json; research/results_before/phase6_advanced_metrics.json
+research/config/construction_config.json,1138,application/json,.json,research_config,tracked,a86b70939f1862cc6a89df8722e0bec5,3,config/research_config.yaml; docs/ASSUMPTIONS.md; research/results_before/run_manifest.json
+research/config/fundamentals_config.json,1048,application/json,.json,research_config,tracked,534b274275eeedd1b0052a10c96123c4,4,config/research_config.yaml; docs/ASSUMPTIONS.md; research/notebooks/Phases/04_fundamentals_lab.ipynb; research/results_before/run_manifest.json
+research/config/risk_liquidity_config.json,861,application/json,.json,research_config,tracked,6ab8d2f9c5720a7a5688230854725b2c,1,docs/METHODS.md
+research/data/.gitkeep,0,inode/x-empty,(none),research_data,tracked,d41d8cd98f00b204e9800998ecf8427e,1,.gitignore
+research/data/book_flows.parquet,3258,application/octet-stream,.parquet,research_data,ignored,b2b906134a40cfb0efab5b808401f851,1,research/notebooks/Phases/book.py
+research/data/book_flows_buy_and_hold.parquet,2606,application/octet-stream,.parquet,research_data,ignored,4dc99d04d39100552a49e1f466e8c47b,0,
+research/data/book_flows_rebalanced_daily.parquet,2130,application/octet-stream,.parquet,research_data,ignored,0d59c613d2429b989505eeb7177405cf,0,
+research/data/book_flows_rebalanced_monthly.parquet,2130,application/octet-stream,.parquet,research_data,ignored,0d59c613d2429b989505eeb7177405cf,0,
+research/data/book_nav.parquet,321061,application/octet-stream,.parquet,research_data,ignored,8aaa0cb69ac3df1cfa5cb57b502e672d,1,research/notebooks/Phases/book.py
+research/data/book_nav_buy_and_hold.parquet,63569,application/octet-stream,.parquet,research_data,ignored,27d23497859c3bcc391d09c25337ebf0,0,
+research/data/book_nav_rebalanced_daily.parquet,151920,application/octet-stream,.parquet,research_data,ignored,40bade5959cf08fec268465ca788afd7,0,
+research/data/book_nav_rebalanced_monthly.parquet,151920,application/octet-stream,.parquet,research_data,ignored,170424898326d43d91ffa502ced75181,0,
+research/data/book_returns_daily.parquet,183756,application/octet-stream,.parquet,research_data,ignored,ce4e6e86e162f1ac7e81e1c454e77061,1,research/notebooks/Phases/book.py
+research/data/book_returns_daily_buy_and_hold.parquet,35722,application/octet-stream,.parquet,research_data,ignored,cb6072e65b7702fd61202eaa89cb78e0,0,
+research/data/book_returns_daily_rebalanced_daily.parquet,97611,application/octet-stream,.parquet,research_data,ignored,2be29df427d2185a0e09bbd1ca9e1c63,1,research/notebooks/Phases/03_risk_lab.ipynb
+research/data/book_returns_daily_rebalanced_monthly.parquet,97610,application/octet-stream,.parquet,research_data,ignored,56610eea4138f9f46bf880e219f06fe6,0,
+research/data/book_weights_over_time.parquet,656275,application/octet-stream,.parquet,research_data,ignored,ef5f694928b05fed4ea1248664fc4603,1,research/notebooks/Phases/book.py
+research/data/book_weights_over_time_buy_and_hold.parquet,170976,application/octet-stream,.parquet,research_data,ignored,997cfc9ef5957c486acc0541cd1b111f,1,research/notebooks/Phases/02_analytics_lab.ipynb
+research/data/book_weights_over_time_rebalanced_daily.parquet,63666,application/octet-stream,.parquet,research_data,ignored,e87af92e4d82dd2aa15d79f8b014eb15,0,
+research/data/book_weights_over_time_rebalanced_monthly.parquet,457123,application/octet-stream,.parquet,research_data,ignored,d671d79a372fda396c4632b22e7fdc11,0,
+research/data/fundamental_features_2026-12-19.parquet,32931,application/octet-stream,.parquet,research_data,ignored,255259361ed7e6ab54fb3868c5e45c06,4,research/data/fundamental_features_schema.json; research/notebooks/Phases/04_fundamentals_lab.ipynb; research/results/phase4_fundamentals_metrics.json; research/results_before/phase4_fundamentals_metrics.json
+research/data/fundamental_features_latest.parquet,32931,application/octet-stream,.parquet,research_data,ignored,255259361ed7e6ab54fb3868c5e45c06,7,Quant_Research_Stack_Audit.md; docs/recon.md; research/data/fundamental_features_schema.json; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb; research/results/phase4_fundamentals_metrics.json; research/results_before/phase4_fundamentals_metrics.json
+research/data/fundamental_features_schema.json,8128,application/json,.json,research_data,ignored,7861350547e0b8845da1485fdac11e82,3,research/notebooks/Phases/04_fundamentals_lab.ipynb; research/results/phase4_fundamentals_metrics.json; research/results_before/phase4_fundamentals_metrics.json
+research/data/phase_metadata.json,3263,application/json,.json,research_data,ignored,02f620c24c0018b5b1edad0d3c96cfe2,2,docs/recon.md; scripts/check_consistency.py
+research/data/phase_universe_prices.parquet,664990,application/octet-stream,.parquet,research_data,ignored,438e0ba9e5b1ddf887ed2a6b5cb53e88,1,docs/recon.md
+research/data/etf_holdings/QQQ_2026-12-19.csv,1090,text/csv,.csv,research_data,tracked,3b0d8e45ef5f2650dc7d053c006d25de,0,
+research/data/etf_holdings/SPY_2026-12-19.csv,1089,text/csv,.csv,research_data,tracked,ce89255c4686b37bf56838fd4e72613d,0,
+research/data/etf_holdings/TEMPLATE.csv,27,text/plain,.csv,research_data,tracked,451eaee23ce7ae6e6fc998c7a4120d91,1,research/notebooks/Phases/02_analytics_lab.ipynb
+research/data/factors/README.md,983,text/plain,.md,research_data,ignored,2008bf87f226ca091921c24ca8d7e63d,5,research/notebooks/Phases/06_advanced_lab.ipynb; research/notebooks/Phases/06_advanced_lab.md; research/results/phase6_advanced_metrics.json; research/results_before/phase6_advanced_metrics.json; src/factors.py
+research/data/factors/french_factors_daily_TEMPLATE.csv,35,text/plain,.csv,research_data,ignored,afbcf014db948cfd0a1eb67b3f13cb24,1,research/data/factors/README.md
+research/data/snapshots/2026-12-19/manifest.json,32352,application/json,.json,research_snapshot,ignored,83412b36c1a7c44f508669d2fd0c3e02,3,docs/audit_progress.md; research/notebooks/Phases/phase_utils.py; scripts/check_consistency.py
+research/data/snapshots/2026-12-19/market_caps.json,190,application/json,.json,research_snapshot,ignored,6361412a28f50974f0b0eb2fb2f16753,2,research/data/snapshots/2026-12-19/manifest.json; research/notebooks/Phases/phase_utils.py
+research/data/snapshots/2026-12-19/metadata.json,3265,application/json,.json,research_snapshot,ignored,4c8952c87b1c863e3782973cd7f4761d,2,research/data/snapshots/2026-12-19/manifest.json; research/notebooks/Phases/phase_utils.py
+research/data/snapshots/2026-12-19/prices.parquet,659567,application/octet-stream,.parquet,research_snapshot,ignored,96e6494c454a118451fb4f03b92bc7ea,4,config/research_config.yaml; docs/ASSUMPTIONS.md; research/data/snapshots/2026-12-19/manifest.json; research/notebooks/Phases/phase_utils.py
+research/data/snapshots/2026-12-19/prices_universe50.parquet,1277814,application/octet-stream,.parquet,research_snapshot,ignored,52bace0da81df62b3e2f26dd07abd0d0,9,config/research_config.yaml; docs/ASSUMPTIONS.md; research/config/advanced_config.json; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/Phases/06_advanced_lab.ipynb; research/results/phase5_construction_metrics.json; research/results/phase6_advanced_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/phase6_advanced_metrics.json
+research/data/snapshots/2026-12-19/splits.parquet,5793,application/octet-stream,.parquet,research_snapshot,ignored,00ce067572843f213e91293374d39fb2,1,research/data/snapshots/2026-12-19/manifest.json
+research/data/snapshots/2026-12-19/info/AAPL.json,10171,application/json,.json,research_snapshot,ignored,2b2d2faeb5c751be222b8e83b60f8c4a,0,
+research/data/snapshots/2026-12-19/info/HD.json,10075,application/json,.json,research_snapshot,ignored,2db72f8ea077270de57fffc6c2812271,0,
+research/data/snapshots/2026-12-19/info/JNJ.json,9852,application/json,.json,research_snapshot,ignored,ddb59a6f4b218a15aec1e7bc32a7e095,0,
+research/data/snapshots/2026-12-19/info/JPM.json,10465,application/json,.json,research_snapshot,ignored,108b7a79604dcbb67fd6009f8bb2639a,0,
+research/data/snapshots/2026-12-19/info/MSFT.json,10327,application/json,.json,research_snapshot,ignored,b785762aa873a3b615983d5134dded13,0,
+research/data/snapshots/2026-12-19/info/NVDA.json,9907,application/json,.json,research_snapshot,ignored,82815f4aa0f7ee76f6bdd0df01246c10,0,
+research/data/snapshots/2026-12-19/info/PG.json,10405,application/json,.json,research_snapshot,ignored,55b6a436047bf44cac3eb87bd9620ae6,0,
+research/data/snapshots/2026-12-19/info/XOM.json,9719,application/json,.json,research_snapshot,ignored,3ef4b5029e9856fbf0452553350c9b5a,0,
+research/data/snapshots/2026-12-19/statements/AAPL_balance_sheet.parquet,7908,application/octet-stream,.parquet,research_snapshot,ignored,6d6b4ed09b8871d73057c410eb526664,0,
+research/data/snapshots/2026-12-19/statements/AAPL_cashflow.parquet,6925,application/octet-stream,.parquet,research_snapshot,ignored,35e9a923d6d686d6f8e468401e981603,0,
+research/data/snapshots/2026-12-19/statements/AAPL_financials.parquet,6252,application/octet-stream,.parquet,research_snapshot,ignored,bc3ff6ad0e39339e4c6aecb5e335ddcd,0,
+research/data/snapshots/2026-12-19/statements/ABBV_balance_sheet.parquet,7517,application/octet-stream,.parquet,research_snapshot,ignored,8cea428177a27e4dbe19aac029145e05,0,
+research/data/snapshots/2026-12-19/statements/ABBV_cashflow.parquet,6803,application/octet-stream,.parquet,research_snapshot,ignored,137077d1ebd6792a587e88ebed272f61,0,
+research/data/snapshots/2026-12-19/statements/ABBV_financials.parquet,5692,application/octet-stream,.parquet,research_snapshot,ignored,2256cc63f155e7f379dc55e7645c30eb,0,
+research/data/snapshots/2026-12-19/statements/ADBE_balance_sheet.parquet,7030,application/octet-stream,.parquet,research_snapshot,ignored,9f2369e741bf60b6a38f64182a6b6c29,0,
+research/data/snapshots/2026-12-19/statements/ADBE_cashflow.parquet,6042,application/octet-stream,.parquet,research_snapshot,ignored,056e779e0ed2a8a713d0f3d135b2684d,0,
+research/data/snapshots/2026-12-19/statements/ADBE_financials.parquet,5639,application/octet-stream,.parquet,research_snapshot,ignored,4f4f807070399ed1e3b4f60faec37e95,0,
+research/data/snapshots/2026-12-19/statements/AMD_balance_sheet.parquet,7544,application/octet-stream,.parquet,research_snapshot,ignored,04d80597ab606ae4d4d78c3c7482a29e,0,
+research/data/snapshots/2026-12-19/statements/AMD_cashflow.parquet,6740,application/octet-stream,.parquet,research_snapshot,ignored,96facb8802007f7f874de5bd89bf16ff,0,
+research/data/snapshots/2026-12-19/statements/AMD_financials.parquet,6329,application/octet-stream,.parquet,research_snapshot,ignored,e4f619d917838a51fea1cc7f557a9ed4,0,
+research/data/snapshots/2026-12-19/statements/AMZN_balance_sheet.parquet,7118,application/octet-stream,.parquet,research_snapshot,ignored,512f7d597f3c102233c7682724fe0c99,0,
+research/data/snapshots/2026-12-19/statements/AMZN_cashflow.parquet,6602,application/octet-stream,.parquet,research_snapshot,ignored,b0f30825da56cf96528b4d8c20db7885,0,
+research/data/snapshots/2026-12-19/statements/AMZN_financials.parquet,5511,application/octet-stream,.parquet,research_snapshot,ignored,c0ef42e5988b122032cddc3143df6e7e,0,
+research/data/snapshots/2026-12-19/statements/AVGO_balance_sheet.parquet,7016,application/octet-stream,.parquet,research_snapshot,ignored,baa9fa3230bfbd7afb14ccb18a7a0670,0,
+research/data/snapshots/2026-12-19/statements/AVGO_cashflow.parquet,5906,application/octet-stream,.parquet,research_snapshot,ignored,c16a12f4cb9f28d3ad2d3372e4bb5ba6,0,
+research/data/snapshots/2026-12-19/statements/AVGO_financials.parquet,5744,application/octet-stream,.parquet,research_snapshot,ignored,adf3bffa05d4696fedf1c58fa0dbae61,0,
+research/data/snapshots/2026-12-19/statements/BAC_balance_sheet.parquet,6506,application/octet-stream,.parquet,research_snapshot,ignored,952f03bb80c571db46d990999abde92d,0,
+research/data/snapshots/2026-12-19/statements/BAC_cashflow.parquet,6456,application/octet-stream,.parquet,research_snapshot,ignored,f1bb431a2f3770c5a44afb487f4f4e9d,0,
+research/data/snapshots/2026-12-19/statements/BAC_financials.parquet,5966,application/octet-stream,.parquet,research_snapshot,ignored,d93e8e1db01decb24440512878972643,0,
+research/data/snapshots/2026-12-19/statements/BA_balance_sheet.parquet,8163,application/octet-stream,.parquet,research_snapshot,ignored,a11350ce764005e1032a60928740e57b,0,
+research/data/snapshots/2026-12-19/statements/BA_cashflow.parquet,6806,application/octet-stream,.parquet,research_snapshot,ignored,bc45e33093c29b83f1ecdccc10e64be3,0,
+research/data/snapshots/2026-12-19/statements/BA_financials.parquet,5597,application/octet-stream,.parquet,research_snapshot,ignored,628eb74cfcc766ce7949cc2400161eda,0,
+research/data/snapshots/2026-12-19/statements/BRK-B_balance_sheet.parquet,6080,application/octet-stream,.parquet,research_snapshot,ignored,211ef58fda841915c576d3547baa0376,0,
+research/data/snapshots/2026-12-19/statements/BRK-B_cashflow.parquet,6603,application/octet-stream,.parquet,research_snapshot,ignored,10404dd089e84ea5ef2f5382c985e1a0,0,
+research/data/snapshots/2026-12-19/statements/BRK-B_financials.parquet,5917,application/octet-stream,.parquet,research_snapshot,ignored,06bae2a20b12596d46d8c5052a5cbe10,0,
+research/data/snapshots/2026-12-19/statements/CAT_balance_sheet.parquet,7530,application/octet-stream,.parquet,research_snapshot,ignored,0d8496750586c52bfd152f11d7b1c604,0,
+research/data/snapshots/2026-12-19/statements/CAT_cashflow.parquet,6701,application/octet-stream,.parquet,research_snapshot,ignored,ec9f22e4f7fac9c14d046228eebd574c,0,
+research/data/snapshots/2026-12-19/statements/CAT_financials.parquet,6200,application/octet-stream,.parquet,research_snapshot,ignored,4dd8b7edb91c74f0d602be1dee2d2703,0,
+research/data/snapshots/2026-12-19/statements/COST_balance_sheet.parquet,6684,application/octet-stream,.parquet,research_snapshot,ignored,9886bc37d13d66db267225ef2477f312,0,
+research/data/snapshots/2026-12-19/statements/COST_cashflow.parquet,6463,application/octet-stream,.parquet,research_snapshot,ignored,1cc4869643b01221debee8456060b12a,0,
+research/data/snapshots/2026-12-19/statements/COST_financials.parquet,5885,application/octet-stream,.parquet,research_snapshot,ignored,1e5269e63e394fa2f82c3ce0e349a42a,0,
+research/data/snapshots/2026-12-19/statements/CRM_balance_sheet.parquet,7347,application/octet-stream,.parquet,research_snapshot,ignored,1aaa87e1d81a835baeda2fce5e11afd9,0,
+research/data/snapshots/2026-12-19/statements/CRM_cashflow.parquet,6412,application/octet-stream,.parquet,research_snapshot,ignored,87b08e0dd7cc0cd63711efe280260bbe,0,
+research/data/snapshots/2026-12-19/statements/CRM_financials.parquet,6177,application/octet-stream,.parquet,research_snapshot,ignored,a7747399e614dbb09246c74a598a9b88,0,
+research/data/snapshots/2026-12-19/statements/CSCO_balance_sheet.parquet,7526,application/octet-stream,.parquet,research_snapshot,ignored,0eae5e54bc0136d16f1ca78a2e70ddeb,0,
+research/data/snapshots/2026-12-19/statements/CSCO_cashflow.parquet,6799,application/octet-stream,.parquet,research_snapshot,ignored,33336a60dcd7dc162c597701c972b190,0,
+research/data/snapshots/2026-12-19/statements/CSCO_financials.parquet,5758,application/octet-stream,.parquet,research_snapshot,ignored,8d0277e2fbee2962f10c9b26bdec4e30,0,
+research/data/snapshots/2026-12-19/statements/CVX_balance_sheet.parquet,7647,application/octet-stream,.parquet,research_snapshot,ignored,111b42d1544c8dad1104eb1f464fc99a,0,
+research/data/snapshots/2026-12-19/statements/CVX_cashflow.parquet,7040,application/octet-stream,.parquet,research_snapshot,ignored,c8e215efc884f64a27ec01531e430510,0,
+research/data/snapshots/2026-12-19/statements/CVX_financials.parquet,5287,application/octet-stream,.parquet,research_snapshot,ignored,96a9cd4daacc09a27cb53cf738bd9893,0,
+research/data/snapshots/2026-12-19/statements/DE_balance_sheet.parquet,8015,application/octet-stream,.parquet,research_snapshot,ignored,dc2bff0467e4622f5cd13b5ce58107f8,0,
+research/data/snapshots/2026-12-19/statements/DE_cashflow.parquet,6086,application/octet-stream,.parquet,research_snapshot,ignored,1de1d4699c91408e41786db2b71b0fa7,0,
+research/data/snapshots/2026-12-19/statements/DE_financials.parquet,5831,application/octet-stream,.parquet,research_snapshot,ignored,acb59d90b2fa7282a0cf40d34b0e9050,0,
+research/data/snapshots/2026-12-19/statements/DIS_balance_sheet.parquet,7625,application/octet-stream,.parquet,research_snapshot,ignored,f9db3a3184d455dbef779590cc0a30db,0,
+research/data/snapshots/2026-12-19/statements/DIS_cashflow.parquet,6919,application/octet-stream,.parquet,research_snapshot,ignored,42312d3408f9e6516a580ea39947a744,0,
+research/data/snapshots/2026-12-19/statements/DIS_financials.parquet,6271,application/octet-stream,.parquet,research_snapshot,ignored,e77dfaf0d8fbcec8e8e5c34b955d3405,0,
+research/data/snapshots/2026-12-19/statements/GE_balance_sheet.parquet,8435,application/octet-stream,.parquet,research_snapshot,ignored,f2c7b740e5925708d71c0718e0a87950,0,
+research/data/snapshots/2026-12-19/statements/GE_cashflow.parquet,7049,application/octet-stream,.parquet,research_snapshot,ignored,6078f0781221cc77e7dfd32c041c9284,0,
+research/data/snapshots/2026-12-19/statements/GE_financials.parquet,6480,application/octet-stream,.parquet,research_snapshot,ignored,7a446af94c842f9acb9e5d637382d752,0,
+research/data/snapshots/2026-12-19/statements/GOOGL_balance_sheet.parquet,7466,application/octet-stream,.parquet,research_snapshot,ignored,9ca6bdbe28daaacdc9cb44a7eea8738a,0,
+research/data/snapshots/2026-12-19/statements/GOOGL_cashflow.parquet,6583,application/octet-stream,.parquet,research_snapshot,ignored,a92311c40f269e0539ab9ef53b07bd5d,0,
+research/data/snapshots/2026-12-19/statements/GOOGL_financials.parquet,5553,application/octet-stream,.parquet,research_snapshot,ignored,d1b27bbc99544c25ded494760f11d217,0,
+research/data/snapshots/2026-12-19/statements/GS_balance_sheet.parquet,7258,application/octet-stream,.parquet,research_snapshot,ignored,ce9f1b2d42e4c2a7ba2a3cb630cb7f77,0,
+research/data/snapshots/2026-12-19/statements/GS_cashflow.parquet,6422,application/octet-stream,.parquet,research_snapshot,ignored,980829fb90c39c46e81b2124945ef1e8,0,
+research/data/snapshots/2026-12-19/statements/GS_financials.parquet,5597,application/octet-stream,.parquet,research_snapshot,ignored,fe61f450d927393ab225d245f1ac6e28,0,
+research/data/snapshots/2026-12-19/statements/HD_balance_sheet.parquet,7922,application/octet-stream,.parquet,research_snapshot,ignored,a598dfc869e0c9afd5b817f92a0fbca7,0,
+research/data/snapshots/2026-12-19/statements/HD_cashflow.parquet,7028,application/octet-stream,.parquet,research_snapshot,ignored,a29e23d71e80af28730d4ecd297688e9,0,
+research/data/snapshots/2026-12-19/statements/HD_financials.parquet,6366,application/octet-stream,.parquet,research_snapshot,ignored,9f7e2b180ee9ad0e5cfeb67616fa6183,0,
+research/data/snapshots/2026-12-19/statements/HON_balance_sheet.parquet,8251,application/octet-stream,.parquet,research_snapshot,ignored,6de715162ae3a5191ffa61acc9daee70,0,
+research/data/snapshots/2026-12-19/statements/HON_cashflow.parquet,7231,application/octet-stream,.parquet,research_snapshot,ignored,c6229770cbe87ce9023e4becc35663a6,0,
+research/data/snapshots/2026-12-19/statements/HON_financials.parquet,6449,application/octet-stream,.parquet,research_snapshot,ignored,9a9b2d95239d0c31c47a3db00e9d964e,0,
+research/data/snapshots/2026-12-19/statements/IBM_balance_sheet.parquet,8517,application/octet-stream,.parquet,research_snapshot,ignored,3fee0fba997619706f72db42ab52c14a,0,
+research/data/snapshots/2026-12-19/statements/IBM_cashflow.parquet,6923,application/octet-stream,.parquet,research_snapshot,ignored,9de134650710b6bbce7c5962d0378aa1,0,
+research/data/snapshots/2026-12-19/statements/IBM_financials.parquet,6614,application/octet-stream,.parquet,research_snapshot,ignored,d14d55c4180c9494502a1173d16c0ad4,0,
+research/data/snapshots/2026-12-19/statements/INTC_balance_sheet.parquet,7499,application/octet-stream,.parquet,research_snapshot,ignored,cadb440af3af7bff7575604442c2d097,0,
+research/data/snapshots/2026-12-19/statements/INTC_cashflow.parquet,6911,application/octet-stream,.parquet,research_snapshot,ignored,130aa1f00089ddbe8e8fd6ef3cd4962e,0,
+research/data/snapshots/2026-12-19/statements/INTC_financials.parquet,5641,application/octet-stream,.parquet,research_snapshot,ignored,2e2171536d92a9d23558ad2312604bdc,0,
+research/data/snapshots/2026-12-19/statements/JNJ_balance_sheet.parquet,8182,application/octet-stream,.parquet,research_snapshot,ignored,3ef8312b61e647c312329fb0329cabf5,0,
+research/data/snapshots/2026-12-19/statements/JNJ_cashflow.parquet,6726,application/octet-stream,.parquet,research_snapshot,ignored,0c38eba31ebc0166ed685aa2d8608196,0,
+research/data/snapshots/2026-12-19/statements/JNJ_financials.parquet,6771,application/octet-stream,.parquet,research_snapshot,ignored,a7cae086832b67e3e23f65c598081339,0,
+research/data/snapshots/2026-12-19/statements/JPM_balance_sheet.parquet,6506,application/octet-stream,.parquet,research_snapshot,ignored,29e737393fe248243af1537b52c6db41,0,
+research/data/snapshots/2026-12-19/statements/JPM_cashflow.parquet,7013,application/octet-stream,.parquet,research_snapshot,ignored,3a54e1a001f83d573f8c1b461fd0dbd8,0,
+research/data/snapshots/2026-12-19/statements/JPM_financials.parquet,5933,application/octet-stream,.parquet,research_snapshot,ignored,9375fd4fab33781b4aa78a5555534f72,0,
+research/data/snapshots/2026-12-19/statements/KO_balance_sheet.parquet,7940,application/octet-stream,.parquet,research_snapshot,ignored,fa28a065b20b8a3c0748996d218f3154,0,
+research/data/snapshots/2026-12-19/statements/KO_cashflow.parquet,6159,application/octet-stream,.parquet,research_snapshot,ignored,95238bca541d8ae496b10014c5b3da05,0,
+research/data/snapshots/2026-12-19/statements/KO_financials.parquet,6628,application/octet-stream,.parquet,research_snapshot,ignored,d3935c0c00fe93d21b2052279a6820fa,0,
+research/data/snapshots/2026-12-19/statements/LLY_balance_sheet.parquet,8118,application/octet-stream,.parquet,research_snapshot,ignored,4ca8cd8b7bae8277cae54f0f921649d4,0,
+research/data/snapshots/2026-12-19/statements/LLY_cashflow.parquet,6615,application/octet-stream,.parquet,research_snapshot,ignored,e54746ff933f1516bdbc46bc2ea2f548,0,
+research/data/snapshots/2026-12-19/statements/LLY_financials.parquet,6194,application/octet-stream,.parquet,research_snapshot,ignored,26e04bdf7fe1008cc8b2ef6043fa5111,0,
+research/data/snapshots/2026-12-19/statements/MA_balance_sheet.parquet,7333,application/octet-stream,.parquet,research_snapshot,ignored,d001a9d91ba06e504770a130f3b7d21f,0,
+research/data/snapshots/2026-12-19/statements/MA_cashflow.parquet,6210,application/octet-stream,.parquet,research_snapshot,ignored,271330a22f893ff2a81d7072e02898a7,0,
+research/data/snapshots/2026-12-19/statements/MA_financials.parquet,5529,application/octet-stream,.parquet,research_snapshot,ignored,e3b61b84380dc8567de3e9d817d41d3f,0,
+research/data/snapshots/2026-12-19/statements/MCD_balance_sheet.parquet,7299,application/octet-stream,.parquet,research_snapshot,ignored,ed0c6df765965890ae679e4c9c754189,0,
+research/data/snapshots/2026-12-19/statements/MCD_cashflow.parquet,6668,application/octet-stream,.parquet,research_snapshot,ignored,4fb361abfe4df33b69a43c875a7437f7,0,
+research/data/snapshots/2026-12-19/statements/MCD_financials.parquet,5752,application/octet-stream,.parquet,research_snapshot,ignored,1218dffdbc9d7b022a26be2af2f5395c,0,
+research/data/snapshots/2026-12-19/statements/META_balance_sheet.parquet,7378,application/octet-stream,.parquet,research_snapshot,ignored,5a0b734f193861f1c6fb2fa3551a9827,0,
+research/data/snapshots/2026-12-19/statements/META_cashflow.parquet,6722,application/octet-stream,.parquet,research_snapshot,ignored,24204056feb653cd3d9f7ddbab2acba8,0,
+research/data/snapshots/2026-12-19/statements/META_financials.parquet,6115,application/octet-stream,.parquet,research_snapshot,ignored,e4dfc51369ca0d7aebd6d0cbdfef0487,0,
+research/data/snapshots/2026-12-19/statements/MRK_balance_sheet.parquet,7370,application/octet-stream,.parquet,research_snapshot,ignored,7ad770acdf91a33eb00bd61f70eea94c,0,
+research/data/snapshots/2026-12-19/statements/MRK_cashflow.parquet,6861,application/octet-stream,.parquet,research_snapshot,ignored,5ec4dbe37dd547e3230cfa989b74e6d8,0,
+research/data/snapshots/2026-12-19/statements/MRK_financials.parquet,6124,application/octet-stream,.parquet,research_snapshot,ignored,8e1f5482365551d914bb1a930aca1643,0,
+research/data/snapshots/2026-12-19/statements/MSFT_balance_sheet.parquet,8376,application/octet-stream,.parquet,research_snapshot,ignored,eb3bbefa130f5fdb8d3689634ef0bebf,0,
+research/data/snapshots/2026-12-19/statements/MSFT_cashflow.parquet,7247,application/octet-stream,.parquet,research_snapshot,ignored,20ac0e6b96f6f1e38a59d5ed0a09d433,0,
+research/data/snapshots/2026-12-19/statements/MSFT_financials.parquet,5942,application/octet-stream,.parquet,research_snapshot,ignored,fe140a568f3d6567396e8863e7b57060,0,
+research/data/snapshots/2026-12-19/statements/MU_balance_sheet.parquet,7707,application/octet-stream,.parquet,research_snapshot,ignored,d88a337adf15c51e1271b818c17e5439,0,
+research/data/snapshots/2026-12-19/statements/MU_cashflow.parquet,6360,application/octet-stream,.parquet,research_snapshot,ignored,4792c09efe794dfc952f446a57b7544f,0,
+research/data/snapshots/2026-12-19/statements/MU_financials.parquet,6259,application/octet-stream,.parquet,research_snapshot,ignored,b3f1bb846cceb38b7daf36e13db59250,0,
+research/data/snapshots/2026-12-19/statements/NFLX_balance_sheet.parquet,7070,application/octet-stream,.parquet,research_snapshot,ignored,62dd491672c730c6df92a301c5859428,0,
+research/data/snapshots/2026-12-19/statements/NFLX_cashflow.parquet,6473,application/octet-stream,.parquet,research_snapshot,ignored,23d852df731e63893c3822fbdd62ba7c,0,
+research/data/snapshots/2026-12-19/statements/NFLX_financials.parquet,5879,application/octet-stream,.parquet,research_snapshot,ignored,13d273e280cffe889ec9f1fa554be059,0,
+research/data/snapshots/2026-12-19/statements/NKE_balance_sheet.parquet,7573,application/octet-stream,.parquet,research_snapshot,ignored,89aa3f8e8242a387f4f92e5fc3425421,0,
+research/data/snapshots/2026-12-19/statements/NKE_cashflow.parquet,6452,application/octet-stream,.parquet,research_snapshot,ignored,3c25bb46b4382f5e9eba70c922f7db53,0,
+research/data/snapshots/2026-12-19/statements/NKE_financials.parquet,5693,application/octet-stream,.parquet,research_snapshot,ignored,41ec348c893e079be6d98b41bc96c81d,0,
+research/data/snapshots/2026-12-19/statements/NVDA_balance_sheet.parquet,8167,application/octet-stream,.parquet,research_snapshot,ignored,520bbadbc7774ed538a8112fc0e01944,0,
+research/data/snapshots/2026-12-19/statements/NVDA_cashflow.parquet,7084,application/octet-stream,.parquet,research_snapshot,ignored,e870c6de0957021eb59f0b8c4ab2590b,0,
+research/data/snapshots/2026-12-19/statements/NVDA_financials.parquet,6422,application/octet-stream,.parquet,research_snapshot,ignored,9e641c4e8bf2bb209f2ae4ea9117e87c,0,
+research/data/snapshots/2026-12-19/statements/ORCL_balance_sheet.parquet,7334,application/octet-stream,.parquet,research_snapshot,ignored,d3fd968fca123879e10391b52c5f57b1,0,
+research/data/snapshots/2026-12-19/statements/ORCL_cashflow.parquet,6716,application/octet-stream,.parquet,research_snapshot,ignored,477029085218c11fc16f2eb547b91b7c,0,
+research/data/snapshots/2026-12-19/statements/ORCL_financials.parquet,6553,application/octet-stream,.parquet,research_snapshot,ignored,131bc7a54027255ab257818c93883408,0,
+research/data/snapshots/2026-12-19/statements/PEP_balance_sheet.parquet,8029,application/octet-stream,.parquet,research_snapshot,ignored,d829babc3e96f2c553c91bc9f8527b57,0,
+research/data/snapshots/2026-12-19/statements/PEP_cashflow.parquet,6979,application/octet-stream,.parquet,research_snapshot,ignored,53075e1696c1b7c4f9b8335c15fa0e57,0,
+research/data/snapshots/2026-12-19/statements/PEP_financials.parquet,6007,application/octet-stream,.parquet,research_snapshot,ignored,fdf027d8afb1b6d03f4e9391d8fd10d1,0,
+research/data/snapshots/2026-12-19/statements/PFE_balance_sheet.parquet,8425,application/octet-stream,.parquet,research_snapshot,ignored,825dc3090d2a5b01b89326e93378acb1,0,
+research/data/snapshots/2026-12-19/statements/PFE_cashflow.parquet,6834,application/octet-stream,.parquet,research_snapshot,ignored,d540c2481192404e6e67e497d37f3cf0,0,
+research/data/snapshots/2026-12-19/statements/PFE_financials.parquet,6558,application/octet-stream,.parquet,research_snapshot,ignored,8289aa6934a1f9ddb6f7d5da1ea2b41a,0,
+research/data/snapshots/2026-12-19/statements/PG_balance_sheet.parquet,8519,application/octet-stream,.parquet,research_snapshot,ignored,f7f1aa2d3a5203e0ed92b561af1d5783,0,
+research/data/snapshots/2026-12-19/statements/PG_cashflow.parquet,7110,application/octet-stream,.parquet,research_snapshot,ignored,2d9c7919610a6eede4d9551940c3c5d4,0,
+research/data/snapshots/2026-12-19/statements/PG_financials.parquet,5855,application/octet-stream,.parquet,research_snapshot,ignored,e9aceb768c0e40d819ba0676ae6ec91d,0,
+research/data/snapshots/2026-12-19/statements/QCOM_balance_sheet.parquet,7344,application/octet-stream,.parquet,research_snapshot,ignored,f53ea701d45c4390c0bad2d9eb043fcf,0,
+research/data/snapshots/2026-12-19/statements/QCOM_cashflow.parquet,6899,application/octet-stream,.parquet,research_snapshot,ignored,f1bf3fe8f88ef342585404c5ab770ff8,0,
+research/data/snapshots/2026-12-19/statements/QCOM_financials.parquet,6160,application/octet-stream,.parquet,research_snapshot,ignored,11abcd3d832a788a5b550aeee85390af,0,
+research/data/snapshots/2026-12-19/statements/TSLA_balance_sheet.parquet,7830,application/octet-stream,.parquet,research_snapshot,ignored,de4084e0ccc0abc7b78cd318dbe55c47,0,
+research/data/snapshots/2026-12-19/statements/TSLA_cashflow.parquet,6687,application/octet-stream,.parquet,research_snapshot,ignored,71ce58e5d82f908dd38a31eb1bbd66a8,0,
+research/data/snapshots/2026-12-19/statements/TSLA_financials.parquet,6207,application/octet-stream,.parquet,research_snapshot,ignored,418d0f7857e4d2fcf15b5070a15e6e55,0,
+research/data/snapshots/2026-12-19/statements/TXN_balance_sheet.parquet,7647,application/octet-stream,.parquet,research_snapshot,ignored,4f3d6cd77fa23f3baccb5d58f26078d1,0,
+research/data/snapshots/2026-12-19/statements/TXN_cashflow.parquet,6530,application/octet-stream,.parquet,research_snapshot,ignored,578e32b8c3392d31ebf87cb46ed6f120,0,
+research/data/snapshots/2026-12-19/statements/TXN_financials.parquet,6143,application/octet-stream,.parquet,research_snapshot,ignored,7c6bb42ced86e915814f7e32137d9eab,0,
+research/data/snapshots/2026-12-19/statements/T_balance_sheet.parquet,8316,application/octet-stream,.parquet,research_snapshot,ignored,85527f9cf36655bd457736132c85b75e,0,
+research/data/snapshots/2026-12-19/statements/T_cashflow.parquet,7183,application/octet-stream,.parquet,research_snapshot,ignored,e9a46105090e73ea657789a33b81e8dc,0,
+research/data/snapshots/2026-12-19/statements/T_financials.parquet,6376,application/octet-stream,.parquet,research_snapshot,ignored,c6dd9868c02832dcb23995e5146c2412,0,
+research/data/snapshots/2026-12-19/statements/UNH_balance_sheet.parquet,7048,application/octet-stream,.parquet,research_snapshot,ignored,dbffe88c07b57ef8eede8e97f4120136,0,
+research/data/snapshots/2026-12-19/statements/UNH_cashflow.parquet,6658,application/octet-stream,.parquet,research_snapshot,ignored,b94ede86a7c5393f43b41afeb70e2078,0,
+research/data/snapshots/2026-12-19/statements/UNH_financials.parquet,5874,application/octet-stream,.parquet,research_snapshot,ignored,8802a720bf11c4fadb716530c2c4ae3e,0,
+research/data/snapshots/2026-12-19/statements/VZ_balance_sheet.parquet,7402,application/octet-stream,.parquet,research_snapshot,ignored,6924c9349951bc7bee20f709dbff1853,0,
+research/data/snapshots/2026-12-19/statements/VZ_cashflow.parquet,6609,application/octet-stream,.parquet,research_snapshot,ignored,8031939e4bbdc9b2ef99e01190cb2ec4,0,
+research/data/snapshots/2026-12-19/statements/VZ_financials.parquet,5575,application/octet-stream,.parquet,research_snapshot,ignored,5daf017a8b8d8dcce441278510d52c24,0,
+research/data/snapshots/2026-12-19/statements/V_balance_sheet.parquet,7482,application/octet-stream,.parquet,research_snapshot,ignored,8b36a725f57da60723858cdc18a0299d,0,
+research/data/snapshots/2026-12-19/statements/V_cashflow.parquet,6649,application/octet-stream,.parquet,research_snapshot,ignored,6dbe8dc700a33d513591ca0eeaab8b48,0,
+research/data/snapshots/2026-12-19/statements/V_financials.parquet,5537,application/octet-stream,.parquet,research_snapshot,ignored,fa3b19ac1059b101523cbddb4d978e4b,0,
+research/data/snapshots/2026-12-19/statements/WFC_balance_sheet.parquet,7127,application/octet-stream,.parquet,research_snapshot,ignored,782fbac2663cb4dcd356c9eaf0b0ae68,0,
+research/data/snapshots/2026-12-19/statements/WFC_cashflow.parquet,6340,application/octet-stream,.parquet,research_snapshot,ignored,b27b05a1b45a3428fc83954312c1c1a4,0,
+research/data/snapshots/2026-12-19/statements/WFC_financials.parquet,6077,application/octet-stream,.parquet,research_snapshot,ignored,aa55f6853bde45957542f65ca69d3d0c,0,
+research/data/snapshots/2026-12-19/statements/WMT_balance_sheet.parquet,7332,application/octet-stream,.parquet,research_snapshot,ignored,0fcf17132fde4ed5d75c9594bdbad86e,0,
+research/data/snapshots/2026-12-19/statements/WMT_cashflow.parquet,6641,application/octet-stream,.parquet,research_snapshot,ignored,38d44e846f8de18026495188de1d9dbe,0,
+research/data/snapshots/2026-12-19/statements/WMT_financials.parquet,5875,application/octet-stream,.parquet,research_snapshot,ignored,34554c36ff5d90563f04665dd5cff802,0,
+research/data/snapshots/2026-12-19/statements/XOM_balance_sheet.parquet,7458,application/octet-stream,.parquet,research_snapshot,ignored,16418349ca09f63c84842d8edc035f8d,0,
+research/data/snapshots/2026-12-19/statements/XOM_cashflow.parquet,7063,application/octet-stream,.parquet,research_snapshot,ignored,4952c23ed0217a486ff858d348d67880,0,
+research/data/snapshots/2026-12-19/statements/XOM_financials.parquet,6433,application/octet-stream,.parquet,research_snapshot,ignored,05ff36ff18fc618a9ca73218545fd637,0,
+research/docs/databank_guide.md,9334,text/plain,.md,research_docs,tracked,2180b5f62026261b7214ce03e0a5a99c,4,ARCHITECTURE.md; docs/audit_progress.md; research/README.md; research/notebooks/00_databank_tour.ipynb
+research/docs/features_status_generated.md,30134,text/plain,.md,research_docs,tracked,31bf68d004227d47b4e28107f4c4a09b,1,scripts/render_features.py
+research/docs/ibkr_guide.md,9576,text/x-script.python,.md,research_docs,tracked,03886c3acb7603482f941c79db77ffa3,4,ARCHITECTURE.md; docs/audit_progress.md; research/README.md; research/notebooks/ibkr_connect.ipynb
+research/models/README.md,1662,text/plain,.md,research_models,tracked,dd94fb049348b10b8cce450305579cea,1,research/results_before/run_manifest.json
+research/models/phase1_attribution_2026-12-19.md,1380,text/plain,.md,research_models,tracked,a34600e2fa451e652d047c20becc79da,0,
+research/models/phase3_risk_engine_2026-12-19.md,1531,text/plain,.md,research_models,tracked,d37ecb707aed536c367c4c087a4206c5,0,
+research/models/phase5_construction_2026-12-19.md,1643,text/plain,.md,research_models,tracked,c3710be826f275db486e031104c3bafc,5,docs/CHANGELOG.md; research/models/README.md; research/results/phase5_construction_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/run_manifest.json
+research/models/phase5_reference_weights_2026-12-19_v1.parquet,2186,application/octet-stream,.parquet,research_models,tracked,97a8ea9c400c79182c15e1d08cc2903f,3,research/results/phase5_construction_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/run_manifest.json
+research/models/phase6_advanced_2026-12-19.md,1785,text/plain,.md,research_models,tracked,080a9eb5ffb6efc93467d4f88ec234a0,0,
+research/notebooks/00_databank_tour.ipynb,5190,application/json,.ipynb,research_notebooks,tracked,c5f7560c8913dc11b4dbf998415edd08,5,ARCHITECTURE.md; PLAN.md; research/README.md; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb
+research/notebooks/01_portfolio_data.ipynb,20509,application/json,.ipynb,research_notebooks,tracked,613229b2d002b660908bb6c1f36462a0,6,ARCHITECTURE.md; PLAN.md; research/README.md; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/01_portfolio_overview_lab.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb
+research/notebooks/Portfolio-Copy1.ipynb,1673995,text/plain,.ipynb,research_notebooks,tracked,1083f6ddd7da58d19224a0cf31d68f3f,0,
+research/notebooks/Portfolio-Research.ipynb,1713910,text/plain,.ipynb,research_notebooks,tracked,608e61c6ff115c6c49ed087e964e3b78,8,Quant_Research_Stack_Audit.md; SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/FINAL_REPORT.md; research/README.md; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/05_construction_lab.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb
+research/notebooks/Portfolio.ipynb,1673995,text/plain,.ipynb,research_notebooks,tracked,1083f6ddd7da58d19224a0cf31d68f3f,3,frontend/css/tokens.css; frontend/js/palette.js; research/notebooks/_backup_before_audit/05_construction_lab.ipynb
+research/notebooks/Quant-Research-Stack.ipynb,433388,application/json,.ipynb,research_notebooks,tracked,f6fc0edbea84d8a14b670178328378ba,12,features_status.yaml; logs/run_all.log; logs/task6_run_all.log; opencode_fix_prompt.md; research/docs/features_status_generated.md; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json; scripts/check_consistency.py
+research/notebooks/Untitled.ipynb,64125,application/json,.ipynb,research_notebooks,tracked,e19af15bba53ff003fc0690bf2d3913c,0,
+research/notebooks/_template_model.ipynb,3092,application/json,.ipynb,research_notebooks,tracked,70675287bb9cccaf2bb10259ecb3f72c,4,ARCHITECTURE.md; research/README.md; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb
+research/notebooks/ibkr_connect.ipynb,28192,application/json,.ipynb,research_notebooks,tracked,7e6e93f0e5683b7f5b85a00cfb175868,4,research/README.md; research/docs/ibkr_guide.md; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb
+research/notebooks/Phases/01_portfolio_overview_lab.ipynb,823848,application/json,.ipynb,research_labs,tracked,355c5c80548fe2e492c1cdde666cf265,12,features_status.yaml; logs/run_all.log; logs/task6_run_all.log; research/docs/features_status_generated.md; research/models/phase1_attribution_2026-12-19.md; research/notebooks/Quant-Research-Stack.ipynb; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json
+research/notebooks/Phases/01_portfolio_overview_lab.md,7185,text/plain,.md,research_labs,tracked,0353b51257dcc7f1969073d61bac97f4,5,docs/AUDIT_RESOLUTION.md; docs/FINAL_REPORT.md; docs/build_docs.py; docs/build_numbers.py; research/notebooks/Phases/README.md
+research/notebooks/Phases/02_analytics_lab.ipynb,1267671,text/plain,.ipynb,research_labs,tracked,034a0a511be801c781e446fa16a53584,13,backend/app/analytics.py; features_status.yaml; logs/run_all.log; logs/task6_run_all.log; research/docs/features_status_generated.md; research/notebooks/Phases/README.md; research/notebooks/Quant-Research-Stack.ipynb; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json
+research/notebooks/Phases/02_analytics_lab.md,6451,text/plain,.md,research_labs,tracked,545b4ce0917ad7b67a23497d6cddf335,5,docs/AUDIT_RESOLUTION.md; docs/FINAL_REPORT.md; docs/build_docs.py; docs/build_numbers_phase2.py; research/notebooks/Phases/README.md
+research/notebooks/Phases/03_risk_lab.ipynb,1261214,text/plain,.ipynb,research_labs,tracked,be4c82ce5f0afe0e4c04eec645c8857a,14,backend/app/risk.py; features_status.yaml; logs/phase3_task1.log; logs/run_all.log; logs/task6_run_all.log; research/docs/features_status_generated.md; research/models/phase3_risk_engine_2026-12-19.md; research/notebooks/Quant-Research-Stack.ipynb; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json
+research/notebooks/Phases/03_risk_lab.md,12024,text/plain,.md,research_labs,tracked,1802f507b0653737f562b0835b1f0f30,4,docs/FINAL_REPORT.md; docs/build_docs.py; docs/build_numbers_phase3.py; research/notebooks/Phases/README.md
+research/notebooks/Phases/04_fundamentals_lab.ipynb,542289,application/json,.ipynb,research_labs,tracked,7a8d74b02c5a12590506f33155f5a623,8,logs/run_all.log; logs/task6_run_all.log; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json
+research/notebooks/Phases/04_fundamentals_lab.md,6486,text/plain,.md,research_labs,tracked,9c824165ec11add61726ef8daefc3dd6,3,docs/build_docs.py; research/notebooks/Phases/README.md; research/results_before/run_manifest.json
+research/notebooks/Phases/05_construction_lab.ipynb,1551611,text/plain,.ipynb,research_labs,tracked,5e241844b764e4cf32e5a2939fc1f292,15,backend/app/optimizer.py; docs/AUDIT_RESOLUTION.md; features_status.yaml; logs/phase5_task3.log; logs/run_all.log; logs/task6_run_all.log; research/docs/features_status_generated.md; research/models/phase5_construction_2026-12-19.md; research/notebooks/Quant-Research-Stack.ipynb; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json
+research/notebooks/Phases/05_construction_lab.md,13122,text/plain,.md,research_labs,tracked,71bf1f7001457e8cff4fd2159de49c8d,8,docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/build_docs.py; research/notebooks/Phases/README.md; research/results/phase5_construction_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/run_manifest.json
+research/notebooks/Phases/06_advanced_lab.ipynb,1181826,text/plain,.ipynb,research_labs,tracked,6c86af49845b870aadb3337c6fecf510,15,backend/app/advanced.py; features_status.yaml; logs/phase6_followup.log; logs/phase6_task4.log; logs/run_all.log; logs/task6_run_all.log; research/docs/features_status_generated.md; research/models/phase6_advanced_2026-12-19.md; research/notebooks/Quant-Research-Stack.ipynb; research/results/baseline_before.json; research/results/execution_stage0.log; research/results/run_manifest.json; research/results_before/baseline_before.json; research/results_before/execution_stage0.log; research/results_before/run_manifest.json
+research/notebooks/Phases/06_advanced_lab.md,16563,text/plain,.md,research_labs,tracked,4e12fbe2ef5dd7499de19651076e6263,6,docs/AUDIT_RESOLUTION.md; docs/FINAL_REPORT.md; docs/build_docs.py; research/notebooks/Phases/06_advanced_lab.ipynb; research/notebooks/Phases/README.md; research/results_before/run_manifest.json
+research/notebooks/Phases/README.md,3984,text/plain,.md,research_labs,tracked,f289facbe87ae59103b3643e4e5f0451,0,
+research/notebooks/Phases/book.py,11896,text/plain,.py,research_labs,tracked,85f60905cb9b00a1c10bda2961c4091e,5,docs/FINAL_REPORT.md; research/README.md; research/notebooks/Phases/01_portfolio_overview_lab.ipynb; research/notebooks/Phases/README.md; scripts/check_consistency.py
+research/notebooks/Phases/phase_utils.py,17426,text/plain,.py,research_labs,tracked,4402c32d0bea6fc289fb9a884bb12ff7,15,Quant_Research_Stack_Audit.md; SUMMARY.md; config/research_config.yaml; docs/CHANGELOG.md; docs/METHODS.md; docs/recon.md; features_status.yaml; frontend/css/tokens.css; frontend/js/palette.js; opencode_fix_prompt.md; research/README.md; research/docs/features_status_generated.md; research/models/phase1_attribution_2026-12-19.md; research/notebooks/Phases/README.md; research/notebooks/Quant-Research-Stack.ipynb
+research/notebooks/Phases/viz_linkedin.py,9036,text/plain,.py,research_labs,tracked,2288cd211beba0175fa659d4e9b721c8,1,docs/audit_progress.md
+research/notebooks/_backup_before_audit/01_portfolio_overview_lab.ipynb,334607,application/json,.ipynb,research_notebooks_backup,tracked,f24b359b1bda165fc1b513198947bdc4,0,
+research/notebooks/_backup_before_audit/02_analytics_lab.ipynb,418481,application/json,.ipynb,research_notebooks_backup,tracked,7c5798f976d9dbd537ac9704306e21da,0,
+research/notebooks/_backup_before_audit/03_risk_lab.ipynb,617130,application/json,.ipynb,research_notebooks_backup,tracked,847af2407520f48e01744d1e6e67ff09,0,
+research/notebooks/_backup_before_audit/04_fundamentals_lab.ipynb,231948,application/json,.ipynb,research_notebooks_backup,tracked,7a4451e5bd69ac3744a9e15a3ee2acc5,0,
+research/notebooks/_backup_before_audit/05_construction_lab.ipynb,417340,application/json,.ipynb,research_notebooks_backup,tracked,5b881ea48182c01f8a277c1202e9bf8d,0,
+research/notebooks/_backup_before_audit/06_advanced_lab.ipynb,408689,application/json,.ipynb,research_notebooks_backup,tracked,4a3ca88931a9db50e2e03ec11c011294,0,
+research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb,180950,application/json,.ipynb,research_notebooks_backup,tracked,49f5373a80076e79d1358c147d22c2c8,0,
+research/results/baseline_before.json,7628,application/json,.json,research_results,tracked,3f3879e87e47d326cc533d143fe754be,0,
+research/results/consistency_report.json,101,application/json,.json,research_results,tracked,01c8d7770bf9c4ad740047c0d1aece3b,6,Makefile; SUMMARY.md; docs/FINAL_REPORT.md; research/FIX_REPORT.md; research/results_before/run_manifest.json; scripts/check_consistency.py
+research/results/execution_stage0.log,3840,text/plain,.log,research_results,tracked,eec9cbc68f16a890614748efc1163974,0,
+research/results/phase1_overview_metrics.json,53300,application/json,.json,research_results,tracked,165c51a2a31118176817e383f3ed6cd1,2,docs/AUDIT_RESOLUTION.md; docs/build_numbers.py
+research/results/phase2_analytics_metrics.json,25898,application/json,.json,research_results,tracked,6c2f92296f22885b36c03f7b9862589f,2,docs/AUDIT_RESOLUTION.md; docs/build_numbers_phase2.py
+research/results/phase3_risk_metrics.json,55405,application/json,.json,research_results,tracked,f6a74ce487c04d0c0fee62b7e01d849d,2,docs/FINAL_REPORT.md; docs/build_numbers_phase3.py
+research/results/phase4_fundamentals_metrics.json,414046,application/json,.json,research_results,tracked,87a9c0327db16f47b68ff08fb93d07ed,4,SUMMARY.md; docs/AUDIT_RESOLUTION.md; research/notebooks/Phases/04_fundamentals_lab.ipynb; research/results_before/run_manifest.json
+research/results/phase5_construction_metrics.json,200064,application/json,.json,research_results,tracked,72b302a7d3cfb7dc6d2924c81afc0b8b,4,SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/FINAL_REPORT.md; research/results_before/run_manifest.json
+research/results/phase6_advanced_metrics.json,166183,application/json,.json,research_results,tracked,3f6ef11fc0a27d014576d773def14bbe,9,SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/audit_progress.md; research/config/advanced_config.json; research/notebooks/Phases/06_advanced_lab.ipynb; research/results/phase5_construction_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/phase6_advanced_metrics.json; research/results_before/run_manifest.json
+research/results/phase6_bayes_cov.parquet,4037,application/octet-stream,.parquet,research_results,tracked,83b4bdf1537b04e289ad8cfe53f20a38,7,research/config/advanced_config.json; research/notebooks/Phases/06_advanced_lab.ipynb; research/results/phase5_construction_metrics.json; research/results/phase6_advanced_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/phase6_advanced_metrics.json; research/results_before/run_manifest.json
+research/results/phase6_bayes_means.parquet,7984,application/octet-stream,.parquet,research_results,tracked,35cecdf2282df12c0fabea267fbc33d7,7,research/config/advanced_config.json; research/notebooks/Phases/06_advanced_lab.ipynb; research/results/phase5_construction_metrics.json; research/results/phase6_advanced_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/phase6_advanced_metrics.json; research/results_before/run_manifest.json
+research/results/phase6_hierarchical_bayes_means.json,3678,application/json,.json,research_results,tracked,b613fe884828896743ed5352d13c87b8,6,research/config/advanced_config.json; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/Phases/06_advanced_lab.ipynb; research/results/phase6_advanced_metrics.json; research/results_before/phase6_advanced_metrics.json; research/results_before/run_manifest.json
+research/results/phase6_regime_cov.parquet,4816,application/octet-stream,.parquet,research_results,tracked,0e6b8d42933ee335aaf3e635a3e0d17b,8,research/FIX_REPORT.md; research/config/advanced_config.json; research/notebooks/Phases/06_advanced_lab.ipynb; research/results/phase5_construction_metrics.json; research/results/phase6_advanced_metrics.json; research/results_before/phase5_construction_metrics.json; research/results_before/phase6_advanced_metrics.json; research/results_before/run_manifest.json
+research/results/run_manifest.json,9071,application/json,.json,research_results,tracked,f0c55d2419a5052c3ac6836b3aee8204,9,SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/audit_progress.md; logs/run_all.log; logs/task6_run_all.log; research/notebooks/Quant-Research-Stack.ipynb; research/results_before/run_manifest.json
+research/results/verification_phase1_stage2.json,1001,application/json,.json,research_results,tracked,7bbb9ea84faccc1ebbd428264ec2a5a8,0,
+research/results/verification_phase2_stage3.json,2491,application/json,.json,research_results,tracked,b220ef6deab7d513931b7f9f59937ebc,0,
+research/results/verification_phase3_stage4.json,2412,application/json,.json,research_results,tracked,e7a1cb99d34c8b51c5a82e4a1c356d8c,0,
+research/results/verification_stage1.json,1609,application/json,.json,research_results,tracked,02e1b256fe3e0f75dfe0b2c06cadce26,0,
+research/results/verification_stage2.json,1014,application/json,.json,research_results,tracked,78e34c7024a10a0554014fd9385514ac,0,
+research/results/verification_stage3.json,1421,application/json,.json,research_results,tracked,fb189b9b01c14aa87ebe19ce405e4035,0,
+research/results/verification_stage4.json,640,application/json,.json,research_results,tracked,f25b2e88191e78719b15d28689f67dc8,0,
+research/results_before/baseline_before.json,7628,application/json,.json,research_results_before,tracked,3f3879e87e47d326cc533d143fe754be,0,
+research/results_before/consistency_report.json,101,application/json,.json,research_results_before,tracked,68adafd71bd377107afbb1b177f1ddeb,0,
+research/results_before/execution_stage0.log,3840,text/plain,.log,research_results_before,tracked,eec9cbc68f16a890614748efc1163974,0,
+research/results_before/phase1_overview_metrics.json,53463,application/json,.json,research_results_before,tracked,ec14507979e493888758d568c3053c71,0,
+research/results_before/phase2_analytics_metrics.json,25898,application/json,.json,research_results_before,tracked,6c2f92296f22885b36c03f7b9862589f,0,
+research/results_before/phase3_risk_metrics.json,55487,application/json,.json,research_results_before,tracked,bbae9a1c7524c71a467e3ffe7e2d26ad,0,
+research/results_before/phase4_fundamentals_metrics.json,414046,application/json,.json,research_results_before,tracked,87a9c0327db16f47b68ff08fb93d07ed,0,
+research/results_before/phase5_construction_metrics.json,209265,application/json,.json,research_results_before,tracked,4c8d4524c17394f2c4f20affbe8e71cb,0,
+research/results_before/phase6_advanced_metrics.json,132865,application/json,.json,research_results_before,tracked,3f8df12e06d3c0fed370342656d719e6,0,
+research/results_before/phase6_bayes_cov.parquet,4037,application/octet-stream,.parquet,research_results_before,tracked,83b4bdf1537b04e289ad8cfe53f20a38,0,
+research/results_before/phase6_bayes_means.parquet,7984,application/octet-stream,.parquet,research_results_before,tracked,35cecdf2282df12c0fabea267fbc33d7,0,
+research/results_before/phase6_hierarchical_bayes_means.json,3678,application/json,.json,research_results_before,tracked,b613fe884828896743ed5352d13c87b8,0,
+research/results_before/phase6_regime_cov.parquet,4816,application/octet-stream,.parquet,research_results_before,tracked,87de14690061f6b02f260b6e9ca36ce5,0,
+research/results_before/run_manifest.json,10898,application/json,.json,research_results_before,tracked,5d0950026c095ad949f179d6b9e7faec,0,
+research/results_before/verification_phase1_stage2.json,1001,application/json,.json,research_results_before,tracked,7bbb9ea84faccc1ebbd428264ec2a5a8,0,
+research/results_before/verification_phase2_stage3.json,2491,application/json,.json,research_results_before,tracked,b220ef6deab7d513931b7f9f59937ebc,0,
+research/results_before/verification_phase3_stage4.json,2412,application/json,.json,research_results_before,tracked,e7a1cb99d34c8b51c5a82e4a1c356d8c,0,
+research/results_before/verification_stage1.json,1609,application/json,.json,research_results_before,tracked,02e1b256fe3e0f75dfe0b2c06cadce26,0,
+research/results_before/verification_stage2.json,1014,application/json,.json,research_results_before,tracked,78e34c7024a10a0554014fd9385514ac,0,
+research/results_before/verification_stage3.json,1421,application/json,.json,research_results_before,tracked,fb189b9b01c14aa87ebe19ce405e4035,0,
+research/results_before/verification_stage4.json,640,application/json,.json,research_results_before,tracked,f25b2e88191e78719b15d28689f67dc8,0,
+research/theses/NVDA.md,3916,text/plain,.md,research_theses,tracked,cd4ecbcb444cf9641376b74ed9a3d136,4,research/notebooks/Phases/04_fundamentals_lab.ipynb; research/results/phase4_fundamentals_metrics.json; research/results_before/phase4_fundamentals_metrics.json; research/results_before/run_manifest.json
+research/theses/_TEMPLATE.md,933,text/plain,.md,research_theses,tracked,529ed8772b39b13a6fb9563b8ecd276c,5,PLAN.md; research/notebooks/Phases/04_fundamentals_lab.ipynb; research/notebooks/_backup_before_audit/04_fundamentals_lab.ipynb; research/results/phase4_fundamentals_metrics.json; research/results_before/phase4_fundamentals_metrics.json
+screenshots_ui/analytics.png,1557677,image/png,.png,screenshots_ui,tracked,68efa29d0d875ee2dc797f9c298c4415,0,
+screenshots_ui/construction.png,1133588,image/png,.png,screenshots_ui,tracked,a08a15dad10573cd325ecd192b5bd570,0,
+screenshots_ui/data.png,704206,image/png,.png,screenshots_ui,tracked,8d983e658089514e8a0ad6b5d642cc81,0,
+screenshots_ui/journal.png,342935,image/png,.png,screenshots_ui,tracked,528ae976de6a287b9a62be9de2113a65,0,
+screenshots_ui/overview.png,691013,image/png,.png,screenshots_ui,tracked,3098f173d9891d06508a50512a7d9e4d,0,
+screenshots_ui/portfolio.png,561690,image/png,.png,screenshots_ui,tracked,a145e730aae75b804fcad5cb98be2963,0,
+screenshots_ui/quantlab.png,3531745,image/png,.png,screenshots_ui,tracked,419ec5fb591af101b1945dc432e8c576,0,
+screenshots_ui/research.png,682792,image/png,.png,screenshots_ui,tracked,0e5a508674f23f1c003dc1ed4a72c720,0,
+screenshots_ui/risk.png,1251754,image/png,.png,screenshots_ui,tracked,58875cc4e573cebf9147ea5f035e36fb,0,
+screenshots_ui/settings.png,488142,image/png,.png,screenshots_ui,tracked,b6ae00adae487a392a95c343f89c001b,0,
+scripts/capture_screenshots.py,1419,text/x-script.python,.py,scripts,tracked,a3098a4316aad6202f1860182b6b9ea6,1,docs/audit_progress.md
+scripts/check_consistency.py,17846,text/x-script.python,.py,scripts,tracked,e41bc84bdc1b1ee72cdbc841c0e12ee0,11,Makefile; SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; features_status.yaml; opencode_fix_prompt.md; research/FIX_REPORT.md; research/docs/features_status_generated.md; research/notebooks/Quant-Research-Stack.ipynb; research/results_before/run_manifest.json
+scripts/check_doc_numbers.py,4484,text/x-script.python,.py,scripts,tracked,f7877d7fb5106db24f5361553c72de08,1,docs/FINAL_REPORT.md
+scripts/daily_heartbeat.sh,2189,text/x-shellscript,.sh,scripts,tracked,5a80beb7e7e0f6cb7fbb4dc4809a0553,1,docs/audit_progress.md
+scripts/install_service.sh,677,text/x-shellscript,.sh,scripts,tracked,999913ca1b7cb3db3f2db0d23758979c,3,ARCHITECTURE.md; Makefile; docs/tree_2levels.txt
+scripts/install_tailscale_proxy.sh,833,text/x-shellscript,.sh,scripts,tracked,b6169ee8dbd25854fd868d9f35355fe6,3,ARCHITECTURE.md; Makefile; docs/tree_2levels.txt
+scripts/render_features.py,2807,text/x-script.python,.py,scripts,tracked,b088f5ba6498b4b536c973a0bdc1eba9,4,Makefile; docs/CHANGELOG.md; research/docs/features_status_generated.md; research/results_before/run_manifest.json
+scripts/resolve_ib_host.sh,536,text/x-shellscript,.sh,scripts,tracked,ac9a06286678a865c4120b7569087f21,4,ARCHITECTURE.md; PLAN.md; docs/tree_2levels.txt; research/docs/ibkr_guide.md
+scripts/run_all.py,11747,text/x-script.python,.py,scripts,tracked,cdd8d5e17e9fe6f2673264e582a9c3c9,10,Makefile; SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/CHANGELOG.md; docs/FINAL_REPORT.md; docs/METHODS.md; opencode_fix_prompt.md; research/FIX_REPORT.md; research/notebooks/Quant-Research-Stack.ipynb; research/results_before/run_manifest.json
+scripts/run_dev.sh,478,text/x-shellscript,.sh,scripts,tracked,e7326769977815e8450bfa57839fcc44,6,ARCHITECTURE.md; Makefile; PLAN.md; README.md; docs/build_readme.py; docs/tree_2levels.txt
+scripts/seed_instrument_meta.py,5293,text/x-script.python,.py,scripts,tracked,dbb3707ebf3c7fedb426ae7d792ae88e,0,
+scripts/sync.sh,231,text/x-shellscript,.sh,scripts,tracked,b977cff2fd61868968029e73356bccac,5,ARCHITECTURE.md; Makefile; PLAN.md; docs/tree_2levels.txt; research/docs/ibkr_guide.md
+scripts/tailscale_proxy.sh,822,text/x-shellscript,.sh,scripts,tracked,9c6d673c3b5bc79056ee315d328b8173,2,ARCHITECTURE.md; docs/tree_2levels.txt
+scripts/systemd/portfolio-os.service,270,text/plain,.service,scripts,tracked,43a8795b8b32912f6e49d262cbc1d752,4,ARCHITECTURE.md; PLAN.md; frontend/js/views/settings.js; scripts/install_service.sh
+scripts/systemd/portfolio-tailscale-proxy.service,316,text/plain,.service,scripts,tracked,e044a781a55a5fa9a3e40afc32a086ec,2,ARCHITECTURE.md; scripts/install_tailscale_proxy.sh
+src/__init__.py,34,text/plain,.py,src,tracked,96651b6ef91a4567ea2a1bd17b27fb22,1,docs/tree_2levels.txt
+src/advanced.py,41905,text/plain,.py,src,tracked,c7e67974a266c9a264dc91659faa5323,6,SUMMARY.md; research/models/phase6_advanced_2026-12-19.md; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/Phases/06_advanced_lab.ipynb; research/results_before/run_manifest.json; tests/test_phase6_advanced.py
+src/estimators.py,13414,text/plain,.py,src,tracked,d4b88410c861cf1990d70de42a57c9a6,9,SUMMARY.md; docs/METHODS.md; research/models/phase6_advanced_2026-12-19.md; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/Phases/06_advanced_lab.ipynb; research/results_before/run_manifest.json; src/optimizers.py; tests/test_optimizers.py; tests/test_phase6_advanced.py
+src/factors.py,12492,text/plain,.py,src,tracked,6c5b70801de531d4ebebfe5a132c8f55,4,docs/METHODS.md; research/notebooks/Phases/06_advanced_lab.ipynb; research/results_before/run_manifest.json; tests/test_phase6_advanced.py
+src/forecast_eval.py,35690,text/plain,.py,src,tracked,c7775cccf6722ae65a911fed543b6256,4,research/notebooks/Phases/06_advanced_lab.ipynb; research/results_before/run_manifest.json; src/factors.py; tests/test_phase6_advanced.py
+src/optimizers.py,53898,text/plain,.py,src,tracked,19fcc839d0abe936d82241b0f60c830b,10,SUMMARY.md; docs/AUDIT_RESOLUTION.md; docs/FINAL_REPORT.md; docs/METHODS.md; research/models/phase5_construction_2026-12-19.md; research/notebooks/Phases/05_construction_lab.ipynb; research/results_before/run_manifest.json; src/estimators.py; tests/test_optimizers.py; tests/test_phase5_causal.py
+src/portfolio_engine.py,29085,text/plain,.py,src,tracked,28966bfed9e49162c194f221f836e814,16,Quant_Research_Stack_Audit.md; backend/app/quant.py; docs/recon.md; docs/tree_2levels.txt; features_status.yaml; research/docs/features_status_generated.md; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/Portfolio-Copy1.ipynb; research/notebooks/Portfolio-Research.ipynb; research/notebooks/Portfolio.ipynb; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/05_construction_lab.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb; src/optimizers.py; src/portfolio_pipeline.py; tests/test_optimizers.py
+src/portfolio_pipeline.py,28189,text/plain,.py,src,tracked,271704964be5774b049e5f837259ff2d,5,docs/recon.md; docs/tree_2levels.txt; research/notebooks/Portfolio-Research.ipynb; research/notebooks/Quant-Research-Stack.ipynb; research/notebooks/_backup_before_audit/Quant-Research-Stack.ipynb
+tests/test_backend_advanced.py,2765,text/x-script.python,.py,tests,tracked,df539457dfc934273d6a3d4aedb21d38,0,
+tests/test_backend_alignment.py,4008,text/x-script.python,.py,tests,tracked,843ed2832f34cbfbecba94a1f6ad33d3,0,
+tests/test_backend_analytics.py,6378,text/x-script.python,.py,tests,tracked,9c7c82f03d69371a0780b578c34d4583,0,
+tests/test_backend_annualization.py,2686,text/plain,.py,tests,tracked,2e9b8cfe8406b6c2047e2366f4e83c87,1,docs/POST_AUDIT_VERIFICATION.md
+tests/test_backend_api.py,4245,text/x-script.python,.py,tests,tracked,11f1f4496493424d501a6ef73a301479,0,
+tests/test_backend_benchmarks.py,978,text/x-script.python,.py,tests,tracked,03653403e2b4c97e8734136e92779883,0,
+tests/test_backend_construction.py,4240,text/x-script.python,.py,tests,tracked,736d04155cc97e415908c5398a5e305e,0,
+tests/test_backend_db.py,7602,text/x-script.python,.py,tests,tracked,3d12929f1fa02a2004a5b9ff5d4edbcd,0,
+tests/test_backend_diagnostics_meta.py,4330,text/plain,.py,tests,tracked,ec98de086b166ea18f2316535d7b85d4,0,
+tests/test_backend_fundamentals.py,9376,text/x-script.python,.py,tests,tracked,387180e314c6f91a3ca5d76113f402e5,0,
+tests/test_backend_importers.py,6657,text/x-script.python,.py,tests,tracked,5832b9628e6443cf49a919c629ae867d,0,
+tests/test_backend_ingest.py,3682,text/x-script.python,.py,tests,tracked,9b65305593b9c90627d539911d97041e,0,
+tests/test_backend_journal.py,1550,text/x-script.python,.py,tests,tracked,c23d5a967a2dc32b7e8bec95c17c0c3d,0,
+tests/test_backend_optimizer.py,4946,text/x-script.python,.py,tests,tracked,78b4e07698496b88fb30b6d3bba68e47,0,
+tests/test_backend_performance.py,5450,text/x-script.python,.py,tests,tracked,0cc0527708fc550af632d4910f53680b,0,
+tests/test_backend_quant.py,12288,text/x-script.python,.py,tests,tracked,914dc4dc578c5143aa7a03f2c3ddb522,0,
+tests/test_backend_reconciliation.py,2624,text/x-script.python,.py,tests,tracked,c24fc0f113b9e7345add733d53a9001f,1,docs/POST_AUDIT_VERIFICATION.md
+tests/test_backend_risk.py,4155,text/x-script.python,.py,tests,tracked,a6630ddcd42976174d9dc847ba0182f8,0,
+tests/test_backend_risk_book.py,8093,text/x-script.python,.py,tests,tracked,1fb9838a3373fea5510bfeb998784f8e,1,docs/POST_AUDIT_VERIFICATION.md
+tests/test_build_docs.py,5122,text/x-script.python,.py,tests,tracked,dcf28bc9a5e903fc62a00c136f845948,0,
+tests/test_optimizers.py,11217,text/x-script.python,.py,tests,tracked,e9b6eac528ffdb61f472692569a02f05,8,docs/AUDIT_RESOLUTION.md; docs/METHODS.md; features_status.yaml; research/docs/features_status_generated.md; research/models/phase5_construction_2026-12-19.md; research/notebooks/Phases/05_construction_lab.ipynb; research/notebooks/Quant-Research-Stack.ipynb; research/results_before/run_manifest.json
+tests/test_phase5_causal.py,3905,text/x-script.python,.py,tests,tracked,48484f3c243f20768396079f735c8432,0,
+tests/test_phase6_advanced.py,20963,text/x-script.python,.py,tests,tracked,5353878f8b0e838a61794d7a39022abe,2,research/models/phase6_advanced_2026-12-19.md; research/results_before/run_manifest.json
+tests/test_rf.py,2087,text/x-script.python,.py,tests,tracked,0cf4b5e0b8067a6269599a3021f72b31,5,features_status.yaml; research/docs/features_status_generated.md; research/models/phase1_attribution_2026-12-19.md; research/models/phase3_risk_engine_2026-12-19.md; research/notebooks/Quant-Research-Stack.ipynb
+tests/fixtures/smoke_notebook.ipynb,994,application/json,.ipynb,tests,tracked,0d8ebcbfe697d31d4f3ca11af278dee4,1,scripts/run_all.py

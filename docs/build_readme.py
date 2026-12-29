@@ -2,16 +2,21 @@
 """Generate README.md from static project text plus executed results JSON.
 
 Result numbers in the cheat sheet are filled from ``research/results/*.json``;
-no README table is hand-typed from notebook output.
+no README table is hand-typed from notebook output. Use ``--check`` to verify
+that the committed README matches the generator without writing it.
 """
 
 from __future__ import annotations
 
+import argparse
+import difflib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "research" / "results"
+README = ROOT / "README.md"
 
 
 def pct(value, digits=2):
@@ -32,12 +37,6 @@ def ratio(value, digits=2):
     return f"{value:.{digits}f}"
 
 
-def number(value, digits=2):
-    if value is None:
-        return "n/a"
-    return f"{value:,.{digits}f}"
-
-
 def load(name):
     return json.loads((RESULTS / name).read_text())
 
@@ -49,7 +48,7 @@ def one_match(rows, key, value, label):
     return matches[0]
 
 
-def main() -> int:
+def render() -> str:
     p1 = load("phase1_overview_metrics.json")
     p3 = load("phase3_risk_metrics.json")
     p5 = load("phase5_construction_metrics.json")
@@ -67,59 +66,133 @@ def main() -> int:
     lines = [
         "# Portfolio OS",
         "",
-        "A personal **portfolio research & management system** with a professional, "
-        "institutional-style web terminal. Phase 1 (Portfolio Tracker) is live and "
-        "connected to a running **Interactive Brokers Gateway** container. Phases 2–6 in "
-        "the web app remain placeholders for you to build the production quantitative "
-        "models yourself; independent exploratory research labs for those topics live "
-        "under `research/notebooks/Phases/` and are not wired into the app.",
+        "A personal **portfolio research and management system** with a web dashboard, a",
+        "read-only IBKR broker connection, a SQLite book of record, and an offline",
+        "quant-research stack. It is a learning and research prototype, not a trading",
+        "system and not a production investment process.",
         "",
         "> Read-only towards the broker. No order endpoints exist in this app.",
         "",
-        "## Research documentation",
+        "## What is in this repository",
         "",
-        "- [`SUMMARY.md`](SUMMARY.md) — master reference, architecture, and execution audit.",
-        "- [`docs/METHODS.md`](docs/METHODS.md) — formulas and locations.",
-        "- [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md) — generated hard-coded parameter register.",
-        "- [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)`, [`docs/GLOSSARY.md`](docs/GLOSSARY.md)`, [`docs/CHANGELOG.md`](docs/CHANGELOG.md)`.",
-        "- [`docs/AUDIT_RESOLUTION.md`](docs/AUDIT_RESOLUTION.md) — audit mismatch register resolutions.",
+        "The project has three separate systems with explicit boundaries:",
+        "",
+        "- **Portfolio OS app** (`backend/app/`, `frontend/`): FastAPI + SQLite + vanilla JS.",
+        "  Syncs read-only IBKR snapshots or imports IBKR Activity Statements, tracks the",
+        "  book of record, and computes the dashboard views (overview, analytics, risk,",
+        "  fundamentals, construction, quant lab, advanced diagnostics, journal).",
+        "- **Research library** (`src/`): reusable estimators, optimizers, portfolio engine,",
+        "  pipeline, advanced models, and forecast evaluation helpers used by the labs.",
+        "- **Research labs** (`research/notebooks/Phases/`): six executable notebooks plus",
+        "  the master stack map. They run offline from a frozen, dated snapshot and write",
+        "  results JSON and model cards. They are not wired into the dashboard.",
+        "",
+        "The app does not import `src/`; Docker copies only `backend/` and `frontend/`.",
+        "See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the data flow and directory map.",
+        "",
+        "## Documentation",
+        "",
+        "- [`ARCHITECTURE.md`](ARCHITECTURE.md) — three systems, data flow, and `PROJECT_STRUCTURE`.",
+        "- [`docs/METHODS.md`](docs/METHODS.md) — formulas, assumptions, interpretation, limitations, source and tests.",
+        "- [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) — SQLite tables, snapshot schemas, configs and result JSON.",
+        "- [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — setup, demo, tests, checks, generators and contribution workflow.",
+        "- [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) — generated built/partial/planned status from `features_status.yaml`.",
+        "- [`docs/GUIA_DE_ESTUDIO.md`](docs/GUIA_DE_ESTUDIO.md) — Spanish study guide: reading order, worked examples, interview questions.",
+        "- [`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md), [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), [`docs/GLOSSARY.md`](docs/GLOSSARY.md), [`docs/CHANGELOG.md`](docs/CHANGELOG.md).",
         "- Phase companions: `research/notebooks/Phases/*_lab.md`, regenerated by `docs/build_docs.py`.",
         "- Model cards: `research/models/*_2026-12-19.md`.",
+        "- Historical audit and planning notes: [`docs/history/README.md`](docs/history/README.md).",
         "",
-        "## What works today (Phase 1)",
+        "## What actually works",
         "",
-        "- **IBKR connection** to the `ib-gateway` container (paper account, read-only).",
-        "- **Transactions import** from IBKR Activity Statement CSV.",
-        "- **Position history** — dated position snapshots.",
-        "- **Performance tracking** — daily NAV snapshots, TWR and MWR (XIRR), monthly and annual returns.",
-        "- **Dividends & cash flows** — totals and a ledger.",
-        "- **Benchmark comparison** — cache → DATABANK Silver → yfinance fallback.",
-        "- **CSV exports** for research notebooks.",
-        "- **Institutional terminal UI** — persistent sidebar, Overview, Portfolio, Data & Integrations and Settings.",
-        "- **Phase 2–6 placeholders** that explain planned inputs and build targets without fabricating analytics.",
+        "- **IBKR read-only sync** (paper by default, optional live read-only setup) and",
+        "  **statement import** from IBKR Activity Statement CSV or a canonical cash-flow CSV.",
+        "- **Book of record**: dated snapshots, positions, transactions, signed cash flows,",
+        "  sync runs, instrument metadata, benchmark cache and journal entries in SQLite.",
+        "- **Performance**: flow-adjusted TWR, MWR/XIRR with explicit short-window handling,",
+        "  periodic returns, benchmark comparison and CSV exports.",
+        "- **Dashboard analytics**: exposures and concentration, covariance and factor",
+        "  diagnostics, risk/VaR/ES, fundamentals and reverse-DCF when a source exists,",
+        "  construction comparisons, quant-lab panels, advanced diagnostics and journal.",
+        "- **Research labs**: six phase notebooks executed offline with zero error outputs;",
+        "  results in `research/results/*.json`, generated companions, model cards and a",
+        "  generated feature status map.",
+        "- **Quality gates**: pytest suite, consistency checker, notebook runner smoke test,",
+        "  generated-document drift checks and numeric-claim checking.",
         "",
-        "## Quickstart (host mode)",
+        "## Installation",
+        "",
+        "For the web app only:",
         "",
         "```bash",
+        "python -m pip install -r requirements.txt",
         "cp .env.example .env",
-        "# Find the gateway IP if it is not 172.19.0.2:",
-        "docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' tapedeck-ibgateway-1",
-        "pip install -r requirements.txt",
-        "./scripts/run_dev.sh          # http://127.0.0.1:8420",
+        "# Edit .env if you want live IBKR sync; no broker credentials live here.",
         "```",
         "",
-        "For the research notebooks:",
+        "The gateway container owns the IBKR login. For host mode, point `IB_HOST`/`IB_PORT`",
+        "at the gateway API socket; for Docker mode use the provided compose file.",
+        "",
+        "For the research notebooks and tests:",
         "",
         "```bash",
-        "pip install -r requirements-research.txt",
-        "make research                 # jupyter lab research/notebooks",
+        "python -m pip install -r requirements-research.txt",
         "```",
+        "",
+        "## Demo without IBKR",
+        "",
+        "The dashboard can run from a temporary SQLite database seeded by the synthetic",
+        "statement in `examples/demo_statement.csv`. It does not connect to IBKR.",
+        "",
+        "```bash",
+        "# Terminal 1: isolated temporary database and server",
+        "PORTFOLIO_DATA_DIR=/tmp/portfolio-os-demo \\",
+        "  python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8420",
+        "",
+        "# Terminal 2: import the synthetic statement (idempotent if repeated)",
+        "curl -F \"file=@examples/demo_statement.csv\" \\",
+        "  http://127.0.0.1:8420/api/import/statement",
+        "```",
+        "",
+        "Open `http://127.0.0.1:8420`. The demo CSV is fictional (`DU0000000`), contains",
+        "deposits, three trades, a dividend, a fee, dated NAV rows and open positions.",
+        "Core book, performance and statement features work offline; benchmark and optional",
+        "price backfills use the configured local cache/DATABANK/yfinance fallback and may",
+        "show coverage warnings when those sources are unavailable.",
+        "",
+        "## Reproduce the research results",
+        "",
+        "The full labs require the frozen snapshot `research/data/snapshots/2026-12-19/`",
+        "plus the derived `research/data/book_*.parquet` exports. The snapshot is",
+        "gitignored and not redistributed, so a clean clone cannot rerun every lab without",
+        "supplying it. CI therefore runs the static checks and the runner smoke test.",
+        "",
+        "```bash",
+        "make test                     # pytest",
+        "make check-ci                 # static consistency checks (no frozen data)",
+        "make smoke                    # notebook runner smoke test",
+        "python docs/build_readme.py --check",
+        "python docs/build_docs.py --check",
+        "python scripts/render_features.py --check",
+        "python scripts/check_doc_numbers.py",
+        "```",
+        "",
+        "With the frozen snapshot and generated data present:",
+        "",
+        "```bash",
+        "make check                    # full consistency checks including data",
+        "make run                      # execute the six labs + master notebook",
+        "```",
+        "",
+        "`scripts/run_all.py` writes `research/results/run_manifest.json`. Numeric tables",
+        "in the phase companions are generated from `research/results/*.json` by",
+        "`docs/build_docs.py`; feature status is generated from `features_status.yaml`.",
         "",
         "## How to read the numbers — cheat sheet",
         "",
-        "Numbers below are filled by `docs/build_readme.py` from `research/results/*.json`. "
-        "Safe interpretations describe what the executed research actually measured; unsafe "
-        "interpretations are the common overclaims to avoid.",
+        "Numbers below are filled by `docs/build_readme.py` from `research/results/*.json`.",
+        "Safe interpretations describe what the executed research measured; unsafe",
+        "interpretations are common overclaims to avoid.",
         "",
         "| Number | Safe interpretation | Unsafe interpretation |",
         "|---|---|---|",
@@ -134,35 +207,74 @@ def main() -> int:
         f"| Max-Sharpe Sharpe ~{ratio(max_sharpe)} (Phase 5) | In-sample optimized estimate driven by concentrated mean views | “Achievable out-of-sample Sharpe” |",
         "| EW 5pp band vs monthly (Phase 5) | Fewer trades helped net of costs in this sample | “Bands are optimal” |",
         "",
-        "## Project map",
+        "## Quickstart",
         "",
-        "```",
-        "Portfolio/",
-        "├── backend/app/        FastAPI API, IBKR client, storage, performance",
-        "├── frontend/           vanilla HTML/CSS/JS dashboard (no build step)",
-        "├── research/           notebooks, models, theses, learning docs  ← research work here",
-        "├── data/               SQLite book of record + exports (gitignored)",
-        "├── scripts/            dev / sync / helper scripts",
-        "├── config/             central research_config.yaml",
-        "├── docs/               generated methods, assumptions, limitations, glossary, changelog",
-        "└── tests/              unit tests",
+        "Host mode:",
+        "",
+        "```bash",
+        "cp .env.example .env",
+        "python -m pip install -r requirements.txt",
+        "./scripts/run_dev.sh          # http://127.0.0.1:8420",
         "```",
         "",
-        "## Docker mode (robust to gateway IP changes)",
+        "Docker mode:",
         "",
         "```bash",
         "docker compose up -d --build   # http://127.0.0.1:8420",
         "```",
         "",
-        "## Research-only caveats",
+        "Research notebooks:",
         "",
-        "- Not a trading system: no order endpoints; nothing is wired to a brokerage account.",
-        "- Not hindsight-free: the frozen snapshot is current-vintage yfinance data, not point-in-time.",
-        "- Not a buy list: Phase 4 reverse-DCF figures are embedded expectations, not forecasts.",
-        "- Not production-graded: graduate only scorecard survivors with model cards and tests.",
+        "```bash",
+        "python -m pip install -r requirements-research.txt",
+        "make research                  # jupyter lab research/notebooks",
+        "```",
+        "",
+        "## Limitations",
+        "",
+        "- **Not a trading system**: no order endpoints, no execution, no brokerage write path.",
+        "- **Not a live track record**: the canonical research books are diagnostic portfolios",
+        "  from a frozen snapshot, not the user’s account performance.",
+        "- **Not point-in-time**: the yfinance snapshot is current-vintage; survivorship,",
+        "  restatements and look-ahead remain limitations. Market caps and fundamentals are",
+        "  static snapshot values.",
+        "- **Not all “built” items are production-grade**: see `built` / `partial` / `planned`",
+        "  in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) and the model cards.",
+        "- **Two implementations**: the dashboard pipeline in `backend/app/` and the research",
+        "  library in `src/` share concepts but are separate code paths; cross-tests document",
+        "  where they agree and differ.",
+        "- **No FX conversion**: the dashboard sums non-base currencies with an explicit warning.",
+        "- **Snapshot not committed**: clean-clone reproduction is limited to static checks,",
+        "  tests and the runner smoke test unless the frozen snapshot is supplied.",
+        "",
+        "Full detail: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) and",
+        "[`docs/ASSUMPTIONS.md`](docs/ASSUMPTIONS.md).",
         "",
     ]
-    Path("README.md").write_text("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Fail if README.md differs from generated output.")
+    args = parser.parse_args(argv)
+    rendered = render()
+    if args.check:
+        current = README.read_text() if README.exists() else ""
+        if current != rendered:
+            sys.stdout.writelines(
+                difflib.unified_diff(
+                    current.splitlines(keepends=True),
+                    rendered.splitlines(keepends=True),
+                    fromfile=str(README.relative_to(ROOT)),
+                    tofile="generated README.md",
+                )
+            )
+            print("README.md is out of date; run docs/build_readme.py", file=sys.stderr)
+            return 1
+        print("README.md matches generator")
+        return 0
+    README.write_text(rendered)
     print("Wrote README.md")
     return 0
 

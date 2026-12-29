@@ -1,4 +1,5 @@
 import sqlite3
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -171,4 +172,29 @@ def test_ambiguous_account_is_refused():
     parsed = parse_statement(b"date,kind,amount\n2026-01-02,deposit,100\n")
     with pytest.raises(ValueError, match="account_id"):
         apply_import(conn, SimpleNamespace(require_paper=False), parsed)
+    conn.close()
+
+
+def test_readme_demo_statement_is_parseable_and_import_is_idempotent():
+    demo = (Path(__file__).resolve().parents[1] / "examples" / "demo_statement.csv").read_bytes()
+    parsed = parse_statement(demo)
+    assert parsed["format"] == "activity_statement"
+    assert parsed["account_id"] == "DU0000000"
+    assert parsed["warnings"] == []
+    assert len(parsed["snapshots"]) == 5
+    assert len(parsed["positions"]) == 3
+    assert len(parsed["transactions"]) == 3
+    assert len(parsed["cash_flows"]) == 3
+
+    conn = _conn()
+    settings = SimpleNamespace(require_paper=False)
+    apply_import(conn, settings, parsed)
+    apply_import(conn, settings, parsed)
+    for table, expected in (
+        ("account_snapshots", 5),
+        ("positions", 3),
+        ("transactions", 3),
+        ("cash_flows", 3),
+    ):
+        assert conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == expected
     conn.close()

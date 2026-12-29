@@ -83,6 +83,23 @@ ROOT = Path(__file__).resolve().parents[3]
 RESEARCH_CONFIG_PATH = ROOT / "config" / "research_config.yaml"
 
 
+def install_warning_redaction() -> None:
+    """Keep absolute local home paths out of captured notebook warnings."""
+    if getattr(warnings, "_portfolio_path_redaction", False):
+        return
+    original = warnings.showwarning
+    home = str(Path.home())
+
+    def showwarning(message, category, filename, lineno, file=None, line=None):
+        text = str(filename)
+        if text.startswith(home):
+            text = "~" + text[len(home):]
+        return original(message, category, text, lineno, file=file, line=line)
+
+    warnings.showwarning = showwarning
+    warnings._portfolio_path_redaction = True
+
+
 def load_research_config(path: str | Path = RESEARCH_CONFIG_PATH) -> dict:
     """Load the central research configuration YAML if present."""
     path = Path(path)
@@ -101,9 +118,9 @@ def project_root() -> Path:
     for candidate in candidates:
         if (candidate / "research" / "notebooks" / "Phases").exists():
             return candidate
-        if (candidate / "research").exists() and (candidate / "PLAN.md").exists():
+        if (candidate / "research").exists() and (candidate / "src").exists():
             return candidate
-    raise FileNotFoundError("Could not locate the repository root containing research/ and PLAN.md")
+    raise FileNotFoundError("Could not locate the repository root containing research/")
 
 
 def cache_dir() -> Path:
