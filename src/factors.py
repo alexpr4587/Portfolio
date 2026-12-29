@@ -54,6 +54,24 @@ def _read_french_csv(path: Path, required_any: tuple[str, ...]) -> pd.DataFrame:
     return raw
 
 
+def _display_factor_dir(folder: Path) -> str:
+    """Return a repo-relative display path without local home directories."""
+    folder = Path(folder)
+    if folder.is_absolute():
+        try:
+            rel = folder.resolve().relative_to(Path.cwd().resolve())
+        except ValueError:
+            parts = folder.parts
+            if "research" in parts:
+                rel = Path(*parts[parts.index("research"):])
+            else:
+                rel = Path(folder.name)
+    else:
+        rel = folder
+    text = rel.as_posix()
+    return text if text.startswith("./") else f"./{text}"
+
+
 def load_french_factors(
     factor_dir: str | Path,
     start: str | None = None,
@@ -105,7 +123,7 @@ def load_french_factors(
         return factors, "Loaded official Ken French FF5 + momentum daily factors from split CSVs."
 
     message = (
-        f"Official Ken French daily factors not found in {folder}. Expected "
+        f"Official Ken French daily factors not found in {_display_factor_dir(folder)}. Expected "
         "french_factors_daily.csv (Date,Mkt-RF,SMB,HML,RMW,CMA,Mom,RF in percent); "
         "see research/data/factors/README.md. Using renamed ETF proxies instead."
     )

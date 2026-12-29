@@ -244,3 +244,20 @@ Estado: **implementada y verificada**; sin tocar datos, snapshot, `.env`, DB, cr
 - `scripts/render_features.py --check`: ambos documentos generados coinciden con `features_status.yaml` (95 features).
 - `scripts/check_doc_numbers.py`: **PASSED** (17 archivos escaneados).
 - No se tocaron `.env`, `data/portfolio.db`, statements, snapshot, crontab ni el repo principal.
+
+## PHASE 6 — Validación (2026-12-29)
+
+Estado: **completada y verificada**; cambios en `audit/cleanup`, sin push. Esperando OK para PHASE 7.
+
+- Informe completo: `docs/audit/PHASE6_VALIDATION.md`.
+- `pytest -q`: **206 passed, 2 warnings** (worktree y copia limpia sin archivos ignorados).
+- `make check`: **PASSED (0 error(s))**; `check_consistency --skip-data`: **PASSED**; `make smoke`: **passed** (1/1, 0 errores).
+- Docs: `build_readme --check`, `build_docs --check` (6 companions), `render_features --check` y `check_doc_numbers` **PASSED**.
+- Imports: 17 módulos de `backend/app` + 7 de `src/`; `node --check` sobre todo `frontend/js/` OK.
+- Servidor con base demo sintética (`DU0000000`, `/tmp` borrado al final): 29 rutas OpenAPI, GET de lectura 200, exports CSV 200/404, journal CRUD 200/404.
+- Playwright: 10/10 vistas cargan `#content`, 0 errores de consola/página y 0 requests fallidos.
+- Incidencia: una prueba de `POST /api/sync` contra la base temporal alcanzó el gateway configurado; se detuvo el servidor, se borró la base temporal y no se usaron datos de la cuenta. No se repitió.
+- Notebooks re-ejecutados con log: Phase 3 **766.96 s** y Phase 6 **2265.73 s**, ambos passed con 0 errores.
+- Comparación vs línea base PHASE 1: 19/21 resultados idénticos; `run_manifest.json` ya difería por redacción de rutas (PHASE 4); `phase6_advanced_metrics.json` solo cambió `factor_message` (ruta relativa) y 4 valores en ~1e-13; `phase6_regime_cov.parquet` max diff `3.41e-14`. Sin cambios metodológicos.
+- Rutas: corregido el leak de `/home/<usuario>` al re-ejecutar (fuente en `src/factors.py`, `viz_linkedin.py`, `phase_utils.py` y notebooks activos); test agregado en `tests/test_phase6_advanced.py`.
+- CI en limpio: pytest, `check-ci` y `smoke` pasan en copia con solo archivos trackeados; no requirió cambios el workflow.

@@ -213,7 +213,7 @@ def save_linkedin(fig, post, nombre, dpi=100):
         fontsize=8, color="#8A7A6A", ha="center", alpha=0.8,
     )
     fig.savefig(path, dpi=dpi, facecolor=CREAM)
-    print(f"Saved {path}")
+    print(f"Saved ./{path.relative_to(_repo_root()).as_posix()}")
     return path
 
 
