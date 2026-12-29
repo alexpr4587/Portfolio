@@ -1,7 +1,7 @@
 /* ==========================================================================
    Portfolio OS — design tokens
    Palette = the research-notebook palette (research/notebooks/Phases/
-   phase_utils.py PALETTE + Portfolio.ipynb), used identically for every
+   phase_utils.py PALETTE + archive/Portfolio.ipynb), used identically for every
    chart, metric tone and series colour in the app:
      ink #2b2d42 · charcoal #4a4e69 · sage #3d7068 · terracotta #d97757
      ochre #d9a441 · slate #6c8ebf · plum #8e6c88 · rose #b56576
@@ -144,7 +144,7 @@
   --warn-line: rgba(201, 162, 39, 0.35);
   --info: #6c8ebf;
 
-  /* Notebook series palette — exact hexes (phase_utils.py / Portfolio.ipynb) */
+  /* Notebook series palette — exact hexes (phase_utils.py / archive/Portfolio.ipynb) */
   --q-ink: #2b2d42;
   --q-charcoal: #4a4e69;
   --q-sage: #3d7068;

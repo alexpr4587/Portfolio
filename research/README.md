@@ -14,7 +14,7 @@ research/
 │   └── ibkr_guide.md         gateway, ib_async, Activity Statement / Flex
 ├── notebooks/
 │   ├── Quant-Research-Stack.ipynb  master map of my quant research stack, statuses and backlog
-│   ├── Portfolio-Research.ipynb     end-to-end BL / MVO / risk / simulation pipeline
+│   ├── archive/Portfolio-Research.ipynb  archived end-to-end BL / MVO / risk / simulation pipeline
 │   ├── 00_databank_tour.ipynb      tour the lake (runnable)
 │   ├── 01_portfolio_data.ipynb     read the book, hand-check TWR (runnable)
 │   ├── ibkr_connect.ipynb          connect to IBKR, inspect the account (runnable)
@@ -70,7 +70,7 @@ corresponding view under `frontend/js/views/`.
 ## Quant research map
 
 - `notebooks/Quant-Research-Stack.ipynb` — my master map of the quant research stack (return/risk/factor modeling, optimization, stress testing, ML, and data/engineering), with `Built` / `Partial` / `Planned` / `Platform` statuses, prioritized next experiments, and static execution-audit cells.
-- `notebooks/Portfolio-Research.ipynb` — existing end-to-end portfolio construction and risk pipeline (Black-Litterman, constrained optimization, Monte Carlo, VaR/CVaR, walk-forward); it was not audited in this pass and its Black-Litterman/equilibrium details should be rechecked before relying on them.
+- `notebooks/archive/Portfolio-Research.ipynb` — archived end-to-end portfolio construction and risk pipeline (Black-Litterman, constrained optimization, Monte Carlo, VaR/CVaR, walk-forward); it was not audited in this pass and its Black-Litterman/equilibrium details should be rechecked before relying on them.
 - `notebooks/Phases/README.md` — index of the six phase labs and their written companions. Each phase notebook and companion ends with both an extensions section and a tailored `My quant stack connection` section listing what is built, what is partial, and the next experiments from the master map.
 
 ## Phase roadmap
@@ -89,8 +89,8 @@ The `Phases/` notebooks are research-only and runnable end-to-end offline from d
 ## Reading order
 
 1. `notebooks/Quant-Research-Stack.ipynb` for the full quant research map, statuses, and backlog.
-2. `notebooks/Portfolio-Research.ipynb` for the existing portfolio construction and risk pipeline (not audited in the Phase 1–6 pass).
-3. `PLAN.md` §6 (DATABANK) and §7 (IBKR) for the data plumbing.
+2. `notebooks/archive/Portfolio-Research.ipynb` for the archived portfolio construction and risk pipeline (not audited in the Phase 1–6 pass).
+3. `../docs/history/PLAN.md` §6 (DATABANK) and §7 (IBKR) for the data plumbing.
 4. `docs/databank_guide.md` while querying the lake.
 5. `docs/ibkr_guide.md` while importing history.
-6. `PLAN.md` §8 for the learning path and §9 for formulas.
+6. `../docs/history/PLAN.md` §8 for the learning path and §9 for formulas.

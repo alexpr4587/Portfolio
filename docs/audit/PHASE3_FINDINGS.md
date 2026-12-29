@@ -86,7 +86,7 @@ Con `/tmp/portfolio-audit-venv/bin/python`:
 
 - `pytest -q tests/test_phase3_audit.py tests/test_backend_performance.py tests/test_backend_quant.py tests/test_frontend_chart.py tests/test_rf.py` → **45 passed**.
 - `pytest -q` (suite completa) → **202 passed, 1 failed**.
-  - Único fallo: preexistente `tests/test_build_docs.py::test_companion_docs_have_no_blank_tables_or_none_tickers` por ruta absoluta `/home/alex/TRADING/Portfolio/research/data/factors` en `research/results/phase6_advanced_metrics.json` (ya anotado en PHASE 1/2; no relacionado con PHASE 3).
+  - Único fallo: preexistente `tests/test_build_docs.py::test_companion_docs_have_no_blank_tables_or_none_tickers` por ruta absoluta `./research/data/factors` en `research/results/phase6_advanced_metrics.json` (ya anotado en PHASE 1/2; no relacionado con PHASE 3).
 - `node --check` sobre `chart.js`, `series.js`, `overview.js`, `risk.js`, `quantlab.js` → OK.
 - `python -m py_compile` sobre `portfolio_engine.py`, `portfolio_pipeline.py`, `quant.py`, `performance.py` → OK.
 

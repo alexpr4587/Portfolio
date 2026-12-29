@@ -352,7 +352,7 @@ server. The canonical docs live in `../DATABANK/` (`DOCUMENTATION.md`,
 ```
 
 The project symlinks (`silver`, `gold`, `bronze`, …) point to the real data disk
-(`/DATA/sda1/lake/DATABANK`). In Docker they are mounted read-only at `/databank`.
+(configured with the `DATABANK_HOST_DIR` Docker Compose variable). In Docker they are mounted read-only at `/databank`.
 
 ### 6.2 Schemas you will use most
 
@@ -550,7 +550,7 @@ async def snapshot():
     ib = IB()
     await ib.connectAsync("172.19.0.2", 4004, clientId=41, timeout=10, readonly=True)
     try:
-        acct = ib.managedAccounts()[0]                 # e.g. DUQ178618
+        acct = ib.managedAccounts()[0]                 # e.g. DU_PAPER_REDACTED
         summary = await ib.accountSummaryAsync(acct)    # NetLiquidation, Cash, margins
         for item in ib.portfolio():                     # position + market value + PnL
             print(item.contract.symbol, item.position, item.marketValue, item.unrealizedPNL)
@@ -777,8 +777,8 @@ make docker-down      # stop
 ```
 
 ### Remote access (Tailscale, tailnet only)
-Primary: `https://alexhome.tailc08cba.ts.net:8443/`
-Short URL: `http://alexhome:8420` (or `http://100.78.117.94:8420`)
+Primary: `https://<TAILNET_HOST>:8443/`
+Short URL: `http://<TAILNET_SHORT_HOST>:8420` (or `http://<TAILSCALE_IP>:8420`)
 
 ```bash
 make service          # app on 127.0.0.1:8420 (user service)
@@ -797,7 +797,7 @@ Do **not** Funnel this app — it is private financial data.
 ```bash
 ./scripts/sync.sh
 # crontab example (weekdays 21:30 local):
-# 30 21 * * 1-5 cd /home/alex/TRADING/Portfolio && ./scripts/sync.sh >> data/sync.log 2>&1
+# 30 21 * * 1-5 cd <REPO_ROOT> && ./scripts/sync.sh >> data/sync.log 2>&1
 ```
 
 ### Backup

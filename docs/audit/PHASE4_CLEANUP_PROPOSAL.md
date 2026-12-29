@@ -67,7 +67,7 @@ Referencias encontradas (además de los propios informes de auditoría):
 
 ### 1.5 LinkedIn y heartbeat
 
-- `Linkedin/` (26 PNG, 1.7 MiB): único consumidor de código `research/notebooks/Phases/viz_linkedin.py:207` (`_repo_root() / "Linkedin" / post`). Los notebooks guardan outputs con la ruta vieja `/home/alex/.../Linkedin/...` (se actualizan al re-ejecutar; PHASE 0 los revisó sin datos personales).
+- `Linkedin/` (26 PNG, 1.7 MiB): único consumidor de código `research/notebooks/Phases/viz_linkedin.py:207` (`_repo_root() / "Linkedin" / post`). Los notebooks guardan outputs con la ruta vieja `<REPO_ROOT>/Linkedin/...` (se actualizan al re-ejecutar; PHASE 0 los revisó sin datos personales).
 - `heartbeat.json`: generado por `scripts/daily_heartbeat.sh`; único consumidor la propia línea del script.
 - `scripts/daily_heartbeat.sh`: crontab diario 13:00 en el repo principal; commits diarios artificiales `5bdaac8`, `f27409c`, `edb36d5`; contiene email personal y `REPO_DIR` absoluto (PHASE 0).
 

@@ -20,8 +20,8 @@ services:
       - "127.0.0.1:8420:8420"
     volumes:
       - ./data:/data
-      # Real lake path (symlinks from ../DATABANK point here). Adjust if needed.
-      - /DATA/sda1/lake/DATABANK:/databank:ro
+      # Host lake path (defaults to the sibling DATABANK checkout).
+      - ${DATABANK_HOST_DIR:-../DATABANK}:/databank:ro
     networks:
       - default
       - ibnet

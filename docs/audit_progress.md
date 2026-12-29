@@ -110,7 +110,7 @@ Estado: completada. Esperando OK para pasar a PHASE 2.
 
 - `pytest -q` (venv nuevo): **182 passed, 1 failed** en 12,69 s (183 tests).
   - Único fallo: `tests/test_build_docs.py::test_companion_docs_have_no_blank_tables_or_none_tickers`.
-  - Causa: `research/results/phase6_advanced_metrics.json` tiene grabada la ruta absoluta `/home/alex/TRADING/Portfolio/research/data/factors`, mientras el companion markdown tiene `./research/data/factors`; al renderizar desde el JSON no coinciden.
+  - Causa: `research/results/phase6_advanced_metrics.json` tiene grabada la ruta absoluta `<REPO_ROOT>/research/data/factors`, mientras el companion markdown tiene `./research/data/factors`; al renderizar desde el JSON no coinciden.
   - Diferencia con tu referencia (178 pasan, 5 fallan): acá `torch` sí está instalado, así que desaparecen los fallos por falta de torch. El test de cardinalidad MIP pasa porque este `cvxpy 1.7.5` solo instaló los solvers `CLARABEL, OSQP, SCIPY, SCS` (sin HiGHS), entonces cae al fallback de enumeración y el mensaje contiene `available=`, que es lo que pide el test. Si se agrega HiGHS/highspy podría volver el fallo descripto en la referencia.
 - `make check` en el worktree limpio: **falla** porque faltan los parquets ignorados de `research/data/book_*` (`FileNotFoundError` al leer `book_nav_buy_and_hold.parquet`). `check_consistency --skip-data` también fallaba con 8 errores por faltar `phase_metadata.json`.
 - Después de copiar los datos derivados ignorados desde el repo principal:
@@ -186,10 +186,34 @@ Estado: implementado y testeado en el worktree; sin commitear a la espera de rev
 
 ## PHASE 4 — Limpieza (2026-12-29)
 
-Estado: **propuesta de clasificación presentada; esperando aprobación**. No se ejecutó ningún `git mv` ni borrado.
+Estado: **ejecutada y verificada** (commit pendiente/realizado en `audit/cleanup`). Sin push.
 
 - PHASE 3 fue commiteada en `abcc181`; tag local `pre-cleanup` creado en ese commit.
 - Propuesta completa y evidencia: `docs/audit/PHASE4_CLEANUP_PROPOSAL.md`.
-- Resumen de la clasificación: KEEP para código, tests, labs activos, `research/results/`, docs vigentes y generadores; REORGANIZE `Linkedin/` -> `docs/assets/linkedin/`; CONSOLIDATE informes históricos -> `docs/history/`; ARCHIVE `Untitled.ipynb`, `Portfolio.ipynb`, `Portfolio-Research.ipynb` -> `research/notebooks/archive/` con nota; DELETE `Portfolio-Copy1.ipynb` (duplicado exacto por MD5), `_backup_before_audit/`, `research/results_before/`, `logs/` y, recomendado, `heartbeat.json` + `scripts/daily_heartbeat.sh` (requiere desactivar el crontab del repo principal).
-- Decisiones pendientes: destinos, `_backup_before_audit/` borrar o archivar, heartbeat/crontab, coordinación con sanitización de PHASE 0, y si `SUMMARY.md` se mueve ya a `docs/history/`.
-- Verificación: no se tocaron datos originales, snapshot, `.env`, DB, crontab ni repo principal.
+
+### PHASE 0 pendiente aplicado primero (sin reescribir historial)
+
+- `git rm -r screenshots_ui/` (10 PNG con datos de cuenta real; se regeneran luego con datos demo).
+- Enmascarados IDs de cuenta, saldos y residuales en `docs/history/AUDIT_2026-12-23.md` y `docs/history/POST_AUDIT_VERIFICATION.md` (placeholders `DU_PAPER_REDACTED`, `U_LIVE_REDACTED`, `redacted`).
+- Enmascarados email/ruta en el script de heartbeat (luego borrado), rutas personales de usuario y del disco local, host/IP de Tailscale y ID de cuenta de ejemplo en `docs/history/PLAN.md`, `docs/history/env_before.txt`, `docker-compose.yml`, `research/docs/*.md`, outputs de notebooks y `research/results/*.json` (prefijo reemplazado por `./` o `~`).
+- `docker-compose.yml` ahora usa `${DATABANK_HOST_DIR:-../DATABANK}:/databank:ro`.
+- Sin reescritura de historial.
+
+### Movimientos y borrados ejecutados
+
+- `git mv Linkedin/` -> `docs/assets/linkedin/`; `viz_linkedin.py` actualizado a `docs/assets/linkedin/<post>`.
+- `git mv` a `docs/history/`: `opencode_fix_prompt.md`, `Quant_Research_Stack_Audit.md`, `PLAN.md`, `docs/recon.md`, `docs/env_before.txt`, `docs/tree_2levels.txt`, `docs/AUDIT_2026-12-23.md`, `docs/POST_AUDIT_VERIFICATION.md`, `docs/FINAL_REPORT.md`, `docs/AUDIT_RESOLUTION.md`, `research/FIX_REPORT.md`.
+- `SUMMARY.md` se mantiene en la raíz (decisión: queda hasta PHASE 5).
+- `git mv` a `research/notebooks/archive/`: `Untitled.ipynb`, `Portfolio.ipynb`, `Portfolio-Research.ipynb`.
+- `git rm`: `research/notebooks/Portfolio-Copy1.ipynb`, `research/notebooks/_backup_before_audit/`, `research/results_before/`, `logs/`, `heartbeat.json`, `scripts/daily_heartbeat.sh`.
+- Referencias actualizadas: `phase_utils.project_root()` ya no exige `PLAN.md` (busca `research/notebooks/Phases` o `research/`+`src/`); `test_phase3_audit.py` apunta al archivo archivado; links en `ARCHITECTURE.md`, `research/README.md`, `README.md`/`docs/build_readme.py`, `backend/app/performance.py`, comentarios de frontend y markdown de notebooks activos.
+- No se creó `docs/history/README.md` ni `research/notebooks/archive/README.md` porque en esta fase se pidió solo mover archivos, sin fusionar contenido.
+
+### Verificación
+
+- Desde `research/notebooks/archive` con el venv: ambos roots detectados encuentran `src/` y `config/research_config.yaml`; `phase_utils.project_root()` devuelve la raíz con `PLAN.md` ausente y `docs/history/PLAN.md` presente.
+- `pytest -q`: **203 passed, 2 warnings** en 18.74 s.
+- `make check`: **PASSED (0 error(s))**.
+- `make smoke`: **passed** (1/1 notebook, 0 errores, 3.96 s).
+- `scripts/check_doc_numbers.py`: 16 tokens sin documentar, todos en este `docs/audit_progress.md` temporal; los informes históricos movidos a `docs/history/` ya no se escanean.
+- No se tocaron datos originales, snapshot, `.env`, DB, crontab ni repo principal.

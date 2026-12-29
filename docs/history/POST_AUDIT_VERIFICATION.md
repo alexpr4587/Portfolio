@@ -73,7 +73,7 @@ on the strength of tests alone.
 | N-1 | **CRITICAL** | Cash-flow fix incomplete: a negative amount in a "Deposits" row stayed a deposit (direction text checked before sign). | Fixed: explicit withdrawal text → neg. amount → section text. Re-verified. |
 | N-2 | MEDIUM | OAS used the unbiased (n−1) covariance with an intensity derived for the ML covariance; the estimate was inflated by n/(n−1). | Fixed (ddof=0) and verified against sklearn. |
 | N-3 | MEDIUM | PCA guard failed on floating-point "constant" columns (std ≈ 7e-18 ≠ 0). | Fixed with a scale-relative tolerance; test added. |
-| N-4 | LOW | Live account NAV identity leaves an unexplained +$0.47 (0.03%) residual. | Reported, within the $1 tolerance. Likely asynchronous snapshot capture or rounding. |
+| N-4 | LOW | Live account NAV identity leaves a small unexplained residual (redacted). | Reported, within tolerance. Likely asynchronous snapshot capture or rounding. |
 | N-5 | MEDIUM | Complete-case alignment is correct but data-hungry: 35% missingness across 4 assets leaves 25 usable returns. | Documented limitation; EM/matrix completion is a future option. |
 | N-6 | **HIGH (operational)** | The deployed service predates the remediation; it serves old code and the production DB has not been migrated. | See §8. Requires a restart (with approval). |
 | N-7 | **HIGH (operational)** | Both IBKR gateways are unavailable; the live gateway is stuck in a 2FA timeout loop. | See §7. External, requires user action. |
@@ -184,12 +184,12 @@ in cash). Results on the production book (read-only):
 
 | Account | NAV | Cash | Equity/ETF MV | Accrued | Futures unrealised | Expected NAV | Residual | Status |
 |---|---|---|---|---|---|---|---|---|
-| DUQ178618 (paper) | 893,197.50 | 756,849.39 | 135,566.47 | 781.64 | −111,545.53 | 893,197.50 | **0.00** | ok — `futures_pnl_in_cash` |
-| U21421342 (live) | 1,646.78 | 25.41 | 1,620.90 | 0.00 | 0.00 | 1,646.31 | **+0.47** | ok (within $1) |
+| DU_PAPER_REDACTED (paper) | redacted | redacted | redacted | redacted | redacted | redacted | **0.00** | ok — `futures_pnl_in_cash` |
+| U_LIVE_REDACTED (live) | redacted | redacted | redacted | redacted | redacted | redacted | redacted | ok (within tolerance) |
 
 The paper account reconciles exactly when futures P&L is **not** added: it is
-already inside cash (variation margin). Adding it would create a $111,545 error.
-The live account has a $0.47 unexplained residual (N-4).
+already inside cash (variation margin). Adding it would create a large error.
+The live account has a small unexplained residual (N-4).
 
 **Against an IBKR Activity Statement:** no statement file exists in the
 repository or data directory, so an exact line-by-line statement reconciliation
@@ -201,7 +201,7 @@ compare its NAV rows with the local snapshots per date; the importer already
 writes both into the same tables. This is not claimed as done.
 
 Currency: both accounts are USD and all current positions are USD. Accrued
-interest is present (`accrued_cash` 781.64 on the paper account). Commissions
+interest is present (`accrued_cash` redacted on the paper account). Commissions
 are included in transaction net amounts (M-1). Multipliers are applied for
 cost basis (M-2).
 

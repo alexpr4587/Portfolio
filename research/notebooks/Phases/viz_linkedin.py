@@ -197,14 +197,14 @@ def _repo_root() -> Path:
 
 
 def save_linkedin(fig, post, nombre, dpi=100):
-    """Save ``fig`` as a 1080x1350 PNG under ``Linkedin/<post>/<nombre>.png``.
+    """Save ``fig`` as a 1080x1350 PNG under ``docs/assets/linkedin/<post>/<nombre>.png``.
 
     The figure is resized to 10.8 x 13.5 inches so that, at ``dpi=100``, the
     output is exactly 1080 x 1350 pixels (portrait, legible on a phone).
     """
     apply_style()
     fig.set_size_inches(10.8, 13.5)
-    out_dir = _repo_root() / "Linkedin" / post
+    out_dir = _repo_root() / "docs" / "assets" / "linkedin" / post
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{nombre}.png"
     fig.text(

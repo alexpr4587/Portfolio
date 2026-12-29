@@ -1,7 +1,7 @@
 /* ==========================================================================
    Notebook palette — single source of truth for every visualisation.
    Hexes mirror research/notebooks/Phases/phase_utils.py (PALETTE /
-   SERIES_PALETTE) and Portfolio.ipynb (PORTFOLIO_COLORS / cozy_div).
+   SERIES_PALETTE) and archive/Portfolio.ipynb (PORTFOLIO_COLORS / cozy_div).
    Components reference the --q-* / --cat-* CSS tokens defined in
    css/tokens.css so dark/light themes share hues (dark lightens the same
    hues for contrast) and theme switches restyle charts without a rebuild.
@@ -42,7 +42,7 @@ export function catVar(i) {
   return `var(--cat-${n + 1})`;
 }
 
-/** PORTFOLIO_COLORS semantics from Portfolio.ipynb, mapped to our schemes. */
+/** PORTFOLIO_COLORS semantics from archive/Portfolio.ipynb, mapped to our schemes. */
 export const SCHEME_COLORS = {
   book: Q.sage,
   current: Q.sage,

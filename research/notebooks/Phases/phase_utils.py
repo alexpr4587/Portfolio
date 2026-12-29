@@ -101,9 +101,9 @@ def project_root() -> Path:
     for candidate in candidates:
         if (candidate / "research" / "notebooks" / "Phases").exists():
             return candidate
-        if (candidate / "research").exists() and (candidate / "PLAN.md").exists():
+        if (candidate / "research").exists() and (candidate / "src").exists():
             return candidate
-    raise FileNotFoundError("Could not locate the repository root containing research/ and PLAN.md")
+    raise FileNotFoundError("Could not locate the repository root containing research/")
 
 
 def cache_dir() -> Path:

@@ -212,8 +212,8 @@ def test_notebooks_use_pinned_end_date_and_simple_covariance():
     root = Path(__file__).resolve().parents[1]
     cfg = (root / "config" / "research_config.yaml").read_text(encoding="utf-8")
     assert "notebook_backtest_end:" in cfg
-    for name in ("Portfolio.ipynb", "Portfolio-Research.ipynb", "Portfolio-Copy1.ipynb"):
-        nb = json.loads((root / "research" / "notebooks" / name).read_text(encoding="utf-8"))
+    for name in ("Portfolio.ipynb", "Portfolio-Research.ipynb"):
+        nb = json.loads((root / "research" / "notebooks" / "archive" / name).read_text(encoding="utf-8"))
         code = "\n".join("".join(c.get("source", [])) for c in nb["cells"] if c["cell_type"] == "code")
         assert "datetime.today()" not in code
         assert "notebook_backtest_end" in code

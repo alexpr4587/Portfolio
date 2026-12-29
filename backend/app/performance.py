@@ -1,7 +1,7 @@
 """Phase 1 performance: TWR, MWR (XIRR), periodic returns, benchmark.
 
 Kept intentionally small and transparent. This is the *tracking* layer, not the
-risk/optimisation engine. Read the formulas in PLAN.md and rebuild/extend them
+risk/optimisation engine. Read the formulas in docs/history/PLAN.md and rebuild/extend them
 yourself in ``research/`` as a learning exercise.
 """
 

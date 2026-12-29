@@ -272,7 +272,7 @@ Propuesta de nombre único: **"Phase 6" = "Advanced Research"** en labs, docs y 
 - `git status`, `git log --oneline -15`, `git branch -a`, `crontab -l`, `git worktree list`: repo principal en `main` limpio salvo `prompt_opencode_portfolio.md` sin trackear (no tocado); worktree `../Portfolio-audit` en `audit/cleanup`; cron de heartbeat intacto.
 - AST de imports de `backend/app`, `src`, `scripts`, `docs` y notebooks (con `nbformat`/AST, sin imprimir `.ipynb`): sin imports de `src` en backend, sin imports de backend en `src`.
 - `pytest -q tests/test_cross_implementations.py`: 8 passed.
-- `pytest -q` (suite completa en el venv temporal): **190 passed, 1 failed**. El único fallo es el ya registrado en PHASE 1 (`tests/test_build_docs.py::test_companion_docs_have_no_blank_tables_or_none_tickers`) porque `phase6_advanced_metrics.json` guarda la ruta absoluta `/home/alex/TRADING/Portfolio/...` y el companion usa `./...`; no es causado por estos cambios.
+- `pytest -q` (suite completa en el venv temporal): **190 passed, 1 failed**. El único fallo es el ya registrado en PHASE 1 (`tests/test_build_docs.py::test_companion_docs_have_no_blank_tables_or_none_tickers`) porque `phase6_advanced_metrics.json` guarda la ruta absoluta `./...` y el companion usa `./...`; no es causado por estos cambios.
 - `python -m py_compile` de los archivos tocados/importados: OK.
 
 ## 7. Decisiones pendientes (esperando OK)

@@ -2,7 +2,7 @@
 
 This document explains **what every file is for**, how a request flows, how data
 is stored, and where you plug in the models for Phases 2–6. Read it once, then use
-`PLAN.md` as the working manual.
+`docs/history/PLAN.md` as the working manual.
 
 ---
 
@@ -44,7 +44,7 @@ into a new backend module. The Phase 1 app never pretends to do the models.
 Portfolio/
 ├── README.md                     quickstart + module/phase table
 ├── ARCHITECTURE.md               this file
-├── PLAN.md                       checklist, dashboard mechanics, DATABANK/IBKR manual,
+├── docs/history/PLAN.md          checklist, dashboard mechanics, DATABANK/IBKR manual,
 │                                 data-science learning path, model recipes
 ├── requirements.txt              runtime dependencies (API, broker, data)
 ├── requirements-research.txt     notebooks, plotting, modelling extras
@@ -220,7 +220,7 @@ flows the app says so explicitly instead of inventing a number.
 normalises both series to an index of 100 at the start. Excess = TWR − benchmark.
 
 These formulas are explained again, with worked examples and exercises, in
-`PLAN.md` §6.
+`docs/history/PLAN.md` §6.
 
 ---
 
@@ -270,4 +270,4 @@ case, and (d) a deterministic output. Until then it stays in `research/`.
   yfinance; if the gateway is down, the dashboard still renders the last book and
   shows a clear connection error.
 
-See `PLAN.md` §11 for the operational runbook.
+See `docs/history/PLAN.md` §11 for the operational runbook.
