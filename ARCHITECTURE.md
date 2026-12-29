@@ -1,273 +1,319 @@
-# Architecture — explainable file by file
+# Architecture — three systems, data flows and directory map
 
-This document explains **what every file is for**, how a request flows, how data
-is stored, and where you plug in the models for Phases 2–6. Read it once, then use
-`docs/history/PLAN.md` as the working manual.
-
----
-
-## 1. One-screen mental model
-
-```
-          ┌──────────────────────────── Browser ────────────────────────────┐
-          │  frontend/index.html + css/ + js/  (modular vanilla terminal)    │
-          └───────────────▲─────────────────────────────────────────────────┘
-                          │  JSON over same-origin /api/*
-          ┌───────────────┴─────────────────────────────────────────────────┐
-          │                     FastAPI  (backend/app/main.py)              │
-          │  status · sync · overview · positions · books · performance     │
-          │  import · exports · databank + benchmark diagnostics            │
-          └───────┬───────────────────────┬──────────────────────┬──────────┘
-                  │                       │                      │
-        ┌─────────▼─────────┐   ┌─────────▼─────────┐   ┌────────▼─────────┐
-        │  IBKR client      │   │  SQLite book      │   │  Benchmarks      │
-        │  ibkr.py          │   │  db.py + queries  │   │  benchmarks.py   │
-        │  (read-only)      │   │  data/portfolio.db│   │ cache→lake→yf    │
-        └─────────┬─────────┘   └─────────▲─────────┘   └────────┬─────────┘
-                  │                       │                      │
-        ┌─────────▼─────────┐   ┌─────────┴─────────┐   ┌────────▼─────────┐
-        │ ib-gateway        │   │ ingest.py         │   │ DATABANK (RO)    │
-        │ container :4004   │   │ importers.py      │   │ Parquet + DuckDB │
-        │ paper account     │   │ performance.py    │   │ Silver / Gold    │
-        └───────────────────┘   └───────────────────┘   └──────────────────┘
-```
-
-**Design rule:** the dashboard is a *reporting and tracking* layer. All modelling
-(VaR, factors, optimisation, ML) lives in `research/` and, when mature, graduates
-into a new backend module. The Phase 1 app never pretends to do the models.
+This document describes the repository as it actually exists today: a web
+dashboard, a reusable research library, and a set of offline research labs.
+It replaces the earlier Phase 1-only architecture note and points to current
+documentation instead of `docs/history/PLAN.md`.
 
 ---
 
-## 2. Directory tree with purpose
+## 1. The three systems
+
+| System | Location | Runtime role | Depends on |
+|---|---|---|---|
+| **Portfolio OS app** | `backend/app/`, `frontend/` | FastAPI API, SQLite book of record, read-only IBKR sync, statement import, dashboard analytics, vanilla JS UI | `requirements.txt`; does **not** import `src/` |
+| **Research library** | `src/` | Reusable Python estimators, optimizers, portfolio engine, pipeline, advanced models, forecast evaluation | Research dependencies |
+| **Research labs** | `research/notebooks/Phases/`, `research/notebooks/Quant-Research-Stack.ipynb` | Offline, reproducible six-phase experiments on a frozen snapshot; write results JSON and model cards | `requirements-research.txt`, frozen snapshot, generated book exports |
+
+Boundaries are deliberate:
+
+- The Docker image copies only `backend/` and `frontend/`, so the app cannot
+  depend on `src/` at runtime.
+- The app runs its own dashboard pipeline over the user's book and local price
+  sources. It is not a thin wrapper around the notebooks.
+- The labs are research-only. They do not touch IBKR, the live SQLite database,
+  or app routes. Some models are conceptually graduated to `backend/app/`, but
+  the two implementations are separate and cross-tested where they overlap.
+- `docs/build_*.py` and `scripts/*` generate documentation and verify
+  consistency; they are build/check tooling, not a fourth runtime system.
+
+### System boundaries at a glance
 
 ```
+┌───────────────────────── Portfolio OS app ─────────────────────────┐
+│ Browser (frontend/)                                                │
+│   │ same-origin /api/*                                             │
+│   ▼                                                                │
+│ FastAPI (backend/app/main.py)                                      │
+│   ├─ read-only IBKR sync ──► ib-gateway (optional)                 │
+│   ├─ Activity Statement / cash-flow CSV import                     │
+│   ├─ SQLite book of record: data/portfolio.db                      │
+│   ├─ performance / analytics / risk / fundamentals / optimizer     │
+│   ├─ quant builders / advanced diagnostics / journal               │
+│   └─ benchmark prices: SQLite cache → DATABANK → yfinance          │
+└────────────────────────────────────────────────────────────────────┘
+             │ no code dependency               │ separate workspace
+             ▼                                  ▼
+┌───────────────────────── Research stack ───────────────────────────┐
+│ Frozen snapshot research/data/snapshots/YYYY-MM-DD/                │
+│   → phase_utils.py (loaders, risk-free series)                     │
+│   → Phase 1 book.py → canonical book exports research/data/book_*  │
+│   → Phase 2..6 notebooks + src/ library                            │
+│   → research/results/*.json, model cards, companions              │
+│   → docs builders, feature status, consistency checks              │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 2. Data flows
+
+### 2.1 App: live sync path
+
+1. `POST /api/sync` takes `SYNC_LOCK` so two syncs never overlap.
+2. `ingest.sync_from_ibkr()` creates a `sync_runs` row.
+3. `ibkr.fetch_snapshot()` connects with `readonly=True`, reads account
+   summary/positions/executions, enforces the paper guard when configured, and
+   disconnects in `finally`.
+4. `ingest` upserts accounts, same-day snapshots, positions and new
+   transactions. Same-day broker rows are authoritative; imported rows are not
+   deleted by a sync.
+5. The API clears its short-lived response cache.
+
+### 2.2 App: offline / demo path
+
+1. `POST /api/import/statement` reads an uploaded CSV up to the configured size
+   limit.
+2. `importers.parse_statement()` recognises either an IBKR Activity Statement
+   (sectioned CSV: trades, cash flows, NAV, open positions) or a simple
+   `date,kind,symbol,amount,currency,description` cash-flow CSV.
+3. `apply_import()` resolves the account (from the statement, request, or the
+   existing single account), enforces the paper-account guard, and upserts rows
+   idempotently using synthetic external ids.
+4. `examples/demo_statement.csv` is a fictional Activity Statement that exercises
+   this path without IBKR. With no network, the book and statement views still
+   work; benchmark-dependent panels report coverage warnings.
+
+### 2.3 App: dashboard compute path
+
+Read endpoints open SQLite and compute from the book of record:
+
+- `queries.py` shapes overview, positions, transactions, cash flows, sync
+  history and account selection.
+- `performance.py` builds the flow-adjusted TWR index, MWR/XIRR when eligible,
+  periodic returns and benchmark comparison.
+- `analytics.py` builds exposures, concentration, return histories, correlations
+  and factor summaries from the book plus local price histories.
+- `risk.py` builds volatility, drawdown, VaR/ES, beta/alpha and risk
+  contributions. It distinguishes canonical Sharpe from the explicitly labelled
+  zero-risk-free dashboard variant.
+- `fundamentals.py` uses a local SEC/DATABANK fundamentals source if present and
+  reports explicit `n/a`/unavailable states when it is absent.
+- `optimizer.py` builds construction comparisons over symbols with local price
+  history, with coverage diagnostics.
+- `quant.py` builds Monte Carlo, Black-Litterman, frontier, factor, risk-chart,
+  stress, covariance, tail and walk-forward panels.
+- `advanced.py` builds dashboard versions of PCA/regime/clustering and related
+  diagnostics.
+- `journal.py` is the only user-authored write path besides imports/settings.
+
+Heavy compute endpoints use a short in-memory TTL cache; sync and import clear
+it. Static files are mounted last so `/api/*` routes win.
+
+### 2.4 Research pipeline
+
+1. `research/notebooks/Phases/phase_utils.py` loads the dated frozen snapshot and
+   constructs the causal risk-free series (`^IRX` preferred, `^TNX` fallback).
+2. Phase 1 runs the accounting simulation and `book.py` writes canonical exports
+   (`buy_and_hold`, `rebalanced_daily`, `rebalanced_monthly`) under
+   `research/data/` (gitignored).
+3. Phases 2–6 load those exports and/or the snapshot, execute the models, and
+   write `research/results/phaseN_*_metrics.json` (plus some Parquet/JSON
+   artifacts).
+4. `scripts/run_all.py` executes the active notebooks in dependency order and
+   records commit, snapshot, package versions, seeds, runtimes and error counts
+   in `research/results/run_manifest.json`.
+5. `docs/build_docs.py` renders companion Markdown from templates + results JSON;
+   phase number helpers (`docs/build_numbers*.py`) keep tables aligned with
+   results.
+6. `features_status.yaml` is the source of truth for built/partial/planned
+   status; `scripts/render_features.py` derives both
+   `research/docs/features_status_generated.md` and `docs/PROJECT_STATUS.md`.
+7. `docs/build_readme.py` renders `README.md` including its result-backed cheat
+   sheet.
+8. Checks: `scripts/check_consistency.py` validates data/book/status consistency;
+   `scripts/check_doc_numbers.py` rejects undocumented numeric claims in current
+   docs; `pytest` covers both research math and app behavior.
+
+### 2.5 App versus research math
+
+Several ideas exist in both systems: covariance/shrinkage, minimum variance,
+risk parity, HRP, Black-Litterman, max Sharpe, VaR/ES, PCA and regime models.
+`tests/test_cross_implementations.py` compares key implementations on the same
+inputs and documents real differences (for example HRP tree construction, a
+legacy inverse-volatility helper that is not risk parity, and different default
+caps). Do not assume one implementation silently replaces the other.
+
+---
+
+## 3. `PROJECT_STRUCTURE` — directory map
+
+```text
 Portfolio/
-├── README.md                     quickstart + module/phase table
+├── README.md                     generated overview, demo, reproduction, caveats
 ├── ARCHITECTURE.md               this file
-├── docs/history/PLAN.md          checklist, dashboard mechanics, DATABANK/IBKR manual,
-│                                 data-science learning path, model recipes
-├── requirements.txt              runtime dependencies (API, broker, data)
-├── requirements-research.txt     notebooks, plotting, modelling extras
-├── pyproject.toml                project metadata / ruff / pytest config
-├── .env.example                  all configuration, no secrets (gateway owns login)
-├── .gitignore                    ignores .env, data/, notebooks checkpoints
-├── Dockerfile                    python:3.12-slim image for the API + static UI
-├── docker-compose.yml            joins external tapedeck_default network (IBKR)
-├── Makefile                      tiny developer shortcuts
+├── Makefile                      dev, tests, research runner, checks, docs target
+├── Dockerfile                    python slim image for backend + frontend only
+├── docker-compose.yml            app + read-only IBKR network wiring
+├── docker-compose.ibkr-live.yml  optional read-only live gateway setup
+├── requirements.txt              app/runtime dependencies
+├── requirements-research.txt     notebooks, modelling, tests
+├── pyproject.toml                project metadata, ruff/pytest configuration
+├── .env.example                  documented environment variables, no secrets
+├── examples/
+│   └── demo_statement.csv        synthetic Activity Statement for no-IBKR demo
 │
-├── backend/
-│   └── app/
-│       ├── __init__.py
-│       ├── config.py             env → immutable Settings; path resolution; paper guard
-│       ├── db.py                 SQLite schema, connection context, counts
-│       ├── classify.py           stock/ETF/future/option classification
-│       ├── ibkr.py               read-only IB connection: summary, positions, executions
-│       ├── ingest.py             live sync → upsert account/snapshot/positions/trades
-│       ├── importers.py          tolerant IBKR Activity Statement CSV parser + persistence
-│       ├── queries.py            read-side shaping for overview/positions/books
-│       ├── benchmarks.py         cache → DATABANK Silver → yfinance; normalized series
-│       ├── performance.py        TWR, MWR (XIRR), periodic returns, benchmark compare
-│       └── main.py               FastAPI routes, static mount, CSV exports
+├── backend/app/
+│   ├── main.py                   FastAPI routes, static mount, response cache
+│   ├── config.py                 env → immutable Settings; paper guard settings
+│   ├── db.py                     SQLite schema, migrations, connection helpers
+│   ├── classify.py               asset-class classification helpers
+│   ├── ibkr.py                   read-only IBKR connection and snapshot fetch
+│   ├── ingest.py                 live sync persistence
+│   ├── importers.py              Activity Statement / cash-flow CSV parser
+│   ├── queries.py                read-side book shaping and account selection
+│   ├── benchmarks.py             cache → DATABANK → yfinance benchmark series
+│   ├── performance.py            TWR, MWR/XIRR, periodic returns, benchmark math
+│   ├── analytics.py              exposures, concentration, returns, correlations
+│   ├── risk.py                   volatility, drawdown, VaR/ES, beta/alpha
+│   ├── fundamentals.py           statement/fundamental metrics and reverse DCF
+│   ├── optimizer.py              construction comparisons over book price history
+│   ├── quant.py                  quant-lab builders and walk-forward
+│   ├── advanced.py               dashboard advanced diagnostics
+│   └── journal.py                journal CRUD
 │
-├── frontend/                     no build step; native ES modules
-│   ├── index.html                app shell: sidebar, topbar, content, footer
-│   ├── css/
-│   │   ├── tokens.css            dark/light design tokens
-│   │   ├── base.css              reset, typography, utilities
-│   │   ├── layout.css            app shell, sidebar, topbar, responsive grids
-│   │   ├── components.css        buttons, panels, tables, charts, states, modal
-│   │   └── views.css             view-specific layout + density modes
+├── frontend/                     vanilla HTML/CSS/ES modules; no build step
+│   ├── index.html                app shell
+│   ├── css/                      tokens, base, layout, components, views
 │   └── js/
-│       ├── main.js               bootstrap, shell wiring, auto-refresh
-│       ├── router.js             hash routes + navigation model
-│       ├── store.js              central state + subscriptions
-│       ├── data.js               API loaders with loading/error flags
-│       ├── api.js                fetch wrapper + ApiError
-│       ├── format.js             money/percent/date/status formatting
-│       ├── dom.js                small DOM/SVG builders
-│       ├── icons.js              inline SVG icon set
-│       ├── preferences.js        localStorage theme/density/defaults
-│       ├── actions.js            sync / refresh / import actions
-│       ├── components/           panel, table, chart, status, filters, modal, toast
+│       ├── main.js, router.js, store.js, data.js, api.js, actions.js
+│       ├── format.js, dom.js, icons.js, palette.js, preferences.js
+│       ├── components/           chart, series, table, panel, modal, filters...
 │       └── views/                overview, portfolio, analytics, risk, research,
-│                                 construction, journal, data, settings
+│                                 construction, quantlab, journal, data, settings
 │
-├── data/                         (gitignored) portfolio.db, exports
-│   └── .gitkeep
+├── src/                          research library (separate from app)
+│   ├── estimators.py             covariance/shrinkage/Bayesian helpers
+│   ├── optimizers.py             optimizers, BL, Kelly, CVaR LP, backtest
+│   ├── factors.py                factor construction helpers
+│   ├── portfolio_engine.py       walk-forward engine and performance helpers
+│   ├── portfolio_pipeline.py     reusable pipeline orchestration
+│   ├── advanced.py               PCA/regime/forecast/clustering helpers
+│   └── forecast_eval.py          forecast metrics and DM evaluation helpers
 │
-├── research/                     YOUR workspace
-│   ├── README.md                 notebook/model workflow
-│   ├── docs/
-│   │   ├── databank_guide.md     lake schemas, paths, query recipes
-│   │   └── ibkr_guide.md         gateway + ib_async + Flex/CSV recipes
-│   ├── notebooks/
-│   │   ├── 00_databank_tour.ipynb
-│   │   ├── 01_portfolio_data.ipynb
-│   │   └── _template_model.ipynb
-│   ├── models/                   calibrated artefacts + model cards (README)
-│   ├── data/                     intermediate parquet/csv (gitignored)
-│   └── theses/                   one Markdown file per company (Phase 6)
+├── research/
+│   ├── README.md                 research workspace guide
+│   ├── docs/                     databank/ibkr guides, generated feature map
+│   ├── config/                   phase-specific JSON configs and factor universe
+│   ├── data/                     gitignored snapshot/exports + versioned fixtures
+│   ├── models/                   calibrated artifacts and model cards
+│   ├── theses/                   company thesis notes and template
+│   ├── results/                  executed metrics JSON, artifacts, run manifest
+│   └── notebooks/
+│       ├── Quant-Research-Stack.ipynb      master map and manifest scorecard
+│       ├── 00_databank_tour.ipynb          lake tour
+│       ├── 01_portfolio_data.ipynb         book/TWR walkthrough
+│       ├── ibkr_connect.ipynb              optional IBKR inspection
+│       ├── _template_model.ipynb           new-model template
+│       ├── archive/                        archived legacy notebooks
+│       └── Phases/
+│           ├── 01..06_*_lab.ipynb          six executable phase labs
+│           ├── 01..06_*_lab.md             generated companions (do not hand-edit)
+│           ├── phase_utils.py              snapshot loaders + rf helpers
+│           ├── book.py                     canonical book exports
+│           ├── viz_linkedin.py             chart/export helper
+│           └── README.md                   lab index
 │
-└── scripts/
-    ├── run_dev.sh                launch uvicorn on APP_HOST:APP_PORT
-    ├── sync.sh                   curl the sync endpoint (cron-friendly)
-    ├── resolve_ib_host.sh        print the gateway container IP
-    ├── install_service.sh        install/enable the app systemd --user unit
-    ├── tailscale_proxy.sh        tailnet-only socat proxy → 127.0.0.1:8420
-    ├── install_tailscale_proxy.sh  install/enable the systemd --user proxy
-    └── systemd/
-        ├── portfolio-os.service
-        └── portfolio-tailscale-proxy.service
+├── config/
+│   └── research_config.yaml      central research parameters (assumptions source)
+│
+├── docs/
+│   ├── METHODS.md, DATA_DICTIONARY.md, DEVELOPMENT.md, PROJECT_STATUS.md
+│   ├── GUIA_DE_ESTUDIO.md        Spanish study guide
+│   ├── ASSUMPTIONS.md            generated parameter register
+│   ├── LIMITATIONS.md, GLOSSARY.md, CHANGELOG.md
+│   ├── build_docs.py             companion + assumptions generator
+│   ├── build_numbers*.py         phase number renderers
+│   ├── build_readme.py           README generator
+│   ├── templates/                phase companion/model-card templates
+│   ├── assets/linkedin/          chart images
+│   ├── history/                  historical audit/plan summaries (not current)
+│   ├── audit/                    phase audit reports
+│   ├── audit_progress.md         running audit log
+│   └── audit_inventory.csv       phase inventory evidence
+│
+├── scripts/
+│   ├── run_all.py                notebook runner + manifest
+│   ├── check_consistency.py      full/static consistency checks
+│   ├── check_doc_numbers.py      numeric-claim checker
+│   ├── render_features.py        generated feature map + PROJECT_STATUS
+│   ├── capture_screenshots.py    UI screenshot helper
+│   ├── run_dev.sh, sync.sh       local server / read-only sync helper
+│   ├── resolve_ib_host.sh        gateway IP helper
+│   ├── seed_instrument_meta.py   instrument metadata seed
+│   └── systemd/, tailscale helpers
+│
+├── data/                         gitignored SQLite DB and exports
+└── tests/                        backend, research, docs, frontend chart tests
 ```
-
----
-
-## 3. Request lifecycle
-
-### `POST /api/sync` — live broker snapshot
-1. `main.sync()` takes an `asyncio.Lock` (so two syncs never collide).
-2. `ingest.sync_from_ibkr()` opens a `sync_runs` row with status `running`.
-3. `ibkr.fetch_snapshot()`:
-   - connects with `readonly=True`, a dedicated `clientId` (default 41);
-   - waits briefly for account/portfolio streams to settle;
-   - reads `managedAccounts`, `accountSummary`, `portfolio()`, `reqExecutions`;
-   - enforces the paper guard (`DU*`);
-   - derives PnL from the portfolio if the summary omits those tags;
-   - always disconnects in `finally`.
-4. `ingest` upserts `accounts`, today's `account_snapshots`, today's `positions`,
-   and any new `transactions` (execution ids dedupe).
-5. `sync_runs` is closed `ok`/`error`. The endpoint returns a small summary.
-
-### `POST /api/import/statement` — durable history
-1. Upload is size-checked (≤ 25 MB) and parsed by `importers.parse_statement`.
-2. If the file is an Activity Statement (sectioned CSV), it extracts:
-   - `Trades` / `Transactions` → transactions,
-   - `Deposits & Withdrawals`, `Dividends`, `Interest`, `Fees`, `Taxes`,
-     `Cash Transactions` → cash flows,
-   - `Change in NAV` / `NAV` → dated snapshots,
-   - `Open Positions` → dated positions.
-3. Otherwise it tries a canonical cash-flow CSV (`date,kind,amount,...`).
-4. `apply_import()` resolves/creates the account and upserts idempotently
-   (synthetic ids are hashes, so re-importing the same file inserts nothing new).
-
-### `GET /api/performance` — tracking math
-`performance.build_performance()`:
-- loads dated snapshots and deposit/withdrawal flows,
-- builds a **TWR index** (flow-adjusted daily chaining),
-- computes **MWR** as XIRR (annualised),
-- aggregates monthly/annual returns from the index,
-- asks `benchmarks.get_benchmark_series()` for the same window,
-- returns series for the chart plus a metrics block and human notes.
-
-### `GET /api/overview` / `positions` / `transactions` / `cashflows`
-Pure reads from SQLite shaped by `queries.py`. No network calls.
 
 ---
 
 ## 4. Book of record (SQLite)
 
-`data/portfolio.db` is the transactional store. It is deliberately simple and
-portable. Research notebooks export it to Parquet and query with DuckDB, mirroring
-DATABANK's medallion workflow.
+`data/portfolio.db` (or the path configured by `PORTFOLIO_DATA_DIR`) is a
+single-user transactional store. Research notebooks use their own frozen snapshot
+and exports instead; they do not read the live book unless a notebook such as
+`01_portfolio_data.ipynb` is explicitly opened against it.
 
-| Table | Grain | Key columns | Why |
-|-------|-------|-------------|-----|
-| `accounts` | one row per IBKR account | `account_id`, `is_paper` | identity + paper guard |
-| `account_snapshots` | one row per account per day | `as_of`, `net_liquidation`, `cash`, PnL | performance time series |
-| `positions` | one row per account/day/instrument | `symbol`, `position`, `market_value`, `asset_class` | history + allocation |
-| `transactions` | one row per execution | `exec_id`, `side`, `quantity`, `price` | trade ledger |
-| `cash_flows` | one row per cash event | `flow_date`, `kind`, `amount` | dividends, deposits, TWR/MWR |
-| `sync_runs` | one row per sync attempt | `status`, counts | observability |
-| `instrument_meta` | one row per symbol | `asset_class`, `sector` | manual overrides |
-| `benchmark_prices` | symbol/date | `close`, `source` | offline, reproducible benchmark cache |
+Key tables (full column detail in `docs/DATA_DICTIONARY.md`):
 
-**Sign convention for `cash_flows`:** `amount` is the signed cash impact on the
-account: `deposit > 0`, `withdrawal < 0`, `dividend`/`interest`/`other` signed,
-`fee`/`tax < 0`. So `capital_contributed = Σamount` over deposit/withdrawal rows
-and TWR/XIRR read the sign directly. A schema migration normalises legacy rows
-that stored withdrawals as positive magnitudes.
+- `accounts`, `account_snapshots`, `positions`, `transactions`, `cash_flows`,
+  `sync_runs`, `instrument_meta`, `benchmark_prices`, `journal_entries`.
 
-### Why SQLite and not Postgres?
-A single user, a few thousand rows, zero operations. SQLite is a file you can
-copy, inspect, and query from pandas in one line. If this ever needs concurrency,
-`db.py` is the only place to change.
+Important conventions:
+
+- `cash_flows.amount` is signed cash impact: deposits positive,
+  withdrawals/fees/taxes negative, dividends/interest signed. Migrations
+  normalise legacy magnitudes.
+- Positions are keyed by account/date/symbol/sec_type/currency/con_id, so two
+  contracts on the same underlying do not collapse.
+- Statement import is idempotent; re-importing the same file inserts nothing new.
+- The selected account is the one with the newest snapshot; there is no account
+  switcher in the UI.
 
 ---
 
-## 5. Phase 1 math (transparent, intentionally small)
+## 5. Configuration and safety
 
-**TWR (time-weighted return)** — removes the effect of deposits/withdrawals:
-
-```
-for each consecutive snapshot pair (V_{t-1}, V_t):
-    F_t = net external flow in (t-1, t]      # deposits − withdrawals
-    r_t = (V_t − F_t) / V_{t-1} − 1
-    index_t = index_{t-1} × (1 + r_t)
-TWR = index_last − 1
-```
-
-**MWR (money-weighted return)** — XIRR of external flows plus the terminal value:
-
-```
-NPV(r) = Σ  cf_i / (1 + r)^(days_i / 365) = 0
-cf: −start_value, −deposits, +withdrawals, +end_value
-```
-
-MWR is **annualised**. With only one snapshot it is undefined; with no imported
-flows the app says so explicitly instead of inventing a number.
-
-**Benchmark comparison** uses adjusted closes over the same date window and
-normalises both series to an index of 100 at the start. Excess = TWR − benchmark.
-
-These formulas are explained again, with worked examples and exercises, in
-`docs/history/PLAN.md` §6.
+- Runtime environment: `.env` copied from `.env.example`; gateway owns IBKR
+  credentials, so the app stores no brokerage username/password.
+- Read-only broker: `ibkr.py` connects with `readonly=True`; no order methods or
+  order endpoints exist.
+- Paper guard: `REQUIRE_PAPER=true` refuses non-`DU*` account imports unless
+  explicitly lifted.
+- App data path: `PORTFOLIO_DATA_DIR`; default `./data`.
+- Research parameters: `config/research_config.yaml` plus
+  `research/config/*.json`. `docs/ASSUMPTIONS.md` is generated from the YAML.
+- Snapshot and derived research data are gitignored; clean-clone checks use
+  `make check-ci` and `make smoke`.
+- No FX conversion is performed in the dashboard; non-base currency positions
+  and cash flows are summed with an explicit warning.
 
 ---
 
-## 6. Where Phases 2–6 plug in
+## 6. Where to extend a model
 
-All six modules now run their own backend pipeline from the book of record: `analytics.py` (P2), `risk.py` (P3), `fundamentals.py` (P4), `optimizer.py` (P5), `advanced.py` + `journal.py` (P6). The graduation pattern, for extending them:
+1. Prototype in a phase notebook with a toy/hand-computed check and explicit
+   assumptions.
+2. Write a model card in `research/models/` and record limitations.
+3. Put reusable code in `src/` if labs need it; add unit tests.
+4. Medal only after it has a fixed input schema, documented formula/version,
+   toy-case test, deterministic output and limitations note.
+5. If graduating to the dashboard, add a focused module in `backend/app/`, route
+   in `main.py`, frontend view/component and backend tests. Keep the boundary:
+   the app must not import `src/`.
+6. Update `features_status.yaml`, run `scripts/render_features.py`, update docs
+   and run the relevant checks.
 
-```
-research/notebooks/02_analytics_lab.ipynb
-        │  (explore, validate, write tests)
-        ▼
-backend/app/analytics.py         new read module: allocation, exposure, correlation
-        │
-        ▼
-GET /api/analytics                new route in main.py
-        │
-        ▼
-frontend/js/views/<module>.js     wire the real view to the new route
-```
-
-Same pattern for:
-
-| Phase | Backend module (suggested) | Notebook | Key data |
-|-------|---------------------------|----------|----------|
-| 2 Analytics | `analytics.py` | `02_analytics_lab.ipynb` | positions + DATABANK prices |
-| 3 Risk | `risk.py` | `03_risk_lab.ipynb` | returns matrix, weights |
-| 4 Fundamentals | `fundamentals.py` | `04_fundamentals_lab.ipynb` | DATABANK SEC fundamentals |
-| 5 Construction | `optimizer.py` | `05_construction_lab.ipynb` | covariance + constraints |
-| 6 Journal | `journal.py` + new table | `06_journal.ipynb` | positions + Markdown theses |
-
-**Rule of thumb:** a model is ready to leave the notebook when it has (a) a fixed
-input schema, (b) a documented formula/version, (c) a unit test on a known toy
-case, and (d) a deterministic output. Until then it stays in `research/`.
-
----
-
-## 7. Safety and operations
-
-- **Read-only broker:** `ibkr.py` imports only `IB` and `ExecutionFilter`; no
-  order methods are called. `readonly=True` is passed on connect.
-- **Paper guard:** `config.Settings.require_paper` + account prefix check.
-- **Client id isolation:** tapedeck uses `1`; this app defaults to `41`. Change
-  `IB_CLIENT_ID` if you run more tools.
-- **No secrets here:** the gateway container logs in; this app needs only
-  host/port/client id.
-- **Graceful degradation:** if DATABANK is absent, benchmarks fall back to
-  yfinance; if the gateway is down, the dashboard still renders the last book and
-  shows a clear connection error.
-
-See `docs/history/PLAN.md` §11 for the operational runbook.
+See `docs/METHODS.md` for formulas/tests and `docs/DEVELOPMENT.md` for commands.

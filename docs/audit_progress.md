@@ -217,3 +217,30 @@ Estado: **ejecutada y verificada** (commit pendiente/realizado en `audit/cleanup
 - `make smoke`: **passed** (1/1 notebook, 0 errores, 3.96 s).
 - `scripts/check_doc_numbers.py`: 16 tokens sin documentar, todos en este `docs/audit_progress.md` temporal; los informes históricos movidos a `docs/history/` ya no se escanean.
 - No se tocaron datos originales, snapshot, `.env`, DB, crontab ni repo principal.
+
+## PHASE 5 — Documentación actual y actualización del README (2026-12-29)
+
+Estado: **implementada y verificada**; sin tocar datos, snapshot, `.env`, DB, crontab ni repo principal. Cambios en `audit/cleanup`.
+
+### Entregables
+
+- `README.md` regenerado por `docs/build_readme.py`: qué es, qué funciona, instalación, demo sin IBKR, reproducción, limitaciones y cheat sheet de números desde JSON.
+- `ARCHITECTURE.md`: los tres sistemas, flujos app/import/compute/research, mapa `PROJECT_STRUCTURE`, SQLite, seguridad y guía de extensión.
+- `docs/METHODS.md`: fórmulas, supuestos, interpretación, limitaciones, archivo y test por método/fase.
+- Nuevos: `docs/DATA_DICTIONARY.md` (SQLite, extractos, snapshot, derivados, configs y resultados), `docs/DEVELOPMENT.md` (setup, demo, tests, checks, generadores y flujo), `docs/GUIA_DE_ESTUDIO.md` (orden de lectura, ejemplos a mano y 20 preguntas de entrevista).
+- `docs/PROJECT_STATUS.md` y `research/docs/features_status_generated.md` generados desde `features_status.yaml` por `scripts/render_features.py` con `--check`.
+- `examples/demo_statement.csv`: extracto sintético `DU0000000` (5 snapshots, 3 posiciones, 3 transacciones, 3 flujos) que alimenta la demo offline documentada.
+- `SUMMARY.md` movido a `docs/history/SUMMARY.md`; creado `docs/history/README.md` para separar histórico de documentación actual.
+- `scripts/check_doc_numbers.py` actualizado: sin `SUMMARY.md` raíz y excluyendo `docs/audit_progress.md`; `docs/history/` fuera de escaneo.
+- Tests añadidos: generadores README/estado de features (`tests/test_docs_generators.py`) e import idempotente del CSV demo (`tests/test_backend_importers.py`).
+
+### Evidencia
+
+- `python -m pytest -q`: **206 passed, 2 warnings**.
+- `scripts/check_consistency.py --skip-data --write-report /tmp/consistency_report.json`: **PASSED (0 error(s))**.
+- `scripts/run_all.py --smoke --manifest /tmp/quant_research_run_manifest.json`: **passed** (1/1 notebook, 0 errores, 4.03 s).
+- `docs/build_readme.py --check`: README coincide.
+- `docs/build_docs.py --check`: **ALL COMPANIONS MATCH** (6 fases).
+- `scripts/render_features.py --check`: ambos documentos generados coinciden con `features_status.yaml` (95 features).
+- `scripts/check_doc_numbers.py`: **PASSED** (17 archivos escaneados).
+- No se tocaron `.env`, `data/portfolio.db`, statements, snapshot, crontab ni el repo principal.

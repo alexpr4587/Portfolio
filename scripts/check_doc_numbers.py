@@ -2,10 +2,14 @@
 """Check that generated docs contain no hand-typed result numbers.
 
 Collects allowed numeric values from executed results JSON and config files,
-then scans docs/SUMMARY.md/README.md/research/notebooks/Phases/*.md for numeric
+then scans docs/*.md, README.md and research/notebooks/Phases/*.md for numeric
 tokens. Tokens that are years, dates, section numbers, or exact static constants
 are allowed. Any other numeric token must match an allowed value within raw
 1e-6 or its own display precision.
+
+``docs/audit_progress.md`` is an audit log of command evidence, not a research
+or product claim, so it is excluded. Historical documents under docs/history/
+are also outside this check.
 """
 
 from __future__ import annotations
@@ -94,8 +98,11 @@ def match_value(values, token, value):
 def main() -> int:
     values = load_allowed()
     files = []
-    files.extend(sorted((ROOT / "docs").glob("*.md")))
-    files.append(ROOT / "SUMMARY.md")
+    files.extend(
+        path
+        for path in sorted((ROOT / "docs").glob("*.md"))
+        if path.name != "audit_progress.md"
+    )
     files.append(ROOT / "README.md")
     files.extend(sorted((ROOT / "research/notebooks/Phases").glob("*.md")))
     errors = []

@@ -1,0 +1,22 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Account,DU0000000
+Deposits & Withdrawals,Header,Currency,Date,Type,Amount,Description
+Deposits & Withdrawals,Data,USD,2026-01-02,Deposits,100000.00,SYNTHETIC DEMO FUNDING
+Trades,Header,Symbol,Date/Time,Buy/Sell,Quantity,T Price,Comm/Fee,Asset Category,Currency,Exchange,Net Amount
+Trades,Data,AAPL,2026-01-05 10:00:00,BUY,100,180.00,0.00,Stocks,USD,NASDAQ,-18000.00
+Trades,Data,MSFT,2026-01-05 10:05:00,BUY,100,400.00,0.00,Stocks,USD,NASDAQ,-40000.00
+Trades,Data,SPY,2026-01-05 10:10:00,BUY,50,500.00,0.00,ETFs,USD,ARCA,-25000.00
+Cash Transactions,Header,Currency,Date,Type,Description,Amount
+Cash Transactions,Data,USD,2026-01-08,Dividends,SYNTHETIC SPY DIVIDEND,50.00
+Fees,Header,Currency,Date,Description,Amount
+Fees,Data,USD,2026-01-09,SYNTHETIC MARKET DATA FEE,-5.00
+Change in NAV,Header,Date,Ending Value,Ending Cash
+Change in NAV,Data,2026-01-05,100500,17000
+Change in NAV,Data,2026-01-06,101200,17000
+Change in NAV,Data,2026-01-07,99700,17000
+Change in NAV,Data,2026-01-08,102550,17050
+Change in NAV,Data,2026-01-09,103045,17045
+Open Positions,Header,Symbol,Asset Category,Currency,Quantity,Cost Price,Mark Price,Value,Unrealized P/L,Exchange
+Open Positions,Data,AAPL,Stocks,USD,100,180.00,190.00,19000.00,1000.00,NASDAQ
+Open Positions,Data,MSFT,Stocks,USD,100,400.00,415.00,41500.00,1500.00,NASDAQ
+Open Positions,Data,SPY,ETFs,USD,50,500.00,510.00,25500.00,500.00,ARCA
