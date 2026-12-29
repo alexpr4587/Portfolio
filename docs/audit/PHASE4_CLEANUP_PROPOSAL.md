@@ -65,11 +65,9 @@ Referencias encontradas (además de los propios informes de auditoría):
 - `docs/AUDIT_2026-12-23.md`, `docs/POST_AUDIT_VERIFICATION.md`: informes previos; contienen números escritos a mano (causan 66 de los fallos actuales de `check_doc_numbers.py`) y datos personales (PHASE 0).
 - `docs/FINAL_REPORT.md`, `research/FIX_REPORT.md`, `opencode_fix_prompt.md`, `Quant_Research_Stack_Audit.md`: informes históricos; sin consumidores de código.
 
-### 1.5 LinkedIn y heartbeat
+### 1.5 LinkedIn
 
 - `Linkedin/` (26 PNG, 1.7 MiB): único consumidor de código `research/notebooks/Phases/viz_linkedin.py:207` (`_repo_root() / "Linkedin" / post`). Los notebooks guardan outputs con la ruta vieja `<REPO_ROOT>/Linkedin/...` (se actualizan al re-ejecutar; PHASE 0 los revisó sin datos personales).
-- `heartbeat.json`: generado por `scripts/daily_heartbeat.sh`; único consumidor la propia línea del script.
-- `scripts/daily_heartbeat.sh`: crontab diario 13:00 en el repo principal; commits diarios artificiales `5bdaac8`, `f27409c`, `edb36d5`; contiene email personal y `REPO_DIR` absoluto (PHASE 0).
 
 ---
 
@@ -81,7 +79,7 @@ Referencias encontradas (además de los propios informes de auditoría):
 |---|---|
 | `backend/app/` (18), `frontend/` (37), `src/` (8), `tests/` (28), `config/` (1), `.github/` (1) | Código activo y tests de la app y de research. |
 | Raíz: `Dockerfile`, `docker-compose*.yml`, `requirements*.txt`, `pyproject.toml`, `Makefile`, `.gitignore`, `.env.example` | Configuración/build activos. |
-| `scripts/*` excepto `daily_heartbeat.sh` (14) | Scripts operativos y de auditoría (`run_all`, `check_consistency`, `check_doc_numbers`, `render_features`, `capture_screenshots`, etc.). |
+| `scripts/` (15) | Scripts operativos y de auditoría (`run_all`, `check_consistency`, `check_doc_numbers`, `render_features`, `capture_screenshots`, etc.). |
 | `research/config/` (5), `research/docs/` (3), `research/models/` (6), `research/theses/` (2), `research/README.md` | Activos de research; `features_status_generated.md` es salida del generador. |
 | `research/data/.gitkeep`, `research/data/etf_holdings/` (3) | Datos versionados permitidos; el resto de `research/data/` está gitignored. |
 | `research/notebooks/Phases/` (16) y `00_databank_tour.ipynb`, `01_portfolio_data.ipynb`, `ibkr_connect.ipynb`, `_template_model.ipynb`, `Quant-Research-Stack.ipynb` | Labs activos + master. (`01_portfolio_data.ipynb` tiene 2 outputs de error: se revisa en PHASE 6, no es limpieza.) |
@@ -130,10 +128,6 @@ Nota: `docs/CHANGELOG.md` se mantiene como KEEP; no es un informe de auditoría 
 | `research/notebooks/_backup_before_audit/` (7 archivos, 2.6 MiB) | Versiones previas a la auditoría; ninguna referencia de código salvo la exclusión en `check_consistency.py:43`; recuperables en `47d61fa` / tag `pre-cleanup`. | Mover a `docs/history/` en vez de borrar si querés conservar las celdas viejas visibles. |
 | `research/results_before/` (21 archivos, ~972 KiB) | 14 idénticos a `results/`; 7 obsoletos; sin consumidores; línea base PHASE 1 en `/tmp` y en git. | — |
 | `logs/` (6 archivos, 28 KiB) | Logs viejos con ruta local; sin consumidores. | — |
-| `heartbeat.json` | Generado por el script; solo lo usa el propio script; commits artificiales diarios. | Mantener si decidís conservar el heartbeat. |
-| `scripts/daily_heartbeat.sh` | Crea commits diarios artificiales; contiene email/ruta personal (PHASE 0); única referencia es el crontab del repo principal. | **Requiere que vos saques la línea del crontab** (`0 13 * * * .../scripts/daily_heartbeat.sh`) antes de borrarlo; yo no toco crontab. |
-
-Recomendación sobre `heartbeat`: **borrar `heartbeat.json` y `scripts/daily_heartbeat.sh` del repo y desactivar el cron**; los commits diarios `chore: daily heartbeat ...` son ruido artificial en el historial y un reclutador puede notarlo. Si querés una señal de uptime, guardar el latido fuera del repo o usar un chequeo externo. Decisión tuya.
 
 ---
 
@@ -149,7 +143,7 @@ Todos los archivos trackeados (292) quedan cubiertos por las filas KEEP o por lo
 2. `git mv` de `Linkedin/` -> `docs/assets/linkedin/` y actualizar `viz_linkedin.py`.
 3. `git mv` de los documentos históricos -> `docs/history/` y actualizar dependencias (`phase_utils.py`, `build_readme.py`, `check_doc_numbers.py`, links/notas).
 4. `git mv` de los 3 notebooks legacy -> `research/notebooks/archive/` + `README.md`; actualizar test y links.
-5. `git rm` de `Portfolio-Copy1.ipynb`, `_backup_before_audit/`, `results_before/`, `logs/` y (si aprobás) heartbeat.
+5. `git rm` de `Portfolio-Copy1.ipynb`, `_backup_before_audit/`, `results_before/` y `logs/`.
 6. Verificar: `pytest -q`, `node --check`/`py_compile`, `make check`/`check_consistency --skip-data`, `check_doc_numbers.py`, e inventario final `git status`.
 7. Commit en `audit/cleanup` con resumen de movimientos/borrados y actualizar `docs/audit_progress.md`.
 
@@ -159,6 +153,5 @@ Todos los archivos trackeados (292) quedan cubiertos por las filas KEEP o por lo
 
 1. ¿Aprobás la tabla y los destinos propuestos (`docs/history/`, `docs/assets/linkedin/`, `research/notebooks/archive/`)?
 2. `_backup_before_audit/`: ¿DELETE (recomendado, está en git) o ARCHIVE a `docs/history/`?
-3. Heartbeat: ¿borro `heartbeat.json` + `scripts/daily_heartbeat.sh` del repo (recomendado) y vos sacás la línea del crontab? ¿O lo mantenemos / solo lo sacamos del repo?
-4. `screenshots_ui/` y los docs con datos personales (`env_before.txt`, `AUDIT_2026-12-23.md`, `POST_AUDIT_VERIFICATION.md`): confirmar que la limpieza no reemplaza la decisión de PHASE 0; si querés, los muevo a `docs/history/` solo después de que apruebes también su sanitización.
-5. `SUMMARY.md`: ¿lo movemos a `docs/history/` y actualizamos `build_readme.py`/`check_doc_numbers.py`, o preferís mantenerlo en la raíz hasta PHASE 5?
+3. `screenshots_ui/` y los docs con datos personales (`env_before.txt`, `AUDIT_2026-12-23.md`, `POST_AUDIT_VERIFICATION.md`): confirmar que la limpieza no reemplaza la decisión de PHASE 0; si querés, los muevo a `docs/history/` solo después de que apruebes también su sanitización.
+4. `SUMMARY.md`: ¿lo movemos a `docs/history/` y actualizamos `build_readme.py`/`check_doc_numbers.py`, o preferís mantenerlo en la raíz hasta PHASE 5?

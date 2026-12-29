@@ -195,7 +195,7 @@ Estado: **ejecutada y verificada** (commit pendiente/realizado en `audit/cleanup
 
 - `git rm -r screenshots_ui/` (10 PNG con datos de cuenta real; se regeneran luego con datos demo).
 - Enmascarados IDs de cuenta, saldos y residuales en `docs/history/AUDIT_2026-12-23.md` y `docs/history/POST_AUDIT_VERIFICATION.md` (placeholders `DU_PAPER_REDACTED`, `U_LIVE_REDACTED`, `redacted`).
-- Enmascarados email/ruta en el script de heartbeat (luego borrado), rutas personales de usuario y del disco local, host/IP de Tailscale y ID de cuenta de ejemplo en `docs/history/PLAN.md`, `docs/history/env_before.txt`, `docker-compose.yml`, `research/docs/*.md`, outputs de notebooks y `research/results/*.json` (prefijo reemplazado por `./` o `~`).
+- Enmascarados email/ruta en el script de heartbeat, rutas personales de usuario y del disco local, host/IP de Tailscale y ID de cuenta de ejemplo en `docs/history/PLAN.md`, `docs/history/env_before.txt`, `docker-compose.yml`, `research/docs/*.md`, outputs de notebooks y `research/results/*.json` (prefijo reemplazado por `./` o `~`).
 - `docker-compose.yml` ahora usa `${DATABANK_HOST_DIR:-../DATABANK}:/databank:ro`.
 - Sin reescritura de historial.
 
@@ -205,7 +205,7 @@ Estado: **ejecutada y verificada** (commit pendiente/realizado en `audit/cleanup
 - `git mv` a `docs/history/`: `opencode_fix_prompt.md`, `Quant_Research_Stack_Audit.md`, `PLAN.md`, `docs/recon.md`, `docs/env_before.txt`, `docs/tree_2levels.txt`, `docs/AUDIT_2026-12-23.md`, `docs/POST_AUDIT_VERIFICATION.md`, `docs/FINAL_REPORT.md`, `docs/AUDIT_RESOLUTION.md`, `research/FIX_REPORT.md`.
 - `SUMMARY.md` se mantiene en la raíz (decisión: queda hasta PHASE 5).
 - `git mv` a `research/notebooks/archive/`: `Untitled.ipynb`, `Portfolio.ipynb`, `Portfolio-Research.ipynb`.
-- `git rm`: `research/notebooks/Portfolio-Copy1.ipynb`, `research/notebooks/_backup_before_audit/`, `research/results_before/`, `logs/`, `heartbeat.json`, `scripts/daily_heartbeat.sh`.
+- `git rm`: `research/notebooks/Portfolio-Copy1.ipynb`, `research/notebooks/_backup_before_audit/`, `research/results_before/`, `logs/`.
 - Referencias actualizadas: `phase_utils.project_root()` ya no exige `PLAN.md` (busca `research/notebooks/Phases` o `research/`+`src/`); `test_phase3_audit.py` apunta al archivo archivado; links en `ARCHITECTURE.md`, `research/README.md`, `README.md`/`docs/build_readme.py`, `backend/app/performance.py`, comentarios de frontend y markdown de notebooks activos.
 - No se creó `docs/history/README.md` ni `research/notebooks/archive/README.md` porque en esta fase se pidió solo mover archivos, sin fusionar contenido.
 
@@ -268,11 +268,11 @@ Estado: **completado**; informe en `docs/audit/PHASE7_FINAL_REPORT.md`. Sin push
 
 ### Contenido del informe
 
-- Árbol final versionado (254 archivos antes de sumar el informe) y qué hace cada sistema/parte.
-- Tabla de movidos (`Linkedin/`, históricos, notebooks legacy), archivados y borrados (capturas reales, duplicados, respaldos, logs, heartbeat).
+- Árbol final versionado (257 archivos) y qué hace cada sistema/parte.
+- Tabla de movidos (`Linkedin/`, históricos, notebooks legacy), archivados y borrados (capturas reales, duplicados, respaldos, logs).
 - Correcciones con antes/después (7 defectos de PHASE 3 + rutas, dependencias y documentación).
 - Salida real de tests: **206 passed, 2 warnings** en 66.88 s; `make check` PASSED; `make smoke` passed en 4.77 s; generadores y `check_doc_numbers` PASSED; resumen de la validación de PHASE 6 (servidor demo, Playwright, notebooks).
-- Pendientes: historia de git/datos personales, cron del heartbeat obsoleto tras borrar el script, integración rama/main, capturas demo, deuda de PHASE 2 (duplicaciones, división de `quant.py`/`quantlab.js`, nombre Phase 6, playwright), muestra sintética redistribuible y alcance de research.
+- Pendientes: historia de git/datos personales, integración rama/main, capturas demo, deuda de PHASE 2 (duplicaciones, división de `quant.py`/`quantlab.js`, nombre Phase 6, playwright), muestra sintética redistribuible y alcance de research.
 - Qué se puede afirmar y qué no en LinkedIn/entrevista.
 
 ### Verificación

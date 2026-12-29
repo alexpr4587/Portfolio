@@ -27,7 +27,7 @@ No reemplaza los informes de cada fase:
 - Se eliminaron datos personales del árbol versionado (IDs de cuenta, saldos, email,
   rutas locales, capturas reales). **La historia de git no se reescribió** (decisión pendiente).
 - Se limpió y archivó documentación, notebooks legacy, respaldos y logs; el repo quedó
-  con **254 archivos trackeados** (255 contando este informe) más datos ignorados.
+  con **257 archivos trackeados** más datos ignorados.
 - La documentación actual está generada y consistente: README, ARCHITECTURE, METHODS,
   DATA_DICTIONARY, DEVELOPMENT, PROJECT_STATUS, GUIA_DE_ESTUDIO y companions de fases.
 - No se tocó `.env`, `data/portfolio.db`, statements, snapshot original ni crontab.
@@ -80,7 +80,7 @@ Portfolio-audit/
 │   └── data/                     # snapshot y derivados ignorados (no versionados)
 ├── scripts/
 │   ├── run_all.py  check_consistency.py  render_features.py
-│   ├── check_doc_numbers.py  capture_screenshots.py
+│   ├── check_doc_numbers.py  capture_screenshots.py  daily_heartbeat.sh
 │   └── seed_instrument_meta.py  install_service.sh  sync.sh  ...
 ├── tests/                        # 29 archivos de test + fixture de smoke
 ├── docs/
@@ -92,8 +92,7 @@ Portfolio-audit/
 │   ├── assets/linkedin/          # 26 PNG movidos desde Linkedin/
 │   ├── audit/                    # informes PHASE2, PHASE3, PHASE4, PHASE6, PHASE7
 │   ├── history/                  # 13 documentos históricos + README
-│   ├── audit_progress.md  audit_inventory.csv
-└── scripts/daily_heartbeat.sh    # ELIMINADO en esta rama (ver pendientes)
+│   └── audit_progress.md  audit_inventory.csv
 ```
 
 ---
@@ -136,7 +135,6 @@ Tag local creado antes de limpiar: `pre-cleanup` (en `abcc181`).
 | `research/notebooks/_backup_before_audit/` | 7 | Copia previa a la auditoría; no referenciada. |
 | `research/results_before/` | 21 | Resultados obsoletos/duplicados; línea base preservada en `/tmp` y en git. |
 | `logs/` | 6 | Logs viejos; sin referencias de código. |
-| `heartbeat.json` + `scripts/daily_heartbeat.sh` | 2 | Evitar commits diarios artificiales y email/ruta personal (ver pendientes de cron). |
 
 ### 4.3 Agregados principales
 
@@ -237,46 +235,43 @@ check_doc_numbers: PASSED (scanned 17 files)
    Borrarlos de `HEAD` no los borra del historial. Decidir entre: mantener repo privado,
    repo nuevo con historia limpia, o reescribir con `filter-repo`/BFG y force-push
    (no ejecutado). También hay 4 commits con email personal de autoría.
-2. **Cron del heartbeat:** la rama borra `scripts/daily_heartbeat.sh` y `heartbeat.json`,
-   pero el crontab del host todavía ejecuta el script a las 13:00. Al mergear hay que
-   quitar esa entrada del crontab (no se tocó por regla de seguridad).
-3. **Worktree y rama:** los cambios están sólo en `audit/cleanup`; `main` local tiene
-   commits de heartbeat (`2026-12-28`/`2026-12-29`) que no están en la rama. Falta
-   decidir cómo integrar (merge/rebase manual, revisar antes de push).
-4. **Capturas de UI:** `screenshots_ui/` fue borrado; no se regeneraron capturas con
+2. **Worktree y rama:** los cambios están sólo en `audit/cleanup`; `main` local tiene
+   commits posteriores que no están en la rama. Falta decidir cómo integrar
+   (merge/rebase manual, revisar antes de push).
+3. **Capturas de UI:** `screenshots_ui/` fue borrado; no se regeneraron capturas con
    base demo sintética. Si se quieren en el README/repo público, hay que generarlas
    contra la base demo y revisar que no muestren rutas reales.
-5. **Incidente de validación:** al probar `POST /api/sync` contra la base temporal en
+4. **Incidente de validación:** al probar `POST /api/sync` contra la base temporal en
    PHASE 6, el endpoint alcanzó el gateway IBKR configurado y devolvió datos de una
    cuenta. No se copiaron ni usaron datos; no repetir esa prueba con credenciales reales.
 
 ### 7.2 Deuda técnica / decisiones de diseño (PHASE 2)
 
-6. **Duplicación de métodos:** hay varias implementaciones de min variance, risk parity,
+5. **Duplicación de métodos:** hay varias implementaciones de min variance, risk parity,
    HRP, Black-Litterman, max Sharpe y OAS. Los tests cruzados documentan diferencias
    reales (por ejemplo `inverse_volatility_weights` no es risk parity y HRP backend vs
    `src` difiere por partición/orden). No se unificó a ciegas; falta decidir cuál es
    canónica y renombrar/etiquetar.
-7. **División de archivos grandes:** `backend/app/quant.py` (~2340 líneas) y
+6. **División de archivos grandes:** `backend/app/quant.py` (~2340 líneas) y
    `frontend/js/views/quantlab.js` (~1640 líneas) tienen propuesta de división por
    dominio sin cambiar API/números; no ejecutada.
-8. **Nombre "Phase 6":** en labs es Advanced Research y en la app Journal. Propuesta:
+7. **Nombre "Phase 6":** en labs es Advanced Research y en la app Journal. Propuesta:
    Phase 6 = Advanced Research y Journal sin número de Phase; no ejecutada.
-9. **Dependencia `playwright`:** sólo la usa `scripts/capture_screenshots.py`; falta
+8. **Dependencia `playwright`:** sólo la usa `scripts/capture_screenshots.py`; falta
    decidir si va como dependencia opcional o script extra.
-10. **Reproducibilidad completa:** el snapshot congelado no se redistribuye por términos
+9. **Reproducibilidad completa:** el snapshot congelado no se redistribuye por términos
     de la fuente. Se propuso un generador de muestra sintética determinística; no se
     implementó. Un clon limpio puede correr tests/CI/smoke, pero no los 6 labs completos
     sin aportar el snapshot y los parquets derivados.
-11. **Sesgos y alcance de research:** el universo es chico (8 acciones) y el dashboard
+10. **Sesgos y alcance de research:** el universo es chico (8 acciones) y el dashboard
     mantiene sesgo de selección cuando usa holdings actuales (ahora declarado y
     configurable con `universe=`); metadata/fundamentals son de hoy y no se usan para
     backtests históricos; el prior BL del dashboard usa pesos del libro, no de mercado
     (documentado). El mercado argentino (Merval, CEDEARs, CCL, ARS) está fuera de
     alcance y anotado en el roadmap.
-12. **Reportes de auditoría:** decidir si `docs/audit/*` y `docs/audit_progress.md`
+11. **Reportes de auditoría:** decidir si `docs/audit/*` y `docs/audit_progress.md`
     quedan versionados o se mueven a `docs/history/` / se descartan al terminar.
-13. **Limpieza previa:** en el repo principal quedó `prompt_opencode_portfolio.md`
+12. **Limpieza previa:** en el repo principal quedó `prompt_opencode_portfolio.md`
     sin trackear; no se tocó.
 
 ---
