@@ -183,3 +183,13 @@ Estado: implementado y testeado en el worktree; sin commitear a la espera de rev
 - Revisar/commitear los cambios en `audit/cleanup`.
 - Decidir si se implementa el generador sintético redistribuible.
 - Decidir si se corrige el fallo preexistente de `test_build_docs` en la fase de limpieza.
+
+## PHASE 4 — Limpieza (2026-12-29)
+
+Estado: **propuesta de clasificación presentada; esperando aprobación**. No se ejecutó ningún `git mv` ni borrado.
+
+- PHASE 3 fue commiteada en `abcc181`; tag local `pre-cleanup` creado en ese commit.
+- Propuesta completa y evidencia: `docs/audit/PHASE4_CLEANUP_PROPOSAL.md`.
+- Resumen de la clasificación: KEEP para código, tests, labs activos, `research/results/`, docs vigentes y generadores; REORGANIZE `Linkedin/` -> `docs/assets/linkedin/`; CONSOLIDATE informes históricos -> `docs/history/`; ARCHIVE `Untitled.ipynb`, `Portfolio.ipynb`, `Portfolio-Research.ipynb` -> `research/notebooks/archive/` con nota; DELETE `Portfolio-Copy1.ipynb` (duplicado exacto por MD5), `_backup_before_audit/`, `research/results_before/`, `logs/` y, recomendado, `heartbeat.json` + `scripts/daily_heartbeat.sh` (requiere desactivar el crontab del repo principal).
+- Decisiones pendientes: destinos, `_backup_before_audit/` borrar o archivar, heartbeat/crontab, coordinación con sanitización de PHASE 0, y si `SUMMARY.md` se mueve ya a `docs/history/`.
+- Verificación: no se tocaron datos originales, snapshot, `.env`, DB, crontab ni repo principal.
