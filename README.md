@@ -4,10 +4,10 @@ A personal portfolio research and management system: read-only IBKR sync and
 statement import, a FastAPI + SQLite dashboard, a reusable Python research
 library, and six reproducible quant-research notebooks.
 
-![Research pipeline](docs/assets/linkedin/00_stack/02_pipeline.png)
+![Portfolio overview](docs/assets/screenshots/overview.png)
 
-*The six-phase research stack on a frozen, dated snapshot. Read-only towards the
-broker: no order endpoints exist in this app.*
+*Portfolio overview on a fully synthetic multi-year demo book. Demo data
+(synthetic): holdings, prices, cash flows and results are fictional.*
 
 ## What it does
 
@@ -27,18 +27,20 @@ broker: no order endpoints exist in this app.*
 The app does not import `src/`; the two share concepts but are separate code
 paths. See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the system boundaries.
 
-![Correlation heatmap](docs/assets/linkedin/02_analytics/02_heatmap_correlacion.png)
+![Risk management](docs/assets/screenshots/risk.png)
 
-*Correlation of daily returns across the eight-name research universe.*
+*Risk management on the synthetic demo book: volatility, drawdowns, VaR/ES by
+method and beta. Demo data (synthetic).*
 
-![VaR by method](docs/assets/linkedin/03_risk/01_var_por_metodo.png)
+![Portfolio construction](docs/assets/screenshots/construction.png)
 
-*VaR varies with the estimation method; method choice is part of the result.*
+*Portfolio construction on the synthetic demo book: equal weight, minimum
+variance, risk parity and HRP compared with the held book. Demo data (synthetic).*
 
-![Drawdown](docs/assets/linkedin/01_overview/03_drawdown.png)
+![Quant Lab](docs/assets/screenshots/quantlab.png)
 
-*Drawdown of the diagnostic canonical book; a frozen-snapshot diagnostic, not a
-live track record.*
+*Quant Lab on the synthetic demo book: Monte Carlo, Black-Litterman, efficient
+frontier, factor structure and stress. Demo data (synthetic).*
 
 Research results are diagnostics from a frozen snapshot, not a live track record.
 In the 2019+ canonical book, NVDA latest weight 54.96% reflects
@@ -127,8 +129,18 @@ curl -F "file=@examples/demo_statement.csv" \
 ```
 
 Open `http://127.0.0.1:8420`. With no network, the book, performance and statement
-views still work; benchmark-dependent panels show coverage warnings. For the
-notebook environment, install `requirements-research.txt` and run `make research`.
+views still work; benchmark-dependent panels show coverage warnings unless a
+cached or seeded history is present. The README screenshots use a deterministic
+multi-year synthetic demo generated into an isolated directory:
+
+```bash
+python scripts/seed_demo.py --data-dir /tmp/portfolio-os-demo
+PORTFOLIO_DATA_DIR=/tmp/portfolio-os-demo \
+  python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8420
+```
+
+For the notebook environment, install `requirements-research.txt` and run
+`make research`.
 
 ## Tests and checks
 
